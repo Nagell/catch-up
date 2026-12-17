@@ -5,12 +5,28 @@ import type { Check } from '@/engine/contract'
 import { renderFrame } from '@/engine/render'
 import type { RenderedFrame } from '@/engine/render'
 import { createStepper, isAbortError, runExercise } from '@/engine/run'
-import { extractTree, nodeAt } from '@/engine/tree'
+import { extractTree } from '@/engine/tree'
 import type { AccessibleNode } from '@/engine/contract'
 import type { RunResult, Stepper } from '@/engine/run'
 
-/** What step mode can do: move the reading cursor or press a key. */
-export type StepAction = 'next' | 'previous' | { key: string }
+/** What the step buttons do: move the reading cursor. Real keys go to the page itself. */
+export type StepAction = 'next' | 'previous'
+
+/** Attributes whose change a screen reader announces on the focused element. */
+const STATE_ATTRIBUTES = [
+  'aria-expanded',
+  'aria-pressed',
+  'aria-checked',
+  'aria-selected',
+  'aria-current',
+  'aria-disabled',
+  'aria-invalid',
+  'aria-busy',
+  'disabled',
+  'checked',
+  'open',
+  'hidden',
+]
 
 export interface ExerciseSessionOptions {
   code: Ref<ExerciseCode>
@@ -39,13 +55,17 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
   const announcement = ref('')
   const stepMode = ref(false)
   const spoken = ref('')
+  /** What the guide announced in step mode, oldest first; the last entry is the current one. */
+  const heard = ref<string[]>([])
+  /** The accessibility tree of the visible preview in step mode, kept current as the page changes. */
+  const liveTree = shallowRef<AccessibleNode[] | null>(null)
   /** Position of the spoken phrase in the transcript, -1 when unknown. */
   const spokenIndex = ref(-1)
-  /** The element the reader cursor is on (or ended on) in the visible preview. */
-  const current = shallowRef<AccessibleNode | null>(null)
 
   let frame: RenderedFrame | undefined
   let stepper: Stepper | undefined
+  /** Removes the focus and state listeners from the visible preview. */
+  let unwatch: (() => void) | undefined
   let controller: AbortController | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let tail: Promise<unknown> = Promise.resolve()
@@ -74,6 +94,9 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
   }
 
   async function stopStepper(): Promise<void> {
+    unwatch?.()
+    unwatch = undefined
+    liveTree.value = null
     const current = stepper
     stepper = undefined
     await current?.stop()
@@ -100,18 +123,69 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
     frame?.doc.querySelectorAll<HTMLElement>('div[aria-hidden="true"]').forEach((el) => {
       if (!el.style.border.includes('dashed')) return
       el.style.border = `3px solid ${orange}`
-      el.style.outline = '1.5px solid #0e3b43'
+      el.style.outline = '1.5px solid #17181b'
     })
   }
 
-  /** Publish the phrase and cursor element after the reader moved. */
+  const MAX_HEARD = 50
+
+  function hear(phrase: string): void {
+    if (phrase && heard.value.at(-1) !== phrase)
+      heard.value = [...heard.value, phrase].slice(-MAX_HEARD)
+  }
+
+  /** Rebuild the tree from the visible preview. */
+  function refreshTree(): void {
+    if (frame && stepper) liveTree.value = extractTree(frame.doc.body)
+  }
+
+  /** Publish the phrase after the reader moved, and mark its cursor. */
   function publish(phrase: string, expected: number): void {
     spoken.value = phrase
+    hear(phrase)
     spokenIndex.value = locate(phrase, expected)
-    // The cursor lives in the visible frame, so read its tree there, not from the run result.
-    const tree = frame && stepper ? extractTree(frame.doc.body) : []
-    current.value = nodeAt(tree, stepper?.current() ?? null)
     paintCursor()
+  }
+
+  /** Say what real focus (or a state change on it) made the reader say, in the guide. */
+  function announce(refresh: boolean): Promise<void> {
+    return enqueue(async () => {
+      const active = stepper
+      if (!active) return
+      const focused = frame?.doc.activeElement
+      const phrase = refresh ? await active.refresh() : await active.sync(focused)
+      if (stepper === active) {
+        refreshTree()
+        publish(phrase, spokenIndex.value + 1)
+      }
+    })
+  }
+
+  /**
+   * Follow the learner's real use of the preview: the reader itself moves to whatever gets
+   * focus; this announces it in the guide, and re-reads the element when its state changes.
+   * Keys are never intercepted.
+   */
+  function watchPreview(rendered: RenderedFrame): void {
+    const { doc, win } = rendered
+    const onFocusIn = () => void announce(false)
+    doc.addEventListener('focusin', onFocusIn)
+    const observer = new (win as Window & typeof globalThis).MutationObserver((records) => {
+      const here = doc.activeElement
+      const cursor = stepper?.current()
+      // The tree follows every change; the guide speaks only for the focused element.
+      refreshTree()
+      if (records.some((r) => r.target === here || r.target === cursor)) void announce(true)
+    })
+    observer.observe(doc.body, {
+      attributes: true,
+      attributeFilter: STATE_ATTRIBUTES,
+      subtree: true,
+    })
+    unwatch = () => {
+      doc.removeEventListener('focusin', onFocusIn)
+      observer.disconnect()
+    }
   }
 
   async function startStepper(): Promise<void> {
@@ -121,14 +195,16 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
     const phrase = await stepper.start()
     paintCursor()
     spokenIndex.value = -1
-    current.value = null
     spoken.value = phrase
+    heard.value = []
+    hear(phrase)
+    refreshTree()
+    watchPreview(frame)
   }
 
   async function update(signal: AbortSignal): Promise<void> {
     const code = { ...options.code.value }
     spokenIndex.value = -1
-    current.value = null
     await stopStepper()
     try {
       const iframe = options.preview.value
@@ -168,6 +244,7 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
       else {
         await stopStepper()
         spoken.value = ''
+        heard.value = []
       }
     })
   }
@@ -175,13 +252,12 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
   function step(action: StepAction): Promise<void> {
     return enqueue(async () => {
       if (!stepper) return
-      // The reader moves focus into the preview; give it back to the button that was used.
+      // Keep focus where the learner has it (on the button they used).
       const active = document.activeElement
       try {
         const from = spokenIndex.value
         if (action === 'next') publish(await stepper.next(), from + 1)
-        else if (action === 'previous') publish(await stepper.previous(), from - 1)
-        else publish(await stepper.press(action.key), from)
+        else publish(await stepper.previous(), from - 1)
       } finally {
         if (active instanceof HTMLElement) active.focus()
       }
@@ -213,8 +289,9 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
     complete,
     stepMode,
     spoken,
+    heard,
+    liveTree,
     spokenIndex,
-    current,
     /** Run now instead of after the pause (used after Reset). */
     runNow: () => {
       announceNext = true

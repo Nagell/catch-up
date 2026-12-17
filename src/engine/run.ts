@@ -193,16 +193,36 @@ export async function runExercise(
   }
 }
 
+/** One macrotask: the reader's own `focusin` handling finishes within microtasks. */
+function settle(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0))
+}
+
+/** The first text node with something to read inside `element`. */
+function firstText(element: Element): Text | null {
+  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode())
+    if (node.textContent?.trim()) return node as Text
+  return null
+}
+
 /** Step-by-step reading of a visible preview, like a screen reader user would navigate. */
 export interface Stepper {
   /** Start the reader at the top of the preview; holds the screen-reader lock until `stop()`. */
   start(): Promise<string>
   next(): Promise<string>
   previous(): Promise<string>
-  /** Press a key through the reader (it moves focus to its cursor first), e.g. "Tab", "Enter". */
-  press(key: string): Promise<string>
-  /** Activate the item under the cursor. */
-  act(): Promise<string>
+  /**
+   * Wait for the reader to catch up with real focus (it listens for `focusin` itself) and
+   * return the last spoken phrase. The reader ignores focus on an element it does not list
+   * (a plain `div` with `tabindex`); then its text is read instead, as a screen reader would.
+   */
+  sync(focused?: Element | null): Promise<string>
+  /**
+   * Make the reader say the element under its cursor again after its state changed
+   * (`aria-expanded`, `aria-pressed`...), which the reader does not announce on its own.
+   */
+  refresh(): Promise<string>
   /** The DOM node under the reader's cursor, or null when not started. */
   current(): Node | null
   /** Stop and release the lock. Safe to call when not started. */
@@ -244,14 +264,27 @@ export function createStepper(frame: RenderedFrame): Stepper {
       await virtual.previous()
       return spokenNow()
     },
-    async press(key) {
+    async sync(focused) {
       active()
-      await virtual.press(key)
+      await settle()
+      if (focused && !focused.contains(virtual.activeNode)) {
+        const text = firstText(focused)
+        if (text) {
+          text.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+          await settle()
+        }
+      }
       return spokenNow()
     },
-    async act() {
+    async refresh() {
       active()
-      await virtual.act()
+      const node = virtual.activeNode
+      if (node instanceof Element) {
+        // A `focusin` on the cursor element makes the reader re-read it; it skips an unchanged phrase.
+        const view = node.ownerDocument.defaultView as (Window & typeof globalThis) | null
+        node.dispatchEvent(new (view?.FocusEvent ?? FocusEvent)('focusin', { bubbles: true }))
+      }
+      await settle()
       return spokenNow()
     },
     current() {

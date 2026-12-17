@@ -9,13 +9,20 @@ const meta = (id: string) => ({ id, label: id, hint: 'hint' })
 
 test('div role=button passes a button check and yields a native-first tip', async () => {
   const html = '<div role="button" tabindex="0">Save</div>'
-  const result = await runExercise({ html, js: '' }, [check(meta('btn'), hasRole('button', { name: 'Save' }))])
+  const result = await runExercise({ html, js: '' }, [
+    check(meta('btn'), hasRole('button', { name: 'Save' })),
+  ])
   expect(result.checks[0]?.passed).toBe(true)
-  expect(result.tips).toEqual([{ message: expect.stringContaining('role="button" on <div>: a native <button> is simpler') }])
+  expect(result.tips).toEqual([
+    { message: expect.stringContaining('role="button" on <div>: a native <button> is simpler') },
+  ])
 })
 
 test('native elements and svg role=img give no tip', async () => {
-  const f = await renderFrame({ html: '<button>Go</button><button role="button">Dup</button><svg role="img" aria-label="x"></svg><nav>n</nav>', js: '' })
+  const f = await renderFrame({
+    html: '<button>Go</button><button role="button">Dup</button><svg role="img" aria-label="x"></svg><nav>n</nav>',
+    js: '',
+  })
   expect(nativeFirstTips(extractTree(f.doc.body))).toEqual([])
   f.dispose()
 })
@@ -51,7 +58,10 @@ test('safe mode runs checks without learner JS', async () => {
 test('stepper reads step by step and releases the lock on stop', async () => {
   const visible = document.createElement('iframe')
   document.body.append(visible)
-  const f = await renderFrame({ html: '<button>Save</button><button>Cancel</button>', js: '' }, { visible })
+  const f = await renderFrame(
+    { html: '<button>Save</button><button>Cancel</button>', js: '' },
+    { visible },
+  )
   const stepper = createStepper(f)
   const phrases = [await stepper.start()]
   phrases.push(await stepper.next(), await stepper.next())
