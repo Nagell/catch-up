@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { announcement, demoCourses, editorView, LONG, mountApp, typeCode } from './harness'
 import type { MountedApp } from './harness'
@@ -64,17 +64,80 @@ describe('theory slides', () => {
 describe('editor', () => {
   test('is labelled, and Escape then Tab leaves it', async () => {
     const app = await openButtons()
-    await expect
-      .element(page.getByText('Press Escape, then Tab, to leave the editor.'))
-      .toBeVisible()
+    const hint = page.getByText('Press Escape, then Tab, to leave the editor.')
+    // Shown only while the editor has focus, but always part of its description.
+    await expect.element(hint).not.toBeVisible()
+    expect(app.host.querySelector('.cm-content')!.getAttribute('aria-describedby')).toContain(
+      'code-editor-hint',
+    )
     const content = page.getByRole('textbox', { name: 'HTML code' })
     await expect.element(content).toBeVisible()
     app.host.querySelector<HTMLElement>('.cm-content')!.focus()
     await expect.element(content).toHaveFocus()
+    await expect.element(hint).toBeVisible()
     await page.getByRole('textbox', { name: 'HTML code' }).click()
     const { userEvent } = await import('vitest/browser')
     await userEvent.keyboard('{Escape}{Tab}')
     await expect.element(page.getByRole('button', { name: 'Show solution' })).toHaveFocus()
+  })
+
+  test('shows the task as a comment header that is not part of the code', async () => {
+    const app = await openButtons()
+    const task = app.host.querySelector<HTMLElement>('.cm-task')!
+    expect(task.textContent).toContain('Make it a real button named "Save".')
+    const view = editorView(app.host)
+    // Before line 1, in the editor's own scrolling flow, and not in the document.
+    const firstLine = view.contentDOM.querySelector('.cm-line')!
+    expect(view.contentDOM.contains(task)).toBe(true)
+    expect(task.compareDocumentPosition(firstLine) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(view.state.doc.toString()).not.toContain('real button named')
+    expect(view.contentDOM.getAttribute('aria-describedby')).toContain(task.id)
+    // The checks and the saved code ignore it too.
+    app.progress.flush()
+    expect(app.storage.getItem('a11y-training:v1') ?? '').not.toContain('real button named')
+    await typeCode(app.host, FIXED)
+    await expect
+      .poll(() => announcement(app.host), LONG)
+      .toBe('All checks pass — exercise complete')
+    // The comment look must not leave the colour scheme: muted, italic, wrapped.
+    expect(getComputedStyle(task).fontStyle).toBe('italic')
+  })
+
+  test('a wrapped line continues under its own indentation', async () => {
+    const app = await openButtons()
+    await typeCode(
+      app.host,
+      '<div>\n    <p class="a-very-long-class-name another-long-class-name yet-another-name and-one-more">Text that wraps around because it is long enough to need several lines of space</p>\n</div>',
+    )
+    const lines = [...app.host.querySelectorAll<HTMLElement>('.cm-line')]
+    const indented = lines.find((l) => l.textContent!.startsWith('    <p'))!
+    await expect.poll(() => getComputedStyle(indented).textIndent).not.toBe('0px')
+    const style = getComputedStyle(indented)
+    expect(parseFloat(style.textIndent)).toBeLessThan(0)
+    expect(parseFloat(style.paddingLeft)).toBeGreaterThan(-parseFloat(style.textIndent))
+    expect(getComputedStyle(lines.find((l) => l.textContent === '<div>')!).textIndent).toBe('0px')
+  })
+
+  test('the focus ring around the editor is fully visible', async () => {
+    await page.viewport(1440, 900)
+    await expect.poll(() => window.innerWidth).toBe(1440)
+    onTestFinished(() => page.viewport(414, 896))
+    const app = await openButtons()
+    app.host.querySelector<HTMLElement>('.cm-content')!.focus()
+    const pane = app.host.querySelector<HTMLElement>('.pane-editor')!
+    await expect.poll(() => getComputedStyle(pane).outlineStyle).toBe('solid')
+    const ring = getComputedStyle(pane)
+    const box = pane.getBoundingClientRect()
+    const reach = parseFloat(ring.outlineWidth) + parseFloat(ring.outlineOffset)
+    // Every ancestor that clips must leave room for the ring on all sides.
+    for (let el = pane.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).overflow === 'visible') continue
+      const clip = el.getBoundingClientRect()
+      expect(box.left - reach).toBeGreaterThanOrEqual(clip.left)
+      expect(box.top - reach).toBeGreaterThanOrEqual(clip.top)
+      expect(box.right + reach).toBeLessThanOrEqual(clip.right)
+      expect(box.bottom + reach).toBeLessThanOrEqual(clip.bottom)
+    }
   })
 
   test('shows a JavaScript tab only when the exercise has JavaScript', async () => {
@@ -195,26 +258,116 @@ describe('preview', () => {
 })
 
 describe('step mode', () => {
-  test('stepping into a disclosure: Enter expands it and the preview shows the content', async () => {
-    mounted = await mountApp({ path: '/demo/parts/menu-disclosure' })
+  const frameOf = (host: HTMLElement) =>
+    host.querySelector<HTMLIFrameElement>('iframe[title="Preview of your code"]')!
+
+  async function openStepMode(path: string, code?: string): Promise<MountedApp> {
+    mounted = await mountApp({ path })
     await expect
-      .element(page.getByText('All checks pass — exercise complete').first(), LONG)
+      .element(page.getByText(/checks? pass|exercise complete/).first(), LONG)
       .toBeVisible()
-    const toggle = page.getByRole('button', { name: 'Step mode' })
-    await expect.element(toggle).toHaveAttribute('aria-pressed', 'false')
-    await toggle.click()
-    await expect.element(toggle).toHaveAttribute('aria-pressed', 'true')
-    await page.getByRole('button', { name: 'Next item' }).click()
-    const spoken = mounted.host.querySelector('.spoken-text')!
+    if (code) {
+      await typeCode(mounted.host, code)
+      // The pipeline runs after a pause; wait until the guide has read the new preview.
+      const first = code.match(/>([^<]+)</)![1]!
+      await expect
+        .poll(() => mounted!.host.querySelector('.transcript')?.textContent ?? '', LONG)
+        .toContain(first)
+    }
+    await page.getByRole('button', { name: 'Step mode' }).click()
+    await expect.element(page.getByRole('button', { name: 'Next item' })).toBeVisible()
+    return mounted
+  }
+
+  /** Real keys: the browser delivers them to whatever has focus, here inside the preview frame. */
+  async function keys(text: string): Promise<void> {
+    const { userEvent } = await import('vitest/browser')
+    await userEvent.keyboard(text)
+  }
+
+  test('has no on-screen key buttons and no wall label', async () => {
+    await openStepMode('/demo/parts/menu-disclosure')
+    for (const name of ['Tab', 'Enter', 'Space', 'Arrow up', 'Escape']) {
+      await expect.element(page.getByRole('button', { name, exact: true })).not.toBeInTheDocument()
+    }
+    await expect.element(page.getByRole('heading', { name: 'Wall label' })).not.toBeInTheDocument()
+  })
+
+  test('focus stays in the preview while Tab moves through it, and the guide announces each stop', async () => {
+    const app = await openStepMode(
+      '/demo/parts/menu-disclosure',
+      '<button>One</button><button>Two</button><button>Three</button>',
+    )
+    const spoken = app.host.querySelector('.spoken-text')!
+    const frame = frameOf(app.host)
+    frame.contentDocument!.querySelector('button')!.focus()
+    await expect.poll(() => spoken.textContent, LONG).toBe('button, One')
+    await keys('{Tab}')
+    await expect.poll(() => spoken.textContent, LONG).toBe('button, Two')
+    await keys('{Tab}')
+    await expect.poll(() => spoken.textContent, LONG).toBe('button, Three')
+    expect(document.activeElement).toBe(frame)
+    expect(frame.contentDocument!.activeElement?.textContent).toBe('Three')
+  })
+
+  test('focus on an element the reader does not list (a plain div with tabindex) reads its text', async () => {
+    const app = await openStepMode(
+      '/demo/parts/menu-disclosure',
+      '<button>One</button><div tabindex="0">Plain panel</div>',
+    )
+    const spoken = app.host.querySelector('.spoken-text')!
+    const frame = frameOf(app.host)
+    frame.contentDocument!.querySelector('button')!.focus()
+    await expect.poll(() => spoken.textContent, LONG).toBe('button, One')
+    await keys('{Tab}')
+    await expect.poll(() => spoken.textContent, LONG).toBe('Plain panel')
+  })
+
+  test('stepping into a disclosure: Enter expands it and the guide says so', async () => {
+    const app = await openStepMode('/demo/parts/menu-disclosure')
+    const spoken = app.host.querySelector('.spoken-text')!
+    const frame = frameOf(app.host)
+    frame.contentDocument!.querySelector('button')!.focus()
     await expect.poll(() => spoken.textContent, LONG).toMatch(/button, Menu, not expanded/)
-    await page.getByRole('button', { name: 'Enter', exact: true }).click()
+    await keys('{Enter}')
     await expect.poll(() => spoken.textContent, LONG).toMatch(/button, Menu, expanded/)
-    const frame = mounted.host.querySelector<HTMLIFrameElement>(
-      'iframe[title="Preview of your code"]',
-    )!
     expect(frame.contentDocument!.getElementById('panel')!.hidden).toBe(false)
-    // Focus stays on the button that was used, not in the preview.
-    await expect.element(page.getByRole('button', { name: 'Enter', exact: true })).toHaveFocus()
+    expect(document.activeElement).toBe(frame)
+  })
+
+  test('Next item reads non-focusable text and marks it, without taking focus from the button', async () => {
+    const app = await openStepMode('/demo/parts/menu-disclosure', '<h1>Title</h1><p>Some intro</p>')
+    const spoken = app.host.querySelector('.spoken-text')!
+    const next = page.getByRole('button', { name: 'Next item' })
+    await next.click()
+    await expect.poll(() => spoken.textContent, LONG).toMatch(/heading, Title/)
+    await next.click()
+    await expect.poll(() => spoken.textContent, LONG).toBe('paragraph')
+    await expect.element(next).toHaveFocus()
+    const marked = frameOf(app.host).contentDocument!.querySelector('div[aria-hidden="true"]')
+    expect((marked as HTMLElement).style.border).toContain('solid')
+  })
+
+  test('the guide list shows what was announced, newest marked, and the tree follows the live page', async () => {
+    const app = await openStepMode(
+      '/demo/parts/menu-disclosure',
+      '<div role="tablist" aria-label="S"><button role="tab" aria-selected="true" onfocus="document.querySelectorAll(\'[role=tab]\').forEach(function (t) { t.setAttribute(\'aria-selected\', String(t === event.target)) })">One</button><button role="tab" aria-selected="false" tabindex="-1" onfocus="document.querySelectorAll(\'[role=tab]\').forEach(function (t) { t.setAttribute(\'aria-selected\', String(t === event.target)) })">Two</button></div>',
+    )
+    const tabs = frameOf(app.host).contentDocument!.querySelectorAll<HTMLElement>('[role="tab"]')
+    const rowsText = () =>
+      [...app.host.querySelectorAll('.transcript li .phrase')].map((el) => el.textContent)
+    tabs[0]!.focus()
+    await expect.poll(() => rowsText().at(-1), LONG).toMatch(/^tab, One, selected/)
+    tabs[1]!.focus()
+    await expect.poll(() => rowsText().at(-1), LONG).toMatch(/^tab, Two, selected/)
+    const current = app.host.querySelector('.transcript li[aria-current="true"]')!
+    expect(current.textContent).toContain('Two')
+    expect(current.textContent).toContain('Speaking')
+    expect(app.host.querySelectorAll('.transcript li[aria-current]').length).toBe(1)
+    // The tree shows Two selected and One not, as the preview and the guide do.
+    const tree = () => app.host.querySelector('.tree')!.textContent!.replace(/\s+/g, ' ')
+    await expect.poll(tree, LONG).toMatch(/tab\s*"Two"\s*selected: true/)
+    expect(tree()).toMatch(/tab\s*"One"\s*selected: false/)
   })
 
   test('restarts from the top after an edit and stops when switched off', async () => {

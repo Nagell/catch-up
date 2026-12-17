@@ -109,67 +109,65 @@ watch(
 
 <template>
   <div v-if="found" class="lesson">
-    <header class="stop-head">
-      <h1 ref="heading" tabindex="-1">
-        <span
-          class="stop-disc"
-          :class="{ complete: checkProgress?.complete, celebrate }"
-          aria-hidden="true"
-        >
-          <Check v-if="checkProgress?.complete" :size="18" :stroke-width="3" />
-          <template v-else>{{ stopNumber }}</template>
-        </span>
-        {{ found.lesson.title }}
-      </h1>
-      <ul v-if="found.lesson.exercises.length > 1" class="parts" aria-label="Exercise parts">
-        <li v-for="(part, index) in found.lesson.exercises" :key="part.id">
-          <RouterLink
-            v-slot="{ href, navigate }"
-            custom
-            :to="lessonLocation(found.course.id, found.lesson.id, part.id)"
+    <div class="panel">
+      <header class="stop-head">
+        <h1 ref="heading" tabindex="-1">
+          <span
+            class="stop-disc"
+            :class="{ complete: checkProgress?.complete, celebrate }"
+            aria-hidden="true"
           >
-            <a
-              :href="href"
-              :aria-current="isCurrentExercise(part.id) ? 'true' : undefined"
-              @click="navigate"
+            <Check v-if="checkProgress?.complete" :size="18" :stroke-width="3" />
+            <template v-else>{{ stopNumber }}</template>
+          </span>
+          {{ found.lesson.title }}
+        </h1>
+        <ul v-if="found.lesson.exercises.length > 1" class="parts" aria-label="Exercise parts">
+          <li v-for="(part, index) in found.lesson.exercises" :key="part.id">
+            <RouterLink
+              v-slot="{ href, navigate }"
+              custom
+              :to="lessonLocation(found.course.id, found.lesson.id, part.id)"
             >
-              {{ partLabel(part.title, index) }}
-            </a>
-          </RouterLink>
-        </li>
-      </ul>
-      <p class="progress">
-        <span v-if="checkProgress" class="segments" aria-hidden="true">
-          <i
-            v-for="n in checkProgress.total"
-            :key="n"
-            :class="{ passed: n <= checkProgress.passed }"
+              <a
+                :href="href"
+                :aria-current="isCurrentExercise(part.id) ? 'true' : undefined"
+                @click="navigate"
+              >
+                {{ partLabel(part.title, index) }}
+              </a>
+            </RouterLink>
+          </li>
+        </ul>
+        <p class="progress">
+          <span v-if="checkProgress" class="segments" aria-hidden="true">
+            <i
+              v-for="n in checkProgress.total"
+              :key="n"
+              :class="{ passed: n <= checkProgress.passed }"
+            />
+          </span>
+          <span class="progress-text">{{ progressText }}</span>
+        </p>
+      </header>
+      <ExerciseWorkspace
+        v-if="exercise"
+        :key="`${found.course.id}/${found.lesson.id}/${exercise.id}`"
+        :course-id="found.course.id"
+        :lesson-id="found.lesson.id"
+        :exercise="exercise"
+        @progress="onProgress"
+      >
+        <template #theory>
+          <TheoryPanel
+            :slides="found.lesson.slides"
+            :sources="found.lesson.sources"
+            :slide="slide"
+            @update:slide="setSlide"
           />
-        </span>
-        <span class="progress-text">{{ progressText }}</span>
-      </p>
-    </header>
-    <div class="theory-col">
-      <TheoryPanel
-        :slides="found.lesson.slides"
-        :sources="found.lesson.sources"
-        :slide="slide"
-        @update:slide="setSlide"
-      />
-      <section v-if="exercise" class="task" aria-labelledby="task-heading">
-        <h2 id="task-heading">Your exhibit</h2>
-        <!-- eslint-disable-next-line vue/no-v-html -- lesson content is trusted repo code -->
-        <div class="intro" v-html="exercise.introHtml" />
-      </section>
+        </template>
+      </ExerciseWorkspace>
     </div>
-    <ExerciseWorkspace
-      v-if="exercise"
-      :key="`${found.course.id}/${found.lesson.id}/${exercise.id}`"
-      :course-id="found.course.id"
-      :lesson-id="found.lesson.id"
-      :exercise="exercise"
-      @progress="onProgress"
-    />
   </div>
   <div v-else class="empty">
     <h1>No lessons yet</h1>

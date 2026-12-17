@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Eye, RotateCcw } from '@lucide/vue'
+import { useElementSize } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
 import type { Exercise } from '@/content/types'
 import { useAppContext } from '@/keys'
@@ -11,8 +12,9 @@ import PreviewPanel from './PreviewPanel.vue'
 import SolutionDialog from './SolutionDialog.vue'
 import TranscriptPanel from './TranscriptPanel.vue'
 import TreePanel from './TreePanel.vue'
-import WallLabel from './WallLabel.vue'
+import SplitHandle from './SplitHandle.vue'
 import { useExerciseSession } from './useExerciseSession'
+import { usePaneSizes } from './usePaneSizes'
 
 const props = defineProps<{ courseId: string; lessonId: string; exercise: Exercise }>()
 const emit = defineEmits<{ progress: [value: CheckProgress | null] }>()
@@ -38,8 +40,8 @@ const {
   complete,
   stepMode,
   spoken,
-  spokenIndex,
-  current,
+  heard,
+  liveTree,
   runNow,
   setStepMode,
   step,
@@ -70,6 +72,73 @@ watch(
 
 watch(code, (value) => progress.saveCode(key, value, starterHash), { deep: true })
 
+/** The task as plain paragraphs: the editor shows it as a comment, not as HTML. */
+function plainText(html: string): string[] {
+  const body = new DOMParser().parseFromString(html, 'text/html').body
+  const blocks = [...body.children].map((el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim())
+  const text = blocks.length ? blocks : [(body.textContent ?? '').trim()]
+  return text.filter(Boolean)
+}
+const task = plainText(props.exercise.introHtml)
+
+// Pane sizes: stored in percent, kept between the limits that leave every pane usable.
+const { layout, set } = usePaneSizes()
+const columns = ref<HTMLElement | null>(null)
+const theoryCol = ref<HTMLElement | null>(null)
+const previewCol = ref<HTMLElement | null>(null)
+const { width } = useElementSize(columns)
+const { height: theoryHeight } = useElementSize(theoryCol)
+const { height: previewHeight } = useElementSize(previewCol)
+
+const EDITOR_MIN = 340
+const THEORY_MIN = 260
+const PREVIEW_MIN = 280
+const CHECKS_MIN = 120
+const SLIDE_MIN = 200
+const STAGE_MIN = 140
+const GUIDE_MIN = 150
+const TREE_MIN = 96
+const TREE_HEAD = 48
+
+function percent(pixels: number, total: number): number {
+  return total > 0 ? (pixels / total) * 100 : 0
+}
+function between(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), Math.max(min, max))
+}
+
+const theoryMin = computed(() => percent(THEORY_MIN, width.value))
+const previewMin = computed(() => percent(PREVIEW_MIN, width.value))
+const editorMin = computed(() => percent(EDITOR_MIN, width.value))
+const previewMax = computed(() => 100 - layout.theory - editorMin.value)
+const previewSize = computed(() => between(layout.preview, previewMin.value, previewMax.value))
+const theoryMax = computed(() => 100 - previewSize.value - editorMin.value)
+const theorySize = computed(() => between(layout.theory, theoryMin.value, theoryMax.value))
+
+const checksMin = computed(() => percent(CHECKS_MIN, theoryHeight.value))
+const checksMax = computed(() => 100 - percent(SLIDE_MIN, theoryHeight.value))
+const checksSize = computed(() => between(layout.checks, checksMin.value, checksMax.value))
+
+const stageMin = computed(() => percent(STAGE_MIN, previewHeight.value))
+const stageMax = computed(
+  () =>
+    100 -
+    percent(GUIDE_MIN, previewHeight.value) -
+    (layout.treeOpen ? layout.tree : percent(TREE_HEAD, previewHeight.value)),
+)
+const stageSize = computed(() => between(layout.stage, stageMin.value, stageMax.value))
+const treeMin = computed(() => percent(TREE_MIN, previewHeight.value))
+const treeMax = computed(() => 100 - stageSize.value - percent(GUIDE_MIN, previewHeight.value))
+const treeSize = computed(() => between(layout.tree, treeMin.value, treeMax.value))
+
+const vars = computed(() => ({
+  '--theory': `${theorySize.value}%`,
+  '--preview': `${previewSize.value}%`,
+  '--checks': `${checksSize.value}%`,
+  '--stage': `${stageSize.value}%`,
+  '--tree': `${treeSize.value}%`,
+}))
+
 const solutionOpen = ref(false)
 const solutionButton = ref<HTMLButtonElement | null>(null)
 
@@ -93,48 +162,114 @@ async function reset(): Promise<void> {
 
 <template>
   <div class="workspace">
-    <div class="panes">
-      <div v-if="stale" class="notice" role="group" aria-label="Lesson updated">
-        <p>
-          This exercise changed after you saved your code. Your saved code is shown. To start from
-          the new starter, reset it.
-        </p>
-        <button type="button" @click="reset">Reset to the new starter</button>
-      </div>
-      <section class="pane pane-editor" aria-labelledby="editor-heading">
-        <h2 id="editor-heading" class="visually-hidden">Code editor</h2>
-        <CodeEditor v-model="code" :has-js="hasJs">
-          <div class="button-row">
-            <button ref="solutionButton" type="button" @click="showSolution">
-              <Eye :size="16" aria-hidden="true" />
-              Show solution
-            </button>
-            <button type="button" @click="reset">
-              <RotateCcw :size="16" aria-hidden="true" />
-              Reset
-            </button>
-          </div>
-        </CodeEditor>
-      </section>
-      <div class="stage">
-        <div class="stage-left">
-          <PreviewPanel ref="previewPanel" :errors="errors" />
-          <WallLabel :node="current" :step-mode="stepMode" />
-        </div>
-        <TranscriptPanel
-          :phrases="result?.transcript ?? []"
-          :pending="result === null"
-          :step-mode="stepMode"
-          :spoken="spoken"
-          :speaking-index="spokenIndex"
-          @toggle="setStepMode(!stepMode)"
-          @step="step"
+    <div ref="columns" class="columns" :style="vars">
+      <div id="pane-theory" ref="theoryCol" class="col col-theory">
+        <div class="pane-slide"><slot name="theory" /></div>
+        <SplitHandle
+          orientation="horizontal"
+          edge="end"
+          label="Resize slide and checks"
+          controls="pane-checks"
+          :model-value="checksSize"
+          :min="checksMin"
+          :max="checksMax"
+          @update:model-value="set('checks', $event)"
         />
+        <div id="pane-checks" class="pane-checks">
+          <ChecklistPanel
+            :result="result"
+            :summary="summary"
+            :complete="complete"
+            :failure="failure"
+          />
+        </div>
       </div>
-    </div>
-    <div class="side">
-      <ChecklistPanel :result="result" :summary="summary" :complete="complete" :failure="failure" />
-      <TreePanel :nodes="result?.tree ?? []" :pending="result === null" />
+      <SplitHandle
+        orientation="vertical"
+        label="Resize slide column and editor"
+        controls="pane-theory"
+        :model-value="theorySize"
+        :min="theoryMin"
+        :max="theoryMax"
+        @update:model-value="set('theory', $event)"
+      />
+      <div class="col col-editor">
+        <div v-if="stale" class="notice" role="group" aria-label="Lesson updated">
+          <p>
+            This exercise changed after you saved your code. Your saved code is shown. To start from
+            the new starter, reset it.
+          </p>
+          <button type="button" @click="reset">Reset to the new starter</button>
+        </div>
+        <section class="pane-editor" aria-labelledby="editor-heading">
+          <CodeEditor v-model="code" :has-js="hasJs" :task="task">
+            <div class="button-row">
+              <button ref="solutionButton" type="button" @click="showSolution">
+                <Eye :size="16" aria-hidden="true" />
+                Show solution
+              </button>
+              <button type="button" @click="reset">
+                <RotateCcw :size="16" aria-hidden="true" />
+                Reset
+              </button>
+            </div>
+          </CodeEditor>
+        </section>
+      </div>
+      <SplitHandle
+        orientation="vertical"
+        edge="end"
+        label="Resize editor and preview"
+        controls="pane-preview"
+        :model-value="previewSize"
+        :min="previewMin"
+        :max="previewMax"
+        @update:model-value="set('preview', $event)"
+      />
+      <div id="pane-preview" ref="previewCol" class="col col-preview">
+        <div id="pane-stage" class="pane-stage">
+          <PreviewPanel ref="previewPanel" :errors="errors" />
+        </div>
+        <SplitHandle
+          orientation="horizontal"
+          label="Resize preview and guide"
+          controls="pane-stage"
+          :model-value="stageSize"
+          :min="stageMin"
+          :max="stageMax"
+          @update:model-value="set('stage', $event)"
+        />
+        <div class="pane-guide">
+          <TranscriptPanel
+            :phrases="result?.transcript ?? []"
+            :heard="heard"
+            :pending="result === null"
+            :step-mode="stepMode"
+            :spoken="spoken"
+            @toggle="setStepMode(!stepMode)"
+            @step="step"
+          />
+        </div>
+        <SplitHandle
+          v-if="layout.treeOpen"
+          orientation="horizontal"
+          edge="end"
+          label="Resize guide and accessibility tree"
+          controls="pane-tree"
+          :model-value="treeSize"
+          :min="treeMin"
+          :max="treeMax"
+          @update:model-value="set('tree', $event)"
+        />
+        <div id="pane-tree" class="pane-tree" :class="{ open: layout.treeOpen }">
+          <TreePanel
+            :nodes="(stepMode ? liveTree : null) ?? result?.tree ?? []"
+            :pending="result === null"
+            :open="layout.treeOpen"
+            @update:open="set('treeOpen', $event)"
+          />
+        </div>
+      </div>
     </div>
     <div
       class="visually-hidden"

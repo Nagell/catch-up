@@ -93,7 +93,9 @@ function toggle(): void {
       <div v-for="course in courses" :key="course.id" class="course">
         <h2>{{ course.title }}</h2>
         <p class="course-progress">
-          <span class="full">{{ stopsDone(course) }} of {{ course.lessons.length }} stops done</span>
+          <span class="full"
+            >{{ stopsDone(course) }} of {{ course.lessons.length }} stops done</span
+          >
           <span class="compact" aria-hidden="true"
             >{{ stopsDone(course) }}/{{ course.lessons.length }}</span
           >

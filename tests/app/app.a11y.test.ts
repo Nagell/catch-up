@@ -52,7 +52,7 @@ describe.each(['light', 'dark'] as const)('app accessibility, %s scheme', (schem
     mounted = await openBusyLesson()
     // Proves the stylesheet is applied and follows the emulated scheme.
     expect(getComputedStyle(document.body).backgroundColor).toBe(
-      scheme === 'dark' ? 'rgb(10, 42, 48)' : 'rgb(250, 250, 247)',
+      scheme === 'dark' ? 'rgb(14, 15, 17)' : 'rgb(242, 242, 240)',
     )
     expect(await violationsIn(mounted.host)).toEqual([])
   })
@@ -100,28 +100,43 @@ describe('regression guard', () => {
 describe('layout', () => {
   afterEach(() => page.viewport(414, 896))
 
-  test('at 1440 px every panel is on screen and the editor shows at least 80 columns', async () => {
+  test('at 1440 px every panel is on screen, the preview is generous and the editor shows at least 60 columns', async () => {
     await page.viewport(1440, 900)
     await expect.poll(() => window.innerWidth).toBe(1440)
     mounted = await mountApp({ path: '/demo/buttons' })
     await document.fonts.ready
+    // Regions in reading order: the slide, its checks, the editor, the preview, the guide, the tree.
     const names = [
-      
-      'Your exhibit',
-      'Live preview',
-      'Wall label',
-      'Screen reader guide',
+      'Theory',
       'Checks',
+      'Code editor',
+      'Live preview',
+      'Screen reader guide',
       'Accessibility tree',
     ]
-    for (const name of names) {
-      const heading = [...mounted.host.querySelectorAll('h2')].find((h) => h.textContent === name)
-      if (!heading) throw new Error(`No panel named ${name}`)
+    const headings = [...mounted.host.querySelectorAll('h2')]
+    const order = names.map((name) => headings.findIndex((h) => h.textContent?.trim() === name))
+    expect(order.every((index) => index >= 0)).toBe(true)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    for (const name of names.filter((n) => n !== 'Code editor')) {
+      const heading = headings.find((h) => h.textContent?.trim() === name)!
       const box = heading.getBoundingClientRect()
       expect(box.width, name).toBeGreaterThan(50)
       expect(box.left, name).toBeGreaterThanOrEqual(0)
       expect(box.right, name).toBeLessThanOrEqual(1440)
+      expect(box.bottom, name).toBeLessThanOrEqual(900)
     }
+    // The checks sit under the slide, and the guide under the preview.
+    const at = (name: string) =>
+      headings.find((h) => h.textContent?.trim() === name)!.getBoundingClientRect()
+    expect(at('Checks').top).toBeGreaterThan(
+      mounted.host.querySelector('.slide-controls')!.getBoundingClientRect().top,
+    )
+    expect(at('Screen reader guide').top).toBeGreaterThan(at('Live preview').top)
+    // The preview gets about two fifths of the work area.
+    const preview = mounted.host.querySelector('#pane-preview')!.getBoundingClientRect()
+    const work = mounted.host.querySelector('.columns')!.getBoundingClientRect()
+    expect(preview.width / work.width).toBeGreaterThan(0.27)
     const editor = editorView(mounted.host)
     await expect
       .poll(() => Math.floor(editor.contentDOM.clientWidth / editor.defaultCharacterWidth), LONG)

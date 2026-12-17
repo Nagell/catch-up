@@ -53,6 +53,33 @@ async function decorateCode(): Promise<void> {
     pre.setAttribute('role', 'region')
     pre.setAttribute('aria-label', 'Code example')
   })
+  glueChips()
+}
+
+/** Keep punctuation next to a code chip on its line: "(" and ":" must not detach from the token. */
+function glueChips(): void {
+  slideBody.value?.querySelectorAll('code').forEach((code) => {
+    if (code.closest('pre') || code.parentElement?.classList.contains('chip')) return
+    const before = code.previousSibling
+    const after = code.nextSibling
+    const open =
+      before?.nodeType === Node.TEXT_NODE ? /[(["'“]$/.exec(before.textContent ?? '') : null
+    const close =
+      after?.nodeType === Node.TEXT_NODE ? /^[)\]"'”.,:;!?]+/.exec(after.textContent ?? '') : null
+    if (!open && !close) return
+    const wrap = document.createElement('span')
+    wrap.className = 'chip'
+    code.replaceWith(wrap)
+    if (open && before) {
+      before.textContent = (before.textContent ?? '').slice(0, -open[0].length)
+      wrap.append(open[0])
+    }
+    wrap.append(code)
+    if (close && after) {
+      after.textContent = (after.textContent ?? '').slice(close[0].length)
+      wrap.append(close[0])
+    }
+  })
 }
 
 watch(() => props.slide, decorateCode, { flush: 'post' })
@@ -65,7 +92,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <section class="theory" aria-label="Theory">
+  <section class="theory" aria-labelledby="theory-heading">
+    <h2 id="theory-heading" class="pane-head">Theory</h2>
     <!-- The slide text is the only scrolling part, so the pager below stays in view. -->
     <div class="slide-scroll" role="group" tabindex="0" aria-label="Lesson text">
       <div
@@ -92,25 +120,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       <button
         type="button"
         aria-keyshortcuts="Alt+ArrowLeft"
+        title="Previous slide (Alt+Left arrow)"
         :disabled="slide === 0"
         @click="previous"
       >
         <ChevronLeft :size="16" aria-hidden="true" />
-        Previous
+        <span class="pager-label">Previous</span>
       </button>
       <p class="position">{{ slide + 1 }} of {{ slides.length }}</p>
       <button
         type="button"
         aria-keyshortcuts="Alt+ArrowRight"
+        title="Next slide (Alt+Right arrow)"
         :disabled="slide >= slides.length - 1"
         @click="next"
       >
-        Next
+        <span class="pager-label">Next</span>
         <ChevronRight :size="16" aria-hidden="true" />
       </button>
     </div>
-    <p class="note">
-      Alt+Left arrow and Alt+Right arrow change the slide when focus is outside the editor.
-    </p>
   </section>
 </template>

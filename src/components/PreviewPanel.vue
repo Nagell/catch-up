@@ -9,7 +9,7 @@ defineExpose({ iframe })
 
 <template>
   <section class="preview" aria-labelledby="preview-heading">
-    <h2 id="preview-heading">Live preview</h2>
+    <h2 id="preview-heading" class="pane-head">Live preview</h2>
     <iframe ref="iframe" class="preview-frame" title="Preview of your code" />
     <div role="status" class="errors">
       <template v-if="errors.length">
