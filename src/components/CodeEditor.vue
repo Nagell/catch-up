@@ -2,10 +2,17 @@
 import { indentWithTab } from '@codemirror/commands'
 import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
-import { Annotation, EditorState } from '@codemirror/state'
+import {
+  Annotation,
+  EditorState,
+  RangeSetBuilder,
+  StateField,
+  countColumn,
+} from '@codemirror/state'
 import type { Extension } from '@codemirror/state'
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
-import { EditorView, keymap } from '@codemirror/view'
+import { Decoration, EditorView, ViewPlugin, WidgetType, keymap } from '@codemirror/view'
+import type { DecorationSet, ViewUpdate } from '@codemirror/view'
 import { tags } from '@lezer/highlight'
 import { basicSetup } from 'codemirror'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -17,11 +24,14 @@ const props = defineProps<{
   modelValue: ExerciseCode
   /** Show the JavaScript tab. */
   hasJs: boolean
+  /** The exercise task, one string per paragraph; shown as a read-only header, not as code. */
+  task?: string[]
 }>()
 const emit = defineEmits<{ 'update:modelValue': [value: ExerciseCode] }>()
 
 const EDITOR_ID = 'code-editor'
 const HINT_ID = 'code-editor-hint'
+const TASK_ID = 'code-editor-task'
 const LABELS: Record<Tab, string> = { html: 'HTML code', js: 'JavaScript code' }
 
 /** Marks edits that come from the parent, so they are not emitted back. */
@@ -36,19 +46,27 @@ let view: EditorView | undefined
 const theme = EditorView.theme(
   {
     '&': { backgroundColor: 'var(--code-bg)', color: 'var(--code-text)' },
-    '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.65', overflow: 'visible' },
-    '.cm-content': { caretColor: 'var(--code-caret)' },
+    '&.cm-focused': { outline: 'none' },
+    '.cm-scroller': {
+      fontFamily: 'var(--font-mono)',
+      fontVariantLigatures: 'none',
+      lineHeight: '1.7',
+      overflow: 'visible',
+    },
+    '.cm-content': { caretColor: 'var(--code-caret)', padding: '8px 0' },
+    '.cm-line': { padding: '0 12px 0 8px' },
     '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--code-caret)' },
-    // The default active-line tint would lower the contrast of some syntax colours.
-    '.cm-activeLine': { backgroundColor: 'transparent' },
-    '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--code-text)' },
+    '.cm-activeLine': { backgroundColor: 'var(--code-line)' },
+    '.cm-activeLineGutter': { backgroundColor: 'var(--code-line)', color: 'var(--code-text)' },
     '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
       { backgroundColor: 'var(--code-selection)' },
     '.cm-gutters': {
-      backgroundColor: 'var(--code-bg)',
+      backgroundColor: 'var(--code-gutter-bg)',
       color: 'var(--code-gutter)',
       border: 'none',
+      borderRight: '1px solid var(--code-rule)',
     },
+    '.cm-lineNumbers .cm-gutterElement': { padding: '0 8px 0 12px' },
     '.cm-matchingBracket': {
       backgroundColor: 'var(--code-selection)',
       outline: '1px solid var(--code-gutter)',
@@ -78,6 +96,106 @@ const highlight = syntaxHighlighting(
   ]),
 )
 
+/** The task as a comment block before line 1: it scrolls with the code and is not part of the document. */
+class TaskWidget extends WidgetType {
+  constructor(
+    private readonly paragraphs: string[],
+    private readonly marks: [string, string],
+  ) {
+    super()
+  }
+
+  eq(other: TaskWidget): boolean {
+    return (
+      this.marks[0] === other.marks[0] && this.paragraphs.join('\n') === other.paragraphs.join('\n')
+    )
+  }
+
+  toDOM(): HTMLElement {
+    const dom = document.createElement('div')
+    dom.className = 'cm-task'
+    dom.id = TASK_ID
+    // The text reaches screen readers as the editor's description, not as part of its value.
+    dom.setAttribute('aria-hidden', 'true')
+    dom.contentEditable = 'false'
+    const mark = (text: string): HTMLElement => {
+      const span = document.createElement('span')
+      span.className = 'cm-task-mark'
+      span.textContent = text
+      return span
+    }
+    this.paragraphs.forEach((text, index) => {
+      const line = document.createElement('p')
+      if (index === 0) line.append(mark(`${this.marks[0]} `))
+      line.append(text)
+      if (index === this.paragraphs.length - 1) line.append(mark(` ${this.marks[1]}`))
+      dom.append(line)
+    })
+    return dom
+  }
+
+  ignoreEvent(): boolean {
+    return true
+  }
+}
+
+function taskBlock(tab: Tab): Extension {
+  const paragraphs = props.task ?? []
+  if (paragraphs.length === 0) return []
+  const marks: [string, string] = tab === 'html' ? ['<!--', '-->'] : ['/*', '*/']
+  const decorations = Decoration.set([
+    Decoration.widget({ widget: new TaskWidget(paragraphs, marks), block: true, side: -1 }).range(
+      0,
+    ),
+  ])
+  return StateField.define<DecorationSet>({
+    create: () => decorations,
+    update: (value) => value,
+    provide: (field) => EditorView.decorations.from(field),
+  })
+}
+
+/** Hanging indent: a wrapped line continues under its own indentation, not at column 0. */
+function indentDecorations(view: EditorView): DecorationSet {
+  const builder = new RangeSetBuilder<Decoration>()
+  let last = -1
+  for (const { from, to } of view.visibleRanges) {
+    for (let pos = from; pos <= to;) {
+      const line = view.state.doc.lineAt(pos)
+      pos = line.to + 1
+      if (line.from <= last) continue
+      last = line.from
+      const columns = countColumn(/^[ \t]*/.exec(line.text)![0], view.state.tabSize)
+      if (columns > 0) {
+        builder.add(
+          line.from,
+          line.from,
+          Decoration.line({
+            attributes: {
+              style: `padding-left: calc(8px + ${columns}ch); text-indent: -${columns}ch`,
+            },
+          }),
+        )
+      }
+    }
+  }
+  return builder.finish()
+}
+
+const hangingIndent = ViewPlugin.fromClass(
+  class {
+    decorations: DecorationSet
+    constructor(view: EditorView) {
+      this.decorations = indentDecorations(view)
+    }
+    update(update: ViewUpdate): void {
+      if (update.docChanged || update.viewportChanged)
+        this.decorations = indentDecorations(update.view)
+    }
+  },
+  { decorations: (plugin) => plugin.decorations },
+)
+
 function extensionsFor(tab: Tab): Extension[] {
   return [
     basicSetup,
@@ -89,8 +207,11 @@ function extensionsFor(tab: Tab): Extension[] {
     EditorView.contentAttributes.of({
       id: EDITOR_ID,
       'aria-label': LABELS[tab],
-      'aria-describedby': HINT_ID,
+      'aria-describedby': props.task?.length ? `${TASK_ID} ${HINT_ID}` : HINT_ID,
+      'aria-keyshortcuts': 'Escape Tab',
     }),
+    taskBlock(tab),
+    hangingIndent,
     theme,
     highlight,
     EditorView.updateListener.of((update) => {
@@ -145,11 +266,16 @@ watch(
 
 <template>
   <div class="editor">
-    <div v-if="hasJs" class="editor-tabs" role="group" aria-label="Code language">
-      <button type="button" :aria-pressed="active === 'html'" @click="select('html')">HTML</button>
-      <button type="button" :aria-pressed="active === 'js'" @click="select('js')">
-        JavaScript
-      </button>
+    <div class="pane-head editor-head">
+      <h2 id="editor-heading">Code editor</h2>
+      <div v-if="hasJs" class="editor-tabs" role="group" aria-label="Code language">
+        <button type="button" :aria-pressed="active === 'html'" @click="select('html')">
+          HTML
+        </button>
+        <button type="button" :aria-pressed="active === 'js'" @click="select('js')">
+          JavaScript
+        </button>
+      </div>
     </div>
     <div ref="host" class="editor-host" />
     <div class="editor-foot">
