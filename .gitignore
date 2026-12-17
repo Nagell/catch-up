@@ -5,3 +5,4 @@ __screenshots__
 *.log
 .claude-push-token
 .vitest
+.impeccable/hook.cache.json

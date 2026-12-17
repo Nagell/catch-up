@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T02:29:59+00:00",
+  "title": "Design System: ARIA training",
+  "extensions": {
+    "colorMeta": {
+      "museum-teal": {
+        "role": "primary",
+        "displayName": "Museum Teal",
+        "canonical": "#0e3b43",
+        "dark": "#7fd0dc",
+        "purpose": "Headings, primary and pressed buttons, rail, guide bar, focus ring. Dark: accent/focus #7fd0dc, heading #d3ecef, rail #061d22, guide bar #0b4550.",
+        "tonalRamp": [
+          "#040d0f",
+          "#14292d",
+          "#27484e",
+          "#3e6971",
+          "#5f8b93",
+          "#89acb4",
+          "#b6ced4",
+          "#e4f1f4"
+        ]
+      },
+      "museum-teal-hover": {
+        "role": "primary",
+        "displayName": "Teal Hover",
+        "canonical": "#17505a",
+        "dark": "#a3e0e9",
+        "purpose": "Hover for primary buttons and rail links (dark rail hover #0f3840).",
+        "tonalRamp": [
+          "#030d10",
+          "#0f292e",
+          "#1e4951",
+          "#346a75",
+          "#568c97",
+          "#82aeb7",
+          "#b1d0d6",
+          "#e1f2f6"
+        ]
+      },
+      "rail-current": {
+        "role": "primary",
+        "displayName": "Rail Current",
+        "canonical": "#0a2c33",
+        "dark": "#0a2a30",
+        "purpose": "Current lesson row in the rail.",
+        "tonalRamp": [
+          "#060d0e",
+          "#18282c",
+          "#2d474d",
+          "#46676f",
+          "#678991",
+          "#8eabb2",
+          "#b9cdd2",
+          "#e6f1f4"
+        ]
+      },
+      "link-teal": {
+        "role": "primary",
+        "displayName": "Link Teal",
+        "canonical": "#0b6270",
+        "dark": "#7fd0dc",
+        "purpose": "Inline links.",
+        "tonalRamp": [
+          "#010e11",
+          "#032a31",
+          "#084b55",
+          "#1d6c7b",
+          "#448f9d",
+          "#76b0bc",
+          "#aad1da",
+          "#ddf3f8"
+        ]
+      },
+      "stop-orange": {
+        "role": "secondary",
+        "displayName": "Stop Orange",
+        "canonical": "#f28c28",
+        "dark": "#f28c28",
+        "purpose": "Current stop disc, Speaking badge and outline, guide cursor in preview.",
+        "tonalRamp": [
+          "#1a0500",
+          "#431500",
+          "#722800",
+          "#a04100",
+          "#c66400",
+          "#e18f48",
+          "#f6bb8d",
+          "#ffe7ce"
+        ]
+      },
+      "speaking-tint": {
+        "role": "secondary",
+        "displayName": "Speaking Tint",
+        "canonical": "#fdebd3",
+        "dark": "#4a3212",
+        "purpose": "Spoken transcript line background.",
+        "tonalRamp": [
+          "#0e0a06",
+          "#2b241a",
+          "#4c4030",
+          "#6e5f4a",
+          "#90806a",
+          "#b1a390",
+          "#d1c8ba",
+          "#f3eee6"
+        ]
+      },
+      "speaking-ink": {
+        "role": "secondary",
+        "displayName": "Speaking Ink",
+        "canonical": "#2a1a05",
+        "dark": "#ffe9cc",
+        "purpose": "Spoken transcript line text.",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2c2318",
+          "#4e3f2e",
+          "#715e47",
+          "#937f67",
+          "#b3a28e",
+          "#d3c7b9",
+          "#f4ede5"
+        ]
+      },
+      "pass-green": {
+        "role": "tertiary",
+        "displayName": "Pass Green",
+        "canonical": "#2e7d32",
+        "dark": "#6fd078",
+        "purpose": "Passed check icons and progress segments.",
+        "tonalRamp": [
+          "#010f02",
+          "#062e09",
+          "#0f5015",
+          "#237429",
+          "#49974b",
+          "#79b778",
+          "#acd7aa",
+          "#def6dd"
+        ]
+      },
+      "pass-tint": {
+        "role": "tertiary",
+        "displayName": "Pass Tint",
+        "canonical": "#e6f2e6",
+        "dark": "#14402a",
+        "purpose": "Completion note background.",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222722",
+          "#3d443d",
+          "#5a645a",
+          "#7b867b",
+          "#9fa89f",
+          "#c5cbc5",
+          "#ecf0ec"
+        ]
+      },
+      "pass-ink": {
+        "role": "tertiary",
+        "displayName": "Pass Ink",
+        "canonical": "#1f6a24",
+        "dark": "#8fe09a",
+        "purpose": "Passed status and completion text.",
+        "tonalRamp": [
+          "#020f02",
+          "#092e0b",
+          "#154f19",
+          "#29732d",
+          "#4d964f",
+          "#7cb67b",
+          "#add6ac",
+          "#dff6de"
+        ]
+      },
+      "gallery-white": {
+        "role": "neutral",
+        "displayName": "Gallery White",
+        "canonical": "#fafaf7",
+        "dark": "#0a2a30",
+        "purpose": "Page ground.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "dark": "#0f3840",
+        "purpose": "Workspace panel, task card, guide pane, buttons.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surface-inset": {
+        "role": "neutral",
+        "displayName": "Surface Inset",
+        "canonical": "#f3f5f2",
+        "dark": "#0c2f36",
+        "purpose": "Editor, tree, wall label, pre (dark code-bg #08232a).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242524",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a5a3",
+          "#c8c9c8",
+          "#eeefee"
+        ]
+      },
+      "teal-wash": {
+        "role": "neutral",
+        "displayName": "Teal Wash",
+        "canonical": "#eaf1f1",
+        "dark": "#16474f",
+        "purpose": "Hover fills, inline code background.",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232626",
+          "#3e4343",
+          "#5d6363",
+          "#7d8484",
+          "#a1a6a6",
+          "#c6caca",
+          "#edefef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d2b2e",
+        "dark": "#e6f0f0",
+        "purpose": "Body text.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1f2728",
+          "#384447",
+          "#556468",
+          "#758689",
+          "#9aa8ab",
+          "#c1cbcd",
+          "#eaf0f1"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#566669",
+        "dark": "#a9c2c5",
+        "purpose": "Secondary text, Not yet, tree states.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1f2728",
+          "#384547",
+          "#556568",
+          "#758689",
+          "#9aa8ab",
+          "#c1cbcd",
+          "#eaf0f1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe3df",
+        "dark": "#25535d",
+        "purpose": "1px container borders.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#6b7d80",
+        "dark": "#6f9aa1",
+        "purpose": "1.5px control borders, empty rings and segments.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1e2728",
+          "#374547",
+          "#536568",
+          "#748689",
+          "#99a8ab",
+          "#c1cbcd",
+          "#eaf0f1"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "canonical": "#e4f0f1",
+        "dark": "#d5e6e8",
+        "purpose": "Rail link text.",
+        "tonalRamp": [
+          "#090c0c",
+          "#212627",
+          "#3c4444",
+          "#596364",
+          "#7a8586",
+          "#9ea7a8",
+          "#c4cbcb",
+          "#ebeff0"
+        ]
+      },
+      "rail-muted": {
+        "role": "neutral",
+        "displayName": "Rail Muted",
+        "canonical": "#b9d2d5",
+        "dark": "#9fbcc0",
+        "purpose": "Rail section names and progress.",
+        "tonalRamp": [
+          "#070c0d",
+          "#1c2729",
+          "#344648",
+          "#4f6669",
+          "#70878a",
+          "#96a9ac",
+          "#beccce",
+          "#e8f0f1"
+        ]
+      },
+      "rail-ring": {
+        "role": "neutral",
+        "displayName": "Rail Ring",
+        "canonical": "#8fb3b8",
+        "dark": "#6f9aa1",
+        "purpose": "Empty rail disc ring.",
+        "tonalRamp": [
+          "#060d0e",
+          "#18282b",
+          "#2d474b",
+          "#46686d",
+          "#67898e",
+          "#8eabaf",
+          "#b9ced0",
+          "#e6f1f3"
+        ]
+      },
+      "rail-rule": {
+        "role": "neutral",
+        "displayName": "Rail Rule",
+        "canonical": "#2a5962",
+        "dark": "#1b4650",
+        "purpose": "Group dividers in the collapsed rail.",
+        "tonalRamp": [
+          "#040d0f",
+          "#12292d",
+          "#24484f",
+          "#3b6973",
+          "#5c8b95",
+          "#86adb5",
+          "#b4cfd4",
+          "#e3f2f5"
+        ]
+      },
+      "bar-button-on": {
+        "role": "neutral",
+        "displayName": "Guide Bar Pressed",
+        "canonical": "#cfe5e8",
+        "dark": "#7fd0dc",
+        "purpose": "Pressed and hover guide bar buttons.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1e2728",
+          "#364547",
+          "#526568",
+          "#728789",
+          "#98a9ab",
+          "#c0cccd",
+          "#e9f0f1"
+        ]
+      },
+      "notice-bg": {
+        "role": "neutral",
+        "displayName": "Notice Yellow",
+        "canonical": "#fff4d6",
+        "dark": "#3a2d08",
+        "purpose": "Safe-mode banner and workspace notices.",
+        "tonalRamp": [
+          "#0d0b06",
+          "#292518",
+          "#49412d",
+          "#6a6147",
+          "#8c8267",
+          "#ada58e",
+          "#cfc9b9",
+          "#f2eee5"
+        ]
+      },
+      "notice-ink": {
+        "role": "neutral",
+        "displayName": "Notice Ink",
+        "canonical": "#4a3200",
+        "dark": "#ffe8a8",
+        "purpose": "Notice text.",
+        "tonalRamp": [
+          "#100a03",
+          "#2f230d",
+          "#523e1c",
+          "#765c30",
+          "#997e51",
+          "#b8a17d",
+          "#d7c7ad",
+          "#f6eddf"
+        ]
+      },
+      "notice-line": {
+        "role": "neutral",
+        "displayName": "Notice Line",
+        "canonical": "#e3c670",
+        "dark": "#6b5414",
+        "purpose": "Notice border.",
+        "tonalRamp": [
+          "#110a00",
+          "#302300",
+          "#543f00",
+          "#795e00",
+          "#9b7f24",
+          "#baa360",
+          "#d8c89b",
+          "#f7eed5"
+        ]
+      },
+      "error-bg": {
+        "role": "neutral",
+        "displayName": "Error Wash",
+        "canonical": "#ffebe9",
+        "dark": "#4a1a1a",
+        "purpose": "Runtime errors, removed diff lines.",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2b2322",
+          "#4b3e3d",
+          "#6d5d5b",
+          "#8f7e7c",
+          "#b0a19f",
+          "#d1c6c5",
+          "#f3edec"
+        ]
+      },
+      "error-ink": {
+        "role": "neutral",
+        "displayName": "Error Ink",
+        "canonical": "#6e1212",
+        "dark": "#ffd7d5",
+        "purpose": "Runtime error text.",
+        "tonalRamp": [
+          "#190404",
+          "#411411",
+          "#6f2723",
+          "#9c3f39",
+          "#c26159",
+          "#de8b82",
+          "#f4b8b1",
+          "#ffe5e1"
+        ]
+      },
+      "added-bg": {
+        "role": "neutral",
+        "displayName": "Added Wash",
+        "canonical": "#dafbe1",
+        "dark": "#12361f",
+        "purpose": "Added diff lines.",
+        "tonalRamp": [
+          "#070d08",
+          "#1b291e",
+          "#324837",
+          "#4d6953",
+          "#6d8b74",
+          "#93ad99",
+          "#bdcfc0",
+          "#e7f2e9"
+        ]
+      },
+      "added-ink": {
+        "role": "neutral",
+        "displayName": "Added Ink",
+        "canonical": "#0b3d1a",
+        "dark": "#c8f5d3",
+        "purpose": "Added diff text.",
+        "tonalRamp": [
+          "#040e06",
+          "#142b19",
+          "#274c2e",
+          "#3f6e48",
+          "#609068",
+          "#89b18f",
+          "#b6d2ba",
+          "#e4f3e6"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "#bfe3e8",
+        "dark": "#1f6f7b",
+        "purpose": "Text and editor selection.",
+        "tonalRamp": [
+          "#060d0e",
+          "#18282a",
+          "#2e474a",
+          "#47686c",
+          "#68898e",
+          "#8fabaf",
+          "#bacdd0",
+          "#e6f1f2"
+        ]
+      },
+      "syntax-tag": {
+        "role": "neutral",
+        "displayName": "Syntax Tag",
+        "canonical": "#0b6670",
+        "dark": "#6fd3e0",
+        "purpose": "Editor tag names.",
+        "tonalRamp": [
+          "#010e10",
+          "#022b30",
+          "#044b53",
+          "#196d77",
+          "#428f9a",
+          "#74b1b9",
+          "#a9d2d8",
+          "#ddf3f7"
+        ]
+      },
+      "syntax-attr": {
+        "role": "neutral",
+        "displayName": "Syntax Attribute",
+        "canonical": "#8f4500",
+        "dark": "#f2b56b",
+        "purpose": "Editor attributes.",
+        "tonalRamp": [
+          "#170600",
+          "#3e1900",
+          "#693000",
+          "#944a09",
+          "#ba6c35",
+          "#d69469",
+          "#eebea0",
+          "#ffe8d8"
+        ]
+      },
+      "syntax-string": {
+        "role": "neutral",
+        "displayName": "Syntax String",
+        "canonical": "#2a7330",
+        "dark": "#8fd694",
+        "purpose": "Editor strings.",
+        "tonalRamp": [
+          "#020f03",
+          "#092d0d",
+          "#154f1b",
+          "#2a7330",
+          "#4e9551",
+          "#7cb67d",
+          "#add6ad",
+          "#dff6df"
+        ]
+      },
+      "syntax-punct": {
+        "role": "neutral",
+        "displayName": "Syntax Punctuation",
+        "canonical": "#5a6b6e",
+        "dark": "#9dbcc1",
+        "purpose": "Editor punctuation.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1f2728",
+          "#384547",
+          "#546568",
+          "#748689",
+          "#99a8ab",
+          "#c1cbcd",
+          "#eaf0f1"
+        ]
+      },
+      "syntax-invalid": {
+        "role": "neutral",
+        "displayName": "Syntax Invalid",
+        "canonical": "#a01616",
+        "dark": "#ff9b9b",
+        "purpose": "Editor invalid tokens.",
+        "tonalRamp": [
+          "#1d0201",
+          "#4a0706",
+          "#7c1110",
+          "#ae2723",
+          "#d64f45",
+          "#f07f73",
+          "#ffb1a6",
+          "#ffe2db"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Lesson title by its stop disc, slide title, dialog title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App title in the rail, slide sub-headings."
+      },
+      "pane-title": {
+        "displayName": "Pane title",
+        "purpose": "Every pane h2 and the rail course name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Theory prose (1.55 in slides) and task text."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Buttons (600), rail links, part tabs, checks, notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Disc numbers, check status, Hint button; Speaking badge is the only uppercase use (800, 0.04em)."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Editor, transcript, spoken phrase; tree at 0.75rem / 1.7."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system is flat; depth comes from tone and hairlines."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(6 29 34 / 0.65)",
+        "purpose": "Solution dialog backdrop veil (background, not a shadow)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions."
+      },
+      {
+        "name": "state-fast",
+        "value": "150ms",
+        "purpose": "Button, tab and rail hover colour changes."
+      },
+      {
+        "name": "state-slow",
+        "value": "200ms",
+        "purpose": "Disc, segment and transcript line state changes."
+      },
+      {
+        "name": "disc-fill",
+        "value": "260ms",
+        "purpose": "Celebration: teal fill scales 0 to 1 on the header stop disc."
+      },
+      {
+        "name": "check-draw",
+        "value": "300ms, 80ms delay",
+        "purpose": "Celebration: the check stroke draws itself."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-column",
+        "value": "max-width: 1099px"
+      },
+      {
+        "name": "compact-theory",
+        "value": "max-width: 1439px"
+      },
+      {
+        "name": "wide-columns",
+        "value": "min-width: 1440px"
+      },
+      {
+        "name": "rail-open-default",
+        "value": "min-width: 1600px"
+      }
+    ],
+    "borders": [
+      {
+        "name": "hairline",
+        "value": "1px solid var(--line)",
+        "purpose": "Containers."
+      },
+      {
+        "name": "control",
+        "value": "1.5px solid var(--control-border)",
+        "purpose": "Controls and state markers."
+      },
+      {
+        "name": "focus",
+        "value": "3px solid var(--focus), offset 2px",
+        "purpose": "Global focus ring; white on rail and guide bar."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default control: white surface, teal text, 1.5px control border.",
+      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>Reset</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.375rem;padding:.3125rem .75rem;font:600 .8125rem/1.5 var(--font);color:var(--heading);background:var(--surface);border:1.5px solid var(--control-border);border-radius:.5rem;cursor:pointer;transition:background-color 150ms var(--ease)}.ds-btn:hover{background:var(--tint)}.ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Primary / Pressed Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "button.primary and every aria-pressed=true toggle.",
+      "html": "<button class=\"ds-btn-primary\" aria-pressed=\"true\">HTML</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;padding:.3125rem .75rem;font:600 .8125rem/1.5 var(--font);color:var(--on-accent);background:var(--accent);border:1.5px solid var(--accent);border-radius:.5rem;cursor:pointer;transition:background-color 150ms var(--ease)}.ds-btn-primary:hover{background:var(--accent-hover)}.ds-btn-primary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Lesson Rail Link",
+      "kind": "nav",
+      "refersTo": "rail-link-current",
+      "description": "Rail row with a numbered stop disc; current row is darker with an orange disc.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\" class=\"ds-rail-link\"><span class=\"ds-disc ds-done\">10</span>Focus</a><a href=\"#\" class=\"ds-rail-link\" aria-current=\"page\"><span class=\"ds-disc\">11</span>Tabs</a><a href=\"#\" class=\"ds-rail-link\"><span class=\"ds-disc\">12</span>Modal dialog</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:1px;width:14.5rem;padding:.75rem .5rem;background:var(--rail-bg);font-family:var(--font)}.ds-rail-link{display:flex;align-items:center;gap:.625rem;min-height:2.25rem;padding:.25rem .5rem;font-size:.8125rem;color:var(--rail-text);text-decoration:none;border-radius:.5rem;transition:background-color 150ms var(--ease)}.ds-rail-link:hover{background:var(--rail-hover)}.ds-rail-link:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-rail-link[aria-current=page]{font-weight:700;color:#fff;background:var(--rail-current)}.ds-disc{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums;border:2px solid var(--rail-line);border-radius:50%}.ds-disc.ds-done{color:var(--rail-bg);background:#fff;border-color:#fff}.ds-rail-link[aria-current=page] .ds-disc{color:var(--on-orange);background:var(--orange);border-color:var(--orange)}"
+    },
+    {
+      "name": "Stop Header",
+      "kind": "custom",
+      "refersTo": "stop-disc",
+      "description": "Workspace header: orange stop disc, title, progress segments, part tabs.",
+      "html": "<header class=\"ds-head\"><h1><span class=\"ds-stop\">11</span>Tabs</h1><p class=\"ds-prog\"><span class=\"ds-seg\"><i class=\"on\"></i><i></i><i></i></span>1 of 3 checks pass</p><nav class=\"ds-parts\"><a href=\"#\" aria-current=\"true\">Part 1: Fix the markup</a><a href=\"#\">Part 2: Add keyboard support</a></nav></header>",
+      "css": ".ds-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;padding:.5rem .75rem 0 1rem;background:var(--surface);border:1px solid var(--line);border-radius:.75rem .75rem 0 0;font-family:var(--font)}.ds-head h1{display:flex;align-items:center;gap:.625rem;margin:0;font-size:1.375rem;font-weight:800;line-height:1.2;color:var(--heading)}.ds-stop{display:inline-grid;place-items:center;width:2rem;height:2rem;font-size:.9375rem;font-weight:800;color:var(--on-orange);background:var(--orange);border-radius:50%}.ds-prog{display:flex;align-items:center;gap:.625rem;margin:0 0 0 auto;font-size:.8125rem;font-weight:700;color:var(--heading)}.ds-seg{display:flex;gap:3px}.ds-seg i{width:.875rem;height:.5rem;background:var(--surface);border:1.5px solid var(--control-border);border-radius:3px}.ds-seg i.on{background:var(--pass);border-color:var(--pass)}.ds-parts{display:flex;flex-basis:100%;gap:.125rem;margin-top:.25rem}.ds-parts a{display:flex;align-items:center;min-height:2.25rem;padding:0 .625rem;font-size:.8125rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}.ds-parts a:hover{color:var(--heading);background:var(--tint)}.ds-parts a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.ds-parts a[aria-current=true]{color:var(--heading);border-bottom-color:var(--heading)}"
+    },
+    {
+      "name": "Screen Reader Guide",
+      "kind": "custom",
+      "refersTo": "speaking-line",
+      "description": "Teal guide bar over a mono transcript; the spoken line is orange-tinted with a Speaking pill.",
+      "html": "<section class=\"ds-guide\"><div class=\"ds-bar\"><h2>Screen reader guide</h2><button aria-pressed=\"true\">Step mode</button></div><ol class=\"ds-tr\"><li>document</li><li class=\"speaking\">tab, One, selected, 1 of 3<span class=\"ds-pill\">Speaking</span></li><li>tab, Two, 2 of 3</li></ol></section>",
+      "css": ".ds-guide{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:.75rem;font-family:var(--font)}.ds-bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;color:var(--bar-text);background:var(--bar-bg)}.ds-bar h2{margin:0 auto 0 0;font-size:.9375rem;font-weight:700}.ds-bar button{padding:.3125rem .75rem;font:600 .8125rem/1.5 var(--font);color:var(--bar-button-text);background:var(--bar-button);border:1.5px solid var(--bar-button);border-radius:.5rem;cursor:pointer}.ds-bar button:hover,.ds-bar button[aria-pressed=true]{background:var(--bar-button-on);border-color:var(--bar-button-on)}.ds-bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-tr{display:flex;flex-direction:column;gap:1px;margin:0;padding:.375rem;list-style:none;counter-reset:l}.ds-tr li{display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;align-items:center;gap:.5rem;padding:.1875rem .625rem;font:.8125rem/1.5 var(--font-mono);counter-increment:l;border-radius:.5rem}.ds-tr li::before{content:counter(l);font-family:var(--font);color:var(--muted)}.ds-tr li.speaking{font-weight:500;color:var(--orange-tint-text);background:var(--orange-tint);outline:1.5px solid var(--orange);outline-offset:-1.5px}.ds-pill{padding:.0625rem .5rem;font:800 .75rem var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--on-orange);background:var(--orange);border-radius:99px}"
+    },
+    {
+      "name": "Wall Label",
+      "kind": "card",
+      "refersTo": "wall-label",
+      "description": "Inset readout of the element under the guide's cursor: role, name, states.",
+      "html": "<section class=\"ds-wall\"><h2>Wall label</h2><dl><dt>Role</dt><dd>tab</dd><dt>Name</dt><dd>One</dd><dt>States</dt><dd>selected</dd></dl></section>",
+      "css": ".ds-wall{padding:.75rem .875rem;font:.8125rem/1.5 var(--font);background:var(--surface-2);border:1px solid var(--control-border);border-radius:.5rem}.ds-wall h2{margin:0 0 .5rem;font-size:.9375rem;font-weight:700;color:var(--heading)}.ds-wall dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.125rem .75rem;margin:0}.ds-wall dt{color:var(--muted)}.ds-wall dd{margin:0;font-weight:600;color:var(--heading)}"
+    },
+    {
+      "name": "Check Rows",
+      "kind": "custom",
+      "refersTo": "check-passed-note",
+      "description": "Passed: green filled circle. Failing: empty ring, muted Not yet, Hint button.",
+      "html": "<ul class=\"ds-checks\"><li class=\"passed\"><span class=\"ic\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span class=\"lb\">The automated audit finds no violations</span><span class=\"st\">Passed</span></li><li class=\"failing\"><span class=\"ic\"></span><span class=\"lb\">Each tab controls its panel</span><span class=\"st\">Not yet</span><button>Hint</button></li></ul>",
+      "css": ".ds-checks{display:flex;flex-direction:column;gap:.25rem;margin:0;padding:0;list-style:none;font-family:var(--font)}.ds-checks li{display:grid;grid-template-columns:1.25rem minmax(0,1fr) auto;align-items:center;gap:.25rem .5rem;padding:.5rem .625rem;font-size:.8125rem;line-height:1.35;border-radius:.5rem}.ds-checks .ic{grid-row:1;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%}.ds-checks .passed .ic{color:var(--on-accent);background:var(--pass)}.ds-checks .failing .ic{border:2px solid var(--control-border)}.ds-checks .lb{grid-column:2/4}.ds-checks .st{grid-column:2;font-size:.75rem;font-weight:700}.ds-checks .passed .st{color:var(--pass-text)}.ds-checks .failing .st{color:var(--muted)}.ds-checks button{grid-column:3;padding:.0625rem .5rem;font:600 .75rem var(--font);color:var(--heading);background:var(--surface);border:1.5px solid var(--control-border);border-radius:.5rem;cursor:pointer}.ds-checks button:hover{background:var(--tint)}.ds-checks button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Task Card",
+      "kind": "card",
+      "refersTo": "task-card",
+      "description": "Your exhibit: the one outlined card in the theory column.",
+      "html": "<section class=\"ds-task\"><h2>Your exhibit</h2><p>Make it a proper tab widget: a tab list named <code>Sections</code>.</p></section>",
+      "css": ".ds-task{padding:.875rem 1rem;font:.9375rem/1.5 var(--font);color:var(--text);background:var(--surface);border:1.5px solid var(--heading);border-radius:.75rem}.ds-task h2{margin:0 0 .25rem;font-size:.9375rem;font-weight:700;color:var(--heading)}.ds-task p{margin:0}.ds-task code{padding:1px 5px;font:500 .85em var(--font-mono);color:var(--heading);background:var(--tint);border-radius:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Audio Guide",
+    "overview": "Each lesson is a numbered stop on a museum audio guide. The learner builds the exhibit in the editor, and the guide pane says it out loud. The world is a bright gallery: a near-white ground, deep museum teal for wayfinding and authority (the lesson rail, headings, primary controls, the guide bar), warm orange only for \"you are here\" and \"being spoken\", and green only for things the learner has earned. Dark scheme keeps every role and inverts the ground to a deep teal-ink.\n\nThe screen is a dense working tool, not a landing page. It is built for a desk monitor (1280 to 1920 px), keyboard first. The code editor always gets the most room. Everything else (theory slide, preview, wall label, guide, checks, tree) sits around it in calm, flat panes held by hairlines rather than shadows. The tone is friendly and encouraging: failing checks read \"Not yet\" in neutral ink with a Hint button, never as red errors, and a finished exercise gets one small authored moment on the stop disc.\n\nThe interface practises what it teaches. Every pane is a labelled region with a real heading, every toggle is a real `aria-pressed` button, and focus is always a thick teal ring.",
+    "keyCharacteristics": [
+      "Gallery-white ground, museum-teal ink and chrome, orange for the present moment, green for passes.",
+      "Figtree for UI and prose; JetBrains Mono for code and for everything the screen reader says.",
+      "Numbered stop discs in the rail and in the lesson header.",
+      "One workspace panel: header box on top, a panes box below, read as a single 12px-rounded panel.",
+      "Flat: hairline borders and tonal insets, no shadows.",
+      "Same roles in light and dark; WCAG 2.2 AA in both."
+    ],
+    "rules": [
+      {
+        "name": "The Orange Means Now Rule",
+        "body": "Orange marks only the present: the current stop, the phrase being spoken, the guide's cursor. It is never decoration, never a warning, never a second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Not Yet Rule",
+        "body": "A failing check is neutral (muted text, an empty ring, \"Not yet\"). Red is reserved for code that throws and for removed diff lines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Green Rule",
+        "body": "Green appears only where the learner passed something: check icons, progress segments, the completion note.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spoken Mono Rule",
+        "body": "Anything the screen reader says or the browser computes (transcript, spoken phrase, accessibility tree, code) is set in JetBrains Mono. Everything a person wrote for the learner is Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Code Gets the Room Rule",
+        "body": "The editor pane is the widest thing on screen. At 1440×900 it shows at least 80 code columns. A new panel must not take width from the editor; it goes below it in the panes, or in the side column.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Gallery Rule",
+        "body": "No box shadows. A surface is lifted by tone and a hairline, never by blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use museum teal for headings, primary and pressed buttons, the rail and the guide bar, and the 3px focus ring.",
+      "**Do** keep orange for the current stop, the spoken phrase and the guide's cursor only.",
+      "**Do** say \"Not yet\" with a Hint for failing checks, in muted ink with an empty ring.",
+      "**Do** set code, the transcript, the spoken phrase and the accessibility tree in JetBrains Mono.",
+      "**Do** give every pane a real `h2` and region label, and use `aria-pressed` buttons for toggles.",
+      "**Do** nest radii 12px → 8px → 6px and keep borders at 1px for containers, 1.5px for controls.",
+      "**Do** keep at least 80 code columns at 1440×900 when adding anything to the workspace.",
+      "**Do** define any new colour as a custom property in both the light and the dark block of `main.css`."
+    ],
+    "donts": [
+      "**Don't** add box shadows; lift with tone and a hairline.",
+      "**Don't** colour a failing check red or use red for anything but thrown errors and removed diff lines.",
+      "**Don't** put white text on stop orange; it carries teal text.",
+      "**Don't** use orange as decoration or as a warning colour; notices use the warm yellow banner tokens.",
+      "**Don't** add uppercase labels other than the \"Speaking\" state badge.",
+      "**Don't** let a new panel sit beside the editor or take its width.",
+      "**Don't** theme the preview iframe dark; it shows the learner's page in the light scheme."
+    ]
+  }
+}
