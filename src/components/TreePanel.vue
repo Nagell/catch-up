@@ -5,8 +5,8 @@ defineProps<{ nodes: readonly AccessibleNode[]; pending: boolean }>()
 </script>
 
 <template>
-  <section class="panel" aria-labelledby="tree-heading">
-    <h3 id="tree-heading">Accessibility tree</h3>
+  <section class="side-panel tree-panel" aria-labelledby="tree-heading">
+    <h2 id="tree-heading">Accessibility tree</h2>
     <p class="note">Role, name, description and states the browser exposes for the preview.</p>
     <p v-if="pending" class="note">Reading the preview…</p>
     <p v-else-if="nodes.length === 0" class="note">No accessible elements.</p>

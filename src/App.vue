@@ -21,8 +21,7 @@ function skipToEditor(): void {
 
 <template>
   <a class="skip-link" href="#code-editor" @click.prevent="skipToEditor">Skip to the code editor</a>
-  <header class="app-header">
-    <p class="app-title">ARIA training</p>
+  <div class="shell">
     <div v-if="safe" class="banner" role="group" aria-label="Safe mode">
       <p>
         Safe mode is on: your JavaScript does not run, so a frozen page can be fixed. HTML and CSS
@@ -30,8 +29,6 @@ function skipToEditor(): void {
         <a :href="leaveSafeHref">Leave safe mode</a>
       </p>
     </div>
-  </header>
-  <div class="layout">
     <LessonNav />
     <main id="main" ref="main" tabindex="-1">
       <RouterView />

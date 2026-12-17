@@ -5,6 +5,8 @@ import type { Check } from '@/engine/contract'
 import { renderFrame } from '@/engine/render'
 import type { RenderedFrame } from '@/engine/render'
 import { createStepper, isAbortError, runExercise } from '@/engine/run'
+import { extractTree, nodeAt } from '@/engine/tree'
+import type { AccessibleNode } from '@/engine/contract'
 import type { RunResult, Stepper } from '@/engine/run'
 
 /** What step mode can do: move the reading cursor or press a key. */
@@ -37,6 +39,10 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
   const announcement = ref('')
   const stepMode = ref(false)
   const spoken = ref('')
+  /** Position of the spoken phrase in the transcript, -1 when unknown. */
+  const spokenIndex = ref(-1)
+  /** The element the reader cursor is on (or ended on) in the visible preview. */
+  const current = shallowRef<AccessibleNode | null>(null)
 
   let frame: RenderedFrame | undefined
   let stepper: Stepper | undefined
@@ -73,15 +79,56 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
     await current?.stop()
   }
 
+  /** Where `phrase` sits in the transcript: the match nearest the position the move should reach. */
+  function locate(phrase: string, expected: number): number {
+    const list = result.value?.transcript ?? []
+    let best = -1
+    list.forEach((item, index) => {
+      if (
+        item === phrase &&
+        (best === -1 || Math.abs(index - expected) <= Math.abs(best - expected))
+      )
+        best = index
+    })
+    return best
+  }
+
+  /** The reader draws its cursor as a dashed black box; draw it in the app's orange instead. */
+  function paintCursor(): void {
+    const orange =
+      getComputedStyle(document.documentElement).getPropertyValue('--orange').trim() || '#f28c28'
+    frame?.doc.querySelectorAll<HTMLElement>('div[aria-hidden="true"]').forEach((el) => {
+      if (!el.style.border.includes('dashed')) return
+      el.style.border = `3px solid ${orange}`
+      el.style.outline = '1.5px solid #0e3b43'
+    })
+  }
+
+  /** Publish the phrase and cursor element after the reader moved. */
+  function publish(phrase: string, expected: number): void {
+    spoken.value = phrase
+    spokenIndex.value = locate(phrase, expected)
+    // The cursor lives in the visible frame, so read its tree there, not from the run result.
+    const tree = frame && stepper ? extractTree(frame.doc.body) : []
+    current.value = nodeAt(tree, stepper?.current() ?? null)
+    paintCursor()
+  }
+
   async function startStepper(): Promise<void> {
     await stopStepper()
     if (!frame) return
     stepper = createStepper(frame)
-    spoken.value = await stepper.start()
+    const phrase = await stepper.start()
+    paintCursor()
+    spokenIndex.value = -1
+    current.value = null
+    spoken.value = phrase
   }
 
   async function update(signal: AbortSignal): Promise<void> {
     const code = { ...options.code.value }
+    spokenIndex.value = -1
+    current.value = null
     await stopStepper()
     try {
       const iframe = options.preview.value
@@ -131,9 +178,10 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
       // The reader moves focus into the preview; give it back to the button that was used.
       const active = document.activeElement
       try {
-        if (action === 'next') spoken.value = await stepper.next()
-        else if (action === 'previous') spoken.value = await stepper.previous()
-        else spoken.value = await stepper.press(action.key)
+        const from = spokenIndex.value
+        if (action === 'next') publish(await stepper.next(), from + 1)
+        else if (action === 'previous') publish(await stepper.previous(), from - 1)
+        else publish(await stepper.press(action.key), from)
       } finally {
         if (active instanceof HTMLElement) active.focus()
       }
@@ -165,6 +213,8 @@ export function useExerciseSession(options: ExerciseSessionOptions) {
     complete,
     stepMode,
     spoken,
+    spokenIndex,
+    current,
     /** Run now instead of after the pause (used after Reset). */
     runNow: () => {
       announceNext = true

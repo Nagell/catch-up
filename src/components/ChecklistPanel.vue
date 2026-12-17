@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Check, Circle } from '@lucide/vue'
 import { ref } from 'vue'
 import type { CheckOutcome, RunResult } from '@/engine/run'
 
@@ -23,19 +24,22 @@ function hintId(check: CheckOutcome): string {
 </script>
 
 <template>
-  <section class="panel" aria-labelledby="checklist-heading">
-    <h3 id="checklist-heading">Checklist</h3>
+  <section class="side-panel checks-panel" aria-labelledby="checklist-heading">
+    <h2 id="checklist-heading">Checks</h2>
     <p v-if="failure" class="note">Could not analyse the code: {{ failure }}</p>
     <p v-if="!result" class="note">Running checks…</p>
     <template v-else>
-      <p class="summary">{{ summary }}</p>
+      <p class="summary visually-hidden">{{ summary }}</p>
       <ul class="checks">
         <li
           v-for="check in result.checks"
           :key="check.id"
           :class="check.passed ? 'passed' : 'failing'"
         >
-          <span class="icon" aria-hidden="true">{{ check.passed ? '✓' : '○' }}</span>
+          <span class="icon" aria-hidden="true">
+            <Check v-if="check.passed" :size="14" :stroke-width="3" />
+            <Circle v-else :size="14" :stroke-width="3" />
+          </span>
           <span class="check-label">{{ check.label }}</span>
           <span class="status">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
           <template v-if="!check.passed">
@@ -57,7 +61,7 @@ function hintId(check: CheckOutcome): string {
       </ul>
       <p v-if="complete" class="complete">Exercise complete. Every check passes.</p>
       <template v-if="result.tips.length">
-        <h4>Tips</h4>
+        <h3>Tips</h3>
         <ul class="tips">
           <li v-for="tip in result.tips" :key="tip.message">{{ tip.message }}</li>
         </ul>

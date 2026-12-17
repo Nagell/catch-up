@@ -61,10 +61,19 @@ function toKeyboardInput(key: string): string {
   const main = parts.pop() ?? ''
   const mods = parts
   const token = main.length === 1 ? main.replace(/[{[]/g, (c) => c + c) : `{${main}}`
-  return mods.map((m) => `{${m}>}`).join('') + token + mods.reverse().map((m) => `{/${m}}`).join('')
+  return (
+    mods.map((m) => `{${m}>}`).join('') +
+    token +
+    mods
+      .reverse()
+      .map((m) => `{/${m}}`)
+      .join('')
+  )
 }
 
-async function snapshot(frame: RenderedFrame): Promise<{ tree: AccessibleNode[]; transcript: string[] }> {
+async function snapshot(
+  frame: RenderedFrame,
+): Promise<{ tree: AccessibleNode[]; transcript: string[] }> {
   return { tree: extractTree(frame.doc.body), transcript: await readThrough(frame.doc, frame.win) }
 }
 
@@ -194,6 +203,8 @@ export interface Stepper {
   press(key: string): Promise<string>
   /** Activate the item under the cursor. */
   act(): Promise<string>
+  /** The DOM node under the reader's cursor, or null when not started. */
+  current(): Node | null
   /** Stop and release the lock. Safe to call when not started. */
   stop(): Promise<void>
 }
@@ -242,6 +253,9 @@ export function createStepper(frame: RenderedFrame): Stepper {
       active()
       await virtual.act()
       return spokenNow()
+    },
+    current() {
+      return release ? virtual.activeNode : null
     },
     async stop() {
       if (!release) return

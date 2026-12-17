@@ -5,7 +5,19 @@ import type { AccessibleNode } from './contract'
 const TRANSPARENT_ROLES = new Set(['generic', 'presentation', 'none'])
 
 /** `aria-*` attributes copied into `states` (name without the `aria-` prefix). */
-const ARIA_STATES = ['expanded', 'pressed', 'checked', 'selected', 'disabled', 'invalid', 'current', 'haspopup', 'required', 'modal', 'level']
+const ARIA_STATES = [
+  'expanded',
+  'pressed',
+  'checked',
+  'selected',
+  'disabled',
+  'invalid',
+  'current',
+  'haspopup',
+  'required',
+  'modal',
+  'level',
+]
 
 function isHidden(el: Element): boolean {
   if (el.getAttribute('aria-hidden') === 'true' || el.hasAttribute('hidden')) return true
@@ -27,15 +39,32 @@ function readStates(el: Element, role: string): Record<string, string> {
   }
   if (isNativeDisabled(el)) states['disabled'] = 'true'
   const input = el as HTMLInputElement
-  if (el.localName === 'input' && !('checked' in states) && (input.type === 'checkbox' || input.type === 'radio')) {
+  if (
+    el.localName === 'input' &&
+    !('checked' in states) &&
+    (input.type === 'checkbox' || input.type === 'radio')
+  ) {
     states['checked'] = String(input.checked)
   }
-  if (['input', 'select', 'textarea'].includes(el.localName) && input.required) states['required'] = 'true'
+  if (['input', 'select', 'textarea'].includes(el.localName) && input.required)
+    states['required'] = 'true'
   if (role === 'heading' && !('level' in states)) {
     const match = /^H([1-6])$/.exec(el.tagName)
     if (match) states['level'] = match[1]!
   }
   return states
+}
+
+/**
+ * The tree entry for `node` or its nearest ancestor that has one (a text node
+ * belongs to its element). Null when none of them is in the tree.
+ */
+export function nodeAt(tree: readonly AccessibleNode[], node: Node | null): AccessibleNode | null {
+  for (let n: Node | null = node; n; n = n.parentNode) {
+    const hit = tree.find((entry) => entry.element === n)
+    if (hit) return hit
+  }
+  return null
 }
 
 /**
@@ -52,7 +81,9 @@ export function extractTree(root: Element): AccessibleNode[] {
   function walk(el: Element, depth: number): void {
     if (isHidden(el)) return
     // dom-accessibility-api gives <input type=password> no role; readers announce a textbox.
-    const role = getRole(el) ?? (el.localName === 'input' && (el as HTMLInputElement).type === 'password' ? 'textbox' : null)
+    const role =
+      getRole(el) ??
+      (el.localName === 'input' && (el as HTMLInputElement).type === 'password' ? 'textbox' : null)
     let childDepth = depth
     if (role && !TRANSPARENT_ROLES.has(role)) {
       nodes.push({

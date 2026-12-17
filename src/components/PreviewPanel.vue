@@ -8,12 +8,12 @@ defineExpose({ iframe })
 </script>
 
 <template>
-  <section class="panel" aria-labelledby="preview-heading">
-    <h3 id="preview-heading">Preview</h3>
+  <section class="preview" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Live preview</h2>
     <iframe ref="iframe" class="preview-frame" title="Preview of your code" />
     <div role="status" class="errors">
       <template v-if="errors.length">
-        <h4>Errors in your JavaScript</h4>
+        <h3>Errors in your JavaScript</h3>
         <ul>
           <li v-for="message in errors" :key="message">
             <code>{{ message }}</code>

@@ -26,6 +26,8 @@ export interface ProgressData {
   lessons: Record<string, SavedLesson>
   /** Keyed `course/lesson/exercise`. */
   exercises: Record<string, SavedExercise>
+  /** The learner's choice for the lesson list; absent until they choose. */
+  railCollapsed?: boolean
 }
 
 export interface Progress {
@@ -41,6 +43,9 @@ export interface Progress {
   resetCode(key: string, code: ExerciseCode, starterHash: string): void
   markDone(key: string, code: ExerciseCode, starterHash: string): void
   isDone(key: string): boolean
+  /** Whether the learner collapsed the lesson list; undefined until they choose. */
+  getRailCollapsed(): boolean | undefined
+  setRailCollapsed(collapsed: boolean): void
   /** Write pending changes now. */
   flush(): void
   /** Flush and stop listening for `pagehide`. */
@@ -84,12 +89,13 @@ function isSavedLesson(value: unknown): value is SavedLesson {
 
 function isProgressData(value: unknown): value is ProgressData {
   if (!isRecord(value)) return false
-  const { last, lessons, exercises } = value
+  const { last, lessons, exercises, railCollapsed } = value
   const lastOk =
     last === null ||
     (isRecord(last) && typeof last.course === 'string' && typeof last.lesson === 'string')
   return (
     lastOk &&
+    (railCollapsed === undefined || typeof railCollapsed === 'boolean') &&
     isRecord(lessons) &&
     Object.values(lessons).every(isSavedLesson) &&
     isRecord(exercises) &&
@@ -196,6 +202,12 @@ export function createProgress(options: ProgressOptions = {}): Progress {
       changed()
     },
     isDone: (key) => data.exercises[key]?.done === true,
+    getRailCollapsed: () => data.railCollapsed,
+    setRailCollapsed(collapsed) {
+      if (data.railCollapsed === collapsed) return
+      data.railCollapsed = collapsed
+      changed()
+    },
     flush,
     dispose() {
       flush()

@@ -4,7 +4,9 @@ import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
 import { Annotation, EditorState } from '@codemirror/state'
 import type { Extension } from '@codemirror/state'
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
 import { EditorView, keymap } from '@codemirror/view'
+import { tags } from '@lezer/highlight'
 import { basicSetup } from 'codemirror'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { ExerciseCode } from '@/content/types'
@@ -30,17 +32,50 @@ const active = ref<Tab>('html')
 const states: Partial<Record<Tab, EditorState>> = {}
 let view: EditorView | undefined
 
-// The editor is a light surface in both colour schemes: CodeMirror's default
-// syntax colours are made for a light background.
+// Colours come from CSS variables, so the editor follows the colour scheme.
 const theme = EditorView.theme(
   {
-    '&': { backgroundColor: '#ffffff', color: '#1b1f24', minHeight: '12rem' },
-    '.cm-content': { fontFamily: 'var(--font-mono)', fontSize: '0.9rem' },
-    // The default active-line tint lowers the contrast of some syntax colours below AA.
+    '&': { backgroundColor: 'var(--code-bg)', color: 'var(--code-text)' },
+    '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.65', overflow: 'visible' },
+    '.cm-content': { caretColor: 'var(--code-caret)' },
+    '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--code-caret)' },
+    // The default active-line tint would lower the contrast of some syntax colours.
     '.cm-activeLine': { backgroundColor: 'transparent' },
-    '.cm-gutters': { backgroundColor: '#f3f4f6', color: '#4b5563', border: 'none' },
+    '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--code-text)' },
+    '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
+      { backgroundColor: 'var(--code-selection)' },
+    '.cm-gutters': {
+      backgroundColor: 'var(--code-bg)',
+      color: 'var(--code-gutter)',
+      border: 'none',
+    },
+    '.cm-matchingBracket': {
+      backgroundColor: 'var(--code-selection)',
+      outline: '1px solid var(--code-gutter)',
+    },
   },
   { dark: false },
+)
+
+const highlight = syntaxHighlighting(
+  HighlightStyle.define([
+    { tag: [tags.tagName, tags.keyword, tags.standard(tags.tagName)], color: 'var(--syn-tag)' },
+    { tag: [tags.attributeName, tags.propertyName, tags.variableName], color: 'var(--syn-attr)' },
+    {
+      tag: [tags.attributeValue, tags.string, tags.number, tags.bool],
+      color: 'var(--syn-string)',
+    },
+    {
+      tag: [tags.angleBracket, tags.punctuation, tags.bracket, tags.operator, tags.separator],
+      color: 'var(--syn-punct)',
+    },
+    { tag: [tags.comment, tags.meta], color: 'var(--syn-punct)', fontStyle: 'italic' },
+    {
+      tag: [tags.function(tags.variableName), tags.definition(tags.variableName)],
+      color: 'var(--syn-tag)',
+    },
+    { tag: tags.invalid, color: 'var(--syn-invalid)' },
+  ]),
 )
 
 function extensionsFor(tab: Tab): Extension[] {
@@ -57,6 +92,7 @@ function extensionsFor(tab: Tab): Extension[] {
       'aria-describedby': HINT_ID,
     }),
     theme,
+    highlight,
     EditorView.updateListener.of((update) => {
       if (!update.docChanged || update.transactions.some((t) => t.annotation(external))) return
       emit('update:modelValue', { ...props.modelValue, [tab]: update.state.doc.toString() })
@@ -115,7 +151,10 @@ watch(
         JavaScript
       </button>
     </div>
-    <p :id="HINT_ID" class="hint">Press Escape, then Tab, to leave the editor.</p>
     <div ref="host" class="editor-host" />
+    <div class="editor-foot">
+      <p :id="HINT_ID" class="hint">Press Escape, then Tab, to leave the editor.</p>
+      <slot />
+    </div>
   </div>
 </template>

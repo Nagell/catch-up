@@ -1,17 +1,21 @@
 <script setup lang="ts">
+import { Eye, RotateCcw } from '@lucide/vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import type { Exercise } from '@/content/types'
 import { useAppContext } from '@/keys'
 import { exerciseKey } from '@/progress'
+import type { CheckProgress } from '@/views/progress-types'
 import ChecklistPanel from './ChecklistPanel.vue'
 import CodeEditor from './CodeEditor.vue'
 import PreviewPanel from './PreviewPanel.vue'
 import SolutionDialog from './SolutionDialog.vue'
 import TranscriptPanel from './TranscriptPanel.vue'
 import TreePanel from './TreePanel.vue'
+import WallLabel from './WallLabel.vue'
 import { useExerciseSession } from './useExerciseSession'
 
 const props = defineProps<{ courseId: string; lessonId: string; exercise: Exercise }>()
+const emit = defineEmits<{ progress: [value: CheckProgress | null] }>()
 
 const { progress, safe } = useAppContext()
 const key = exerciseKey(props.courseId, props.lessonId, props.exercise.id)
@@ -34,6 +38,8 @@ const {
   complete,
   stepMode,
   spoken,
+  spokenIndex,
+  current,
   runNow,
   setStepMode,
   step,
@@ -44,6 +50,23 @@ const {
   preview,
   onComplete: (checked) => progress.markDone(key, checked, starterHash),
 })
+
+// The header of the lesson screen shows the counts; null until the first run.
+watch(
+  [result, complete],
+  ([run, done]) =>
+    emit(
+      'progress',
+      run
+        ? {
+            passed: run.checks.filter((c) => c.passed).length,
+            total: run.checks.length,
+            complete: done,
+          }
+        : null,
+    ),
+  { immediate: true },
+)
 
 watch(code, (value) => progress.saveCode(key, value, starterHash), { deep: true })
 
@@ -70,35 +93,48 @@ async function reset(): Promise<void> {
 
 <template>
   <div class="workspace">
-    <!-- eslint-disable-next-line vue/no-v-html -- lesson content is trusted repo code -->
-    <div class="intro" v-html="exercise.introHtml" />
-    <div v-if="stale" class="notice" role="group" aria-label="Lesson updated">
-      <p>
-        This exercise changed after you saved your code. Your saved code is shown. To start from the
-        new starter, reset it.
-      </p>
-      <button type="button" @click="reset">Reset to the new starter</button>
-    </div>
-    <div class="panels">
-      <section class="panel panel-editor" aria-labelledby="editor-heading">
-        <h3 id="editor-heading">Code editor</h3>
-        <CodeEditor v-model="code" :has-js="hasJs" />
-        <div class="button-row">
-          <button ref="solutionButton" type="button" @click="showSolution">Show solution</button>
-          <button type="button" @click="reset">Reset</button>
-        </div>
+    <div class="panes">
+      <div v-if="stale" class="notice" role="group" aria-label="Lesson updated">
+        <p>
+          This exercise changed after you saved your code. Your saved code is shown. To start from
+          the new starter, reset it.
+        </p>
+        <button type="button" @click="reset">Reset to the new starter</button>
+      </div>
+      <section class="pane pane-editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading" class="visually-hidden">Code editor</h2>
+        <CodeEditor v-model="code" :has-js="hasJs">
+          <div class="button-row">
+            <button ref="solutionButton" type="button" @click="showSolution">
+              <Eye :size="16" aria-hidden="true" />
+              Show solution
+            </button>
+            <button type="button" @click="reset">
+              <RotateCcw :size="16" aria-hidden="true" />
+              Reset
+            </button>
+          </div>
+        </CodeEditor>
       </section>
-      <PreviewPanel ref="previewPanel" :errors="errors" />
-      <TranscriptPanel
-        :phrases="result?.transcript ?? []"
-        :pending="result === null"
-        :step-mode="stepMode"
-        :spoken="spoken"
-        @toggle="setStepMode(!stepMode)"
-        @step="step"
-      />
-      <TreePanel :nodes="result?.tree ?? []" :pending="result === null" />
+      <div class="stage">
+        <div class="stage-left">
+          <PreviewPanel ref="previewPanel" :errors="errors" />
+          <WallLabel :node="current" :step-mode="stepMode" />
+        </div>
+        <TranscriptPanel
+          :phrases="result?.transcript ?? []"
+          :pending="result === null"
+          :step-mode="stepMode"
+          :spoken="spoken"
+          :speaking-index="spokenIndex"
+          @toggle="setStepMode(!stepMode)"
+          @step="step"
+        />
+      </div>
+    </div>
+    <div class="side">
       <ChecklistPanel :result="result" :summary="summary" :complete="complete" :failure="failure" />
+      <TreePanel :nodes="result?.tree ?? []" :pending="result === null" />
     </div>
     <div
       class="visually-hidden"

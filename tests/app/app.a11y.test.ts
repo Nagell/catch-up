@@ -1,7 +1,7 @@
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { cdp, page } from 'vitest/browser'
-import { LONG, mountApp, typeCode } from './harness'
+import { editorView, LONG, mountApp, typeCode } from './harness'
 import type { MountedApp } from './harness'
 
 let mounted: MountedApp | undefined
@@ -52,7 +52,7 @@ describe.each(['light', 'dark'] as const)('app accessibility, %s scheme', (schem
     mounted = await openBusyLesson()
     // Proves the stylesheet is applied and follows the emulated scheme.
     expect(getComputedStyle(document.body).backgroundColor).toBe(
-      scheme === 'dark' ? 'rgb(20, 23, 28)' : 'rgb(255, 255, 255)',
+      scheme === 'dark' ? 'rgb(10, 42, 48)' : 'rgb(250, 250, 247)',
     )
     expect(await violationsIn(mounted.host)).toEqual([])
   })
@@ -89,7 +89,7 @@ describe('regression guard', () => {
     mounted = await mountApp({ path: '/demo/buttons' })
     await expect.element(page.getByRole('button', { name: 'Reset', exact: true })).toBeVisible()
     const reset = [...mounted.host.querySelectorAll('button')].find(
-      (b) => b.textContent === 'Reset',
+      (b) => b.textContent?.trim() === 'Reset',
     )!
     reset.textContent = ''
     const problems = await violationsIn(mounted.host)
@@ -100,35 +100,48 @@ describe('regression guard', () => {
 describe('layout', () => {
   afterEach(() => page.viewport(414, 896))
 
-  test('at 1440 px the editor, preview, screen reader, tree and checklist are all visible in two rows', async () => {
+  test('at 1440 px every panel is on screen and the editor shows at least 80 columns', async () => {
     await page.viewport(1440, 900)
     await expect.poll(() => window.innerWidth).toBe(1440)
     mounted = await mountApp({ path: '/demo/buttons' })
-    const names = ['Code editor', 'Preview', 'Screen reader', 'Accessibility tree', 'Checklist']
-    const boxes = names.map((name) => {
-      const panel = [...mounted!.host.querySelectorAll('section.panel')].find(
-        (el) => el.querySelector('h3')?.textContent === name,
-      )
-      if (!panel) throw new Error(`No panel named ${name}`)
-      return panel.getBoundingClientRect()
-    })
-    boxes.forEach((box, i) => {
-      expect(box.width, names[i]).toBeGreaterThan(150)
-      expect(box.right, names[i]).toBeLessThanOrEqual(1440)
-    })
-    // Row 1: editor (wide) and preview; row 2: screen reader, tree, checklist.
-    const [editor, preview, reader, tree, checklist] = boxes as [
-      DOMRect,
-      DOMRect,
-      DOMRect,
-      DOMRect,
-      DOMRect,
+    await document.fonts.ready
+    const names = [
+      
+      'Your exhibit',
+      'Live preview',
+      'Wall label',
+      'Screen reader guide',
+      'Checks',
+      'Accessibility tree',
     ]
-    expect(editor.width).toBeGreaterThan(400)
-    expect(preview.top).toBe(editor.top)
-    expect(preview.left).toBeGreaterThanOrEqual(editor.right - 1)
-    for (const box of [tree, checklist]) expect(box.top).toBe(reader.top)
-    expect(tree.left).toBeGreaterThanOrEqual(reader.right - 1)
-    expect(checklist.left).toBeGreaterThanOrEqual(tree.right - 1)
+    for (const name of names) {
+      const heading = [...mounted.host.querySelectorAll('h2')].find((h) => h.textContent === name)
+      if (!heading) throw new Error(`No panel named ${name}`)
+      const box = heading.getBoundingClientRect()
+      expect(box.width, name).toBeGreaterThan(50)
+      expect(box.left, name).toBeGreaterThanOrEqual(0)
+      expect(box.right, name).toBeLessThanOrEqual(1440)
+    }
+    const editor = editorView(mounted.host)
+    await expect
+      .poll(() => Math.floor(editor.contentDOM.clientWidth / editor.defaultCharacterWidth), LONG)
+      .toBeGreaterThanOrEqual(80)
+    // Lesson list starts as discs only below 1600 px.
+    await expect
+      .element(page.getByRole('button', { name: 'Lesson titles' }))
+      .toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('the lesson list choice is remembered and replaces the width default', async () => {
+    await page.viewport(1440, 900)
+    mounted = await mountApp({ path: '/demo/buttons' })
+    const toggle = page.getByRole('button', { name: 'Lesson titles' })
+    await toggle.click()
+    await expect.element(toggle).toHaveAttribute('aria-expanded', 'true')
+    mounted.progress.flush()
+    expect(mounted.progress.getRailCollapsed()).toBe(false)
+    expect(JSON.parse(mounted.storage.getItem('a11y-training:v1') ?? '{}').railCollapsed).toBe(
+      false,
+    )
   })
 })

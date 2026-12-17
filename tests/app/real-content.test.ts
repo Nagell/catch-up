@@ -30,7 +30,7 @@ async function open(path: string): Promise<HTMLElement> {
 describe('the real content in the app', () => {
   test('the list shows every lesson of every course, numbered from 1 in order', async () => {
     const host = await open('/')
-    const lists = [...host.querySelectorAll('.lesson-nav ol')]
+    const lists = [...host.querySelectorAll('.lesson-nav .course')]
     expect(lists).toHaveLength(courses.length)
     lists.forEach((list, index) => {
       const course = courses[index]!
