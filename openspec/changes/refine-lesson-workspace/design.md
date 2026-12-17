@@ -4,6 +4,8 @@
 
 The lesson screen was rebuilt in the Audio Guide direction (commit b99f7ec; DESIGN.md; direction contract `.impeccable/surfaces/src-views-lessonview-vue.md`). The owner's review asks for a different arrangement, resizable panes, a focus-following step mode and a visual quality pass. Step mode today uses `createStepper` (`src/engine/run.ts`) on the visible preview through `virtual.next/previous/press`, and the UI returns focus to the pressed button (`useExerciseSession.ts`). See proposal.md for the full list.
 
+**Spike result (task 1.1, `tests/app/stepper-focus.test.ts`):** the virtual reader follows real focus in a visible frame on its own. `virtual.start({ container })` registers a `focusin` listener, so `element.focus()` and user-event Tab move `virtual.activeNode`, the cursor box and `lastSpokenPhrase()` ("button, Menu, not expanded"). It does not re-announce a state change such as `aria-expanded` after Enter; dispatching a synthetic `focusin` on the focused element makes it re-announce ("button, Menu, expanded"). So no `start({ container: element })` fallback is needed: the guide listens to the reader, and a `MutationObserver` on the state attributes triggers the synthetic `focusin`.
+
 ## Goals / Non-Goals
 
 **Goals:**
