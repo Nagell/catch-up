@@ -3,7 +3,10 @@ id: buttons
 title: Buttons
 order: 1
 sources:
-  - { title: "MDN: button element", url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button" }
+  - {
+      title: 'MDN: button element',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button',
+    }
 ---
 
 # Why buttons

@@ -44,7 +44,10 @@ for (const [lessonPath, loadLesson] of Object.entries(lessonModules)) {
         const { starterFailed, solutionFailed } = await verifyExercise(exercise, checks)
 
         const solutionReport = solutionFailed
-          .map((f) => `${name}/${exercise.id}: solution fails check "${f.id}"${f.message ? `: ${f.message}` : ''}`)
+          .map(
+            (f) =>
+              `${name}/${exercise.id}: solution fails check "${f.id}"${f.message ? `: ${f.message}` : ''}`,
+          )
           .join('\n')
         expect(solutionFailed, solutionReport).toEqual([])
         expect(

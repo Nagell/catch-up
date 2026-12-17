@@ -15,14 +15,38 @@ interface NativeEquivalent {
 }
 
 const NATIVE: Record<string, NativeEquivalent> = {
-  button: { tags: ['button'], suggestion: '<button>', benefit: 'focusable, keyboard and name for free' },
-  link: { tags: ['a', 'area'], suggestion: '<a href>', benefit: 'focusable, Enter key and navigation for free' },
-  checkbox: { tags: ['input'], suggestion: '<input type="checkbox">', benefit: 'focusable, Space key and checked state for free' },
-  radio: { tags: ['input'], suggestion: '<input type="radio">', benefit: 'grouping, arrow keys and checked state for free' },
-  heading: { tags: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], suggestion: '<h1>-<h6>', benefit: 'role and level for free' },
+  button: {
+    tags: ['button'],
+    suggestion: '<button>',
+    benefit: 'focusable, keyboard and name for free',
+  },
+  link: {
+    tags: ['a', 'area'],
+    suggestion: '<a href>',
+    benefit: 'focusable, Enter key and navigation for free',
+  },
+  checkbox: {
+    tags: ['input'],
+    suggestion: '<input type="checkbox">',
+    benefit: 'focusable, Space key and checked state for free',
+  },
+  radio: {
+    tags: ['input'],
+    suggestion: '<input type="radio">',
+    benefit: 'grouping, arrow keys and checked state for free',
+  },
+  heading: {
+    tags: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+    suggestion: '<h1>-<h6>',
+    benefit: 'role and level for free',
+  },
   list: { tags: ['ul', 'ol'], suggestion: '<ul> or <ol>', benefit: 'role and item count for free' },
   listitem: { tags: ['li'], suggestion: '<li>', benefit: 'role and position for free' },
-  textbox: { tags: ['input', 'textarea'], suggestion: '<input> or <textarea>', benefit: 'editing, focus and label support for free' },
+  textbox: {
+    tags: ['input', 'textarea'],
+    suggestion: '<input> or <textarea>',
+    benefit: 'editing, focus and label support for free',
+  },
   img: { tags: ['img'], suggestion: '<img alt>', benefit: 'role and text alternative for free' },
   navigation: { tags: ['nav'], suggestion: '<nav>', benefit: 'landmark for free' },
   main: { tags: ['main'], suggestion: '<main>', benefit: 'landmark for free' },

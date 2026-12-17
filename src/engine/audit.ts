@@ -31,7 +31,11 @@ interface AxeWindow extends Window {
  * unless `options.pageRules` is set or the rule is listed in `options.rules`.
  * `duplicate-id-aria`, which axe files under "needs review", counts as a violation.
  */
-export async function runAudit(frameWin: Window, body: Element, options: AuditOptions = {}): Promise<AuditViolation[]> {
+export async function runAudit(
+  frameWin: Window,
+  body: Element,
+  options: AuditOptions = {},
+): Promise<AuditViolation[]> {
   const win = frameWin as AxeWindow
   if (!win.axe) {
     const script = win.document.createElement('script')
@@ -48,6 +52,9 @@ export async function runAudit(frameWin: Window, body: Element, options: AuditOp
     runOptions['rules'] = Object.fromEntries(disabled.map((id) => [id, { enabled: false }]))
   }
   const results = await axe.run(body, runOptions)
-  const failures = [...results.violations, ...results.incomplete.filter((r) => INCOMPLETE_IS_FAILURE.includes(r.id))]
+  const failures = [
+    ...results.violations,
+    ...results.incomplete.filter((r) => INCOMPLETE_IS_FAILURE.includes(r.id)),
+  ]
   return failures.map((v) => ({ id: v.id, help: v.help, nodes: v.nodes.length }))
 }

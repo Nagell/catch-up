@@ -89,9 +89,14 @@ export async function waitFrames(n: number): Promise<void> {
  * two frames. Hidden runners are laid out offscreen (not `display: none`), so
  * focus and accessible-name computation keep working.
  */
-export async function renderFrame(code: ExerciseCode, options: RenderOptions = {}): Promise<RenderedFrame> {
+export async function renderFrame(
+  code: ExerciseCode,
+  options: RenderOptions = {},
+): Promise<RenderedFrame> {
   const frame = options.visible ?? document.createElement('iframe')
-  const loaded = new Promise<void>((resolve) => frame.addEventListener('load', () => resolve(), { once: true }))
+  const loaded = new Promise<void>((resolve) =>
+    frame.addEventListener('load', () => resolve(), { once: true }),
+  )
   if (!options.visible) {
     frame.setAttribute('aria-hidden', 'true')
     frame.tabIndex = -1

@@ -55,7 +55,10 @@ test('a superseded run rejects with an AbortError and a newer run still succeeds
 })
 
 test('read-through ends inside an open modal dialog instead of looping', async () => {
-  const f = await renderFrame({ html: '<div role="dialog" aria-modal="true" aria-label="Settings"><button>Close</button></div>', js: '' })
+  const f = await renderFrame({
+    html: '<div role="dialog" aria-modal="true" aria-label="Settings"><button>Close</button></div>',
+    js: '',
+  })
   frames.push(f)
   const transcript = await readThrough(f.doc, f.win)
   expect(transcript.length).toBeLessThan(10)
@@ -63,7 +66,10 @@ test('read-through ends inside an open modal dialog instead of looping', async (
 })
 
 test('native inputs keep their roles inside the runner frame (cross-realm)', async () => {
-  const f = await renderFrame({ html: '<input type="checkbox" aria-label="News"><input type="radio" aria-label="R">', js: '' })
+  const f = await renderFrame({
+    html: '<input type="checkbox" aria-label="News"><input type="radio" aria-label="R">',
+    js: '',
+  })
   frames.push(f)
   const text = (await readThrough(f.doc, f.win)).join(' | ')
   expect(text).toContain('checkbox, News, not checked')

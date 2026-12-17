@@ -21,8 +21,11 @@ async function outcome(html: string, assertion: Assertion, js = '') {
 }
 
 test('alternative solutions both pass "button named Save"', async () => {
-  expect((await outcome('<button>Save</button>', hasRole('button', { name: 'Save' }))).passed).toBe(true)
-  const svgButton = '<button aria-label="Save"><svg aria-hidden="true"><circle r="4"/></svg></button>'
+  expect((await outcome('<button>Save</button>', hasRole('button', { name: 'Save' }))).passed).toBe(
+    true,
+  )
+  const svgButton =
+    '<button aria-label="Save"><svg aria-hidden="true"><circle r="4"/></svg></button>'
   expect((await outcome(svgButton, hasRole('button', { name: 'Save' }))).passed).toBe(true)
 })
 
@@ -34,13 +37,28 @@ test('placeholder-only input fails "textbox named Email" and says what exists', 
 })
 
 test('failure message lists near misses', async () => {
-  const r = await outcome('<button>Sav</button><input aria-label="Email">', hasRole('button', { name: 'Save' }))
+  const r = await outcome(
+    '<button>Sav</button><input aria-label="Email">',
+    hasRole('button', { name: 'Save' }),
+  )
   expect(r.message).toBe('No button named "Save". Found: button "Sav", textbox "Email"')
 })
 
 test('hasRole checks description and states', async () => {
-  const html = '<button aria-expanded="false" aria-describedby="d">Menu</button><p id="d">Opens the menu</p>'
-  expect((await outcome(html, hasRole('button', { name: 'Menu', description: 'Opens the menu', states: { expanded: false } }))).passed).toBe(true)
+  const html =
+    '<button aria-expanded="false" aria-describedby="d">Menu</button><p id="d">Opens the menu</p>'
+  expect(
+    (
+      await outcome(
+        html,
+        hasRole('button', {
+          name: 'Menu',
+          description: 'Opens the menu',
+          states: { expanded: false },
+        }),
+      )
+    ).passed,
+  ).toBe(true)
   const bad = await outcome(html, hasRole('button', { name: /^Menu/, states: { expanded: true } }))
   expect(bad.passed).toBe(false)
   expect(bad.message).toContain('expanded is "false", expected "true"')
@@ -65,7 +83,8 @@ test('aria-hidden star icon is not spoken; a visible one is', async () => {
 })
 
 test('noAxeViolations fails on duplicate ids and names the rule', async () => {
-  const html = '<span id="x">One</span><span id="x">Two</span><button aria-labelledby="x">Go</button>'
+  const html =
+    '<span id="x">One</span><span id="x">Two</span><button aria-labelledby="x">Go</button>'
   const r = await outcome(html, noAxeViolations())
   expect(r.passed).toBe(false)
   expect(r.message).toContain('duplicate-id-aria')
@@ -127,10 +146,20 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.hid
 test('Escape closes the dialog and returns focus to the opener', async () => {
   const c = check(
     meta('dialog'),
-    afterKeys({ focus: { role: 'button', name: 'Open settings' }, keys: ['Enter'] }, hasRole('dialog', { name: 'Settings' }), focusIs('button', { name: 'Close' })),
-    afterKeys({ focus: { role: 'button', name: 'Open settings' }, keys: ['Enter', 'Escape'] }, noRole('dialog'), focusIs('button', { name: 'Open settings' })),
+    afterKeys(
+      { focus: { role: 'button', name: 'Open settings' }, keys: ['Enter'] },
+      hasRole('dialog', { name: 'Settings' }),
+      focusIs('button', { name: 'Close' }),
+    ),
+    afterKeys(
+      { focus: { role: 'button', name: 'Open settings' }, keys: ['Enter', 'Escape'] },
+      noRole('dialog'),
+      focusIs('button', { name: 'Open settings' }),
+    ),
   )
-  expect((await runExercise({ html: DIALOG_HTML, js: DIALOG_JS }, [c])).checks[0]).toMatchObject({ passed: true })
+  expect((await runExercise({ html: DIALOG_HTML, js: DIALOG_JS }, [c])).checks[0]).toMatchObject({
+    passed: true,
+  })
   const noEscape = DIALOG_JS.replace("e.key === 'Escape'", "e.key === 'F13'")
   const r = (await runExercise({ html: DIALOG_HTML, js: noEscape }, [c])).checks[0]
   expect(r?.passed).toBe(false)
@@ -138,10 +167,14 @@ test('Escape closes the dialog and returns focus to the opener', async () => {
 
 test('a throwing keydown handler fails that check only', async () => {
   const html = '<button id="b">Save</button>'
-  const js = 'document.getElementById("b").addEventListener("keydown", () => { throw new Error("boom in handler") })'
+  const js =
+    'document.getElementById("b").addEventListener("keydown", () => { throw new Error("boom in handler") })'
   const result = await runExercise({ html, js }, [
     check(meta('static'), hasRole('button', { name: 'Save' })),
-    check(meta('keys'), afterKeys({ focus: { role: 'button', name: 'Save' }, keys: ['Enter'] }, hasRole('button'))),
+    check(
+      meta('keys'),
+      afterKeys({ focus: { role: 'button', name: 'Save' }, keys: ['Enter'] }, hasRole('button')),
+    ),
     check(meta('after'), spoken('Save')),
   ])
   expect(result.checks.map((c) => c.passed)).toEqual([true, false, true])
@@ -149,7 +182,10 @@ test('a throwing keydown handler fails that check only', async () => {
 })
 
 test('afterKeys fails clearly when the focus target is missing; focusIs needs afterKeys', async () => {
-  const r = await outcome('<p>x</p>', afterKeys({ focus: { role: 'button', name: 'Go' }, keys: ['Tab'] }))
+  const r = await outcome(
+    '<p>x</p>',
+    afterKeys({ focus: { role: 'button', name: 'Go' }, keys: ['Tab'] }),
+  )
   expect(r.message).toContain('Cannot focus button named "Go"')
   const f = await outcome('<button>Go</button>', focusIs('button'))
   expect(f.message).toContain('inside afterKeys')
@@ -157,8 +193,20 @@ test('afterKeys fails clearly when the focus target is missing; focusIs needs af
 
 test('Tab and Shift+Tab move focus', async () => {
   const html = '<button>A</button><button>B</button>'
-  const c = check(meta('tab'), afterKeys({ focus: { role: 'button', name: 'A' }, keys: ['Tab'] }, focusIs('button', { name: 'B' })))
-  const c2 = check(meta('stab'), afterKeys({ focus: { role: 'button', name: 'B' }, keys: ['Shift+Tab'] }, focusIs('button', { name: 'A' })))
+  const c = check(
+    meta('tab'),
+    afterKeys(
+      { focus: { role: 'button', name: 'A' }, keys: ['Tab'] },
+      focusIs('button', { name: 'B' }),
+    ),
+  )
+  const c2 = check(
+    meta('stab'),
+    afterKeys(
+      { focus: { role: 'button', name: 'B' }, keys: ['Shift+Tab'] },
+      focusIs('button', { name: 'A' }),
+    ),
+  )
   const result = await runExercise({ html, js: '' }, [c, c2])
   expect(result.checks.map((x) => x.passed)).toEqual([true, true])
 })

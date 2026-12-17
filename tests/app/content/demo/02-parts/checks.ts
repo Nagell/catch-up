@@ -9,7 +9,13 @@ export default defineChecks({
     ),
   ],
   'throwing-script': [
-    check({ id: 'says-hello', label: 'Hello is read', hint: 'Keep the paragraph.' }, spoken('Hello')),
-    check({ id: 'no-errors', label: 'The script does not throw', hint: 'Remove the throw.' }, noErrors()),
+    check(
+      { id: 'says-hello', label: 'Hello is read', hint: 'Keep the paragraph.' },
+      spoken('Hello'),
+    ),
+    check(
+      { id: 'no-errors', label: 'The script does not throw', hint: 'Remove the throw.' },
+      noErrors(),
+    ),
   ],
 })

@@ -95,7 +95,9 @@ export function check(meta: CheckMeta, ...assertions: Assertion[]): Check {
 export function hasRole(role: string, options: HasRoleOptions = {}): Assertion {
   return (ctx) => {
     const sameRole = ctx.tree.filter((n) => n.role === role)
-    const named = sameRole.filter((n) => options.name === undefined || matches(options.name, n.name))
+    const named = sameRole.filter(
+      (n) => options.name === undefined || matches(options.name, n.name),
+    )
     if (named.length === 0) {
       return fail(`No ${describeWanted(role, options.name)}. ${describeFound(ctx.tree)}`)
     }
@@ -108,7 +110,9 @@ export function hasRole(role: string, options: HasRoleOptions = {}): Assertion {
       for (const [key, expected] of Object.entries(options.states ?? {})) {
         const actual = node.states[key]
         if (actual !== String(expected)) {
-          own.push(`${key} is ${actual === undefined ? 'not set' : `"${actual}"`}, expected "${String(expected)}"`)
+          own.push(
+            `${key} is ${actual === undefined ? 'not set' : `"${actual}"`}, expected "${String(expected)}"`,
+          )
         }
       }
       if (own.length === 0) return pass
@@ -125,19 +129,25 @@ export function noRole(role: string, options: NodeQuery = {}): Assertion {
       (n) => n.role === role && (options.name === undefined || matches(options.name, n.name)),
     )
     if (found.length === 0) return pass
-    return fail(`There should be no ${describeWanted(role, options.name)}, but found ${found.map(describeNode).join(', ')}`)
+    return fail(
+      `There should be no ${describeWanted(role, options.name)}, but found ${found.map(describeNode).join(', ')}`,
+    )
   }
 }
 
 function matchesPhrase(pattern: Matcher, phrase: string): boolean {
-  return typeof pattern === 'string' ? phrase.toLowerCase().includes(pattern.toLowerCase()) : pattern.test(phrase)
+  return typeof pattern === 'string'
+    ? phrase.toLowerCase().includes(pattern.toLowerCase())
+    : pattern.test(phrase)
 }
 
 /** Require that some spoken phrase contains the text (case-insensitive) or matches the pattern. */
 export function spoken(pattern: Matcher): Assertion {
   return (ctx) => {
     if (ctx.transcript.some((p) => matchesPhrase(pattern, p))) return pass
-    return fail(`The screen reader never says ${show(pattern)}. It says: ${ctx.transcript.join(' / ') || 'nothing'}`)
+    return fail(
+      `The screen reader never says ${show(pattern)}. It says: ${ctx.transcript.join(' / ') || 'nothing'}`,
+    )
   }
 }
 
@@ -162,7 +172,9 @@ export function noAxeViolations(options?: AuditOptions): Assertion {
 /** Require that the learner's JavaScript has not thrown. */
 export function noErrors(): Assertion {
   return (ctx) =>
-    ctx.errors.length === 0 ? pass : fail(`Your JavaScript threw an error: ${ctx.errors.join(' | ')}`)
+    ctx.errors.length === 0
+      ? pass
+      : fail(`Your JavaScript threw an error: ${ctx.errors.join(' | ')}`)
 }
 
 function isInteractive(ctx: CheckContext): ctx is InteractiveContext {
@@ -176,9 +188,15 @@ export function focusIs(role: string, options: NodeQuery = {}): Assertion {
       return fail('focusIs() needs a keyboard check: use it inside afterKeys().')
     }
     const node = ctx.focused()
-    if (!node) return fail(`Focus should be on ${describeWanted(role, options.name)}, but no accessible element has focus`)
-    if (node.role === role && (options.name === undefined || matches(options.name, node.name))) return pass
-    return fail(`Focus should be on ${describeWanted(role, options.name)}, but it is on ${describeNode(node)}`)
+    if (!node)
+      return fail(
+        `Focus should be on ${describeWanted(role, options.name)}, but no accessible element has focus`,
+      )
+    if (node.role === role && (options.name === undefined || matches(options.name, node.name)))
+      return pass
+    return fail(
+      `Focus should be on ${describeWanted(role, options.name)}, but it is on ${describeNode(node)}`,
+    )
   }
 }
 
@@ -199,9 +217,13 @@ export function afterKeys(options: AfterKeysOptions, ...assertions: Assertion[])
     const page = await ctx.fresh()
     if (options.focus) {
       const { role, name } = options.focus
-      const target = page.tree.find((n) => n.role === role && (name === undefined || matches(name, n.name)))
+      const target = page.tree.find(
+        (n) => n.role === role && (name === undefined || matches(name, n.name)),
+      )
       if (!target) {
-        return fail(`Cannot focus ${describeWanted(role, name)} to press keys. ${describeFound(page.tree)}`)
+        return fail(
+          `Cannot focus ${describeWanted(role, name)} to press keys. ${describeFound(page.tree)}`,
+        )
       }
       page.focus(target)
     }
@@ -210,7 +232,9 @@ export function afterKeys(options: AfterKeysOptions, ...assertions: Assertion[])
     await page.refresh()
     const thrown = page.errors.slice(errorsBefore)
     if (thrown.length > 0) {
-      return fail(`Your JavaScript threw an error after pressing ${options.keys.join(', ')}: ${thrown.join(' | ')}`)
+      return fail(
+        `Your JavaScript threw an error after pressing ${options.keys.join(', ')}: ${thrown.join(' | ')}`,
+      )
     }
     for (const assertion of assertions) {
       const result = await assertion(page)

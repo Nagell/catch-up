@@ -13,7 +13,10 @@ export interface VerifyResult {
  * Run the checks against an exercise's starter and its reference solution.
  * A healthy exercise has a non-empty `starterFailed` and an empty `solutionFailed`.
  */
-export async function verifyExercise(exercise: ParsedExercise, checks: Check[]): Promise<VerifyResult> {
+export async function verifyExercise(
+  exercise: ParsedExercise,
+  checks: Check[],
+): Promise<VerifyResult> {
   const starter = await runExercise(exercise.starter, checks)
   const solution = await runExercise(exercise.solution, checks)
   return {
