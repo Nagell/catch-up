@@ -2,6 +2,7 @@
 id: disclosure
 title: 'States: aria-expanded'
 order: 7
+section: States
 sources:
   - {
       title: 'APG: Disclosure (Show/Hide) pattern',

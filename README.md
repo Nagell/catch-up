@@ -109,7 +109,7 @@ Make the control below a real button that is announced as "Save".
 
 Rules:
 
-- Frontmatter: `id`, `title` and `order` are required. `sources` is an optional list of `{ title, url }` with `http(s)` URLs.
+- Frontmatter: `id`, `title` and `order` are required. `sources` is an optional list of `{ title, url }` with `http(s)` URLs. `section` is an optional heading (for example `Basics`); the lesson list groups consecutive lessons that share a section under it, and lessons without one sit ungrouped at the top.
 - Slides: a line of exactly `---` before the first exercise starts a new slide. A `#` heading is the slide title. Headings may not skip levels, and the first one may be at most `##`. Headings are shifted down one level in the page, so `#` renders as an `h2`.
 - A lesson needs at least one slide before the first exercise.
 - An exercise starts at `## Exercise: <title>` and runs to the next exercise or the end of the file. After the first exercise `---` is a plain horizontal rule, not a slide break. Text before the code blocks is the exercise intro (Markdown).

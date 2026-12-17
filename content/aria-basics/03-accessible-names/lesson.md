@@ -2,6 +2,7 @@
 id: accessible-names
 title: Accessible names
 order: 3
+section: Basics
 sources:
   - {
       title: 'APG: Names and descriptions',

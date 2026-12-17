@@ -32,6 +32,8 @@ export interface ParsedLesson {
   id: string
   title: string
   order: number
+  /** Optional group heading in the lesson list (frontmatter `section`). */
+  section?: string
   sources: Source[]
   /** Theory split into slides on `---` lines, each rendered to HTML. */
   slides: string[]

@@ -2,6 +2,7 @@
 id: focus
 title: 'Focus: tabindex, focus order, skip link'
 order: 10
+section: States
 sources:
   - {
       title: 'MDN: tabindex',

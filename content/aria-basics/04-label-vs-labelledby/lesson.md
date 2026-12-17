@@ -2,6 +2,7 @@
 id: label-vs-labelledby
 title: aria-label vs aria-labelledby
 order: 4
+section: Basics
 sources:
   - {
       title: 'APG: Names and descriptions',

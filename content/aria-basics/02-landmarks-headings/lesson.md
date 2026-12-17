@@ -2,6 +2,7 @@
 id: landmarks-headings
 title: Landmarks and headings
 order: 2
+section: Basics
 sources:
   - {
       title: 'APG: Landmark regions',

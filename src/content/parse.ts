@@ -4,7 +4,7 @@
  *
  * Lesson format (see README "Writing lessons"):
  *
- *   ---                     frontmatter: id, title, order, sources
+ *   ---                     frontmatter: id, title, order, section (optional), sources
  *   ---
  *   theory slide 1
  *   ---                     a line of exactly `---` starts a new slide
@@ -231,6 +231,14 @@ function parseSources(value: unknown, file: string): Source[] {
   })
 }
 
+function parseSection(value: unknown, file: string): string | undefined {
+  if (value === undefined) return undefined
+  if (typeof value !== 'string' || value.trim() === '') {
+    throw new ContentError(file, 'frontmatter "section" must be non-empty text')
+  }
+  return value.trim()
+}
+
 function requireString(data: Record<string, unknown>, key: string, file: string): string {
   const value = data[key]
   if (typeof value !== 'string' || value.trim() === '') {
@@ -263,6 +271,7 @@ export function parseLesson(source: string, file: string): ParsedLesson {
   const title = requireString(data, 'title', file)
   const order = requireNumber(data, 'order', file)
   const sources = parseSources(data.sources, file)
+  const section = parseSection(data.section, file)
 
   // Split into theory (before the first exercise heading) and exercise sections.
   const lines = scanLines(content)
@@ -330,7 +339,15 @@ export function parseLesson(source: string, file: string): ParsedLesson {
     }
   })
 
-  return { id, title, order, sources, slides, exercises }
+  return {
+    id,
+    title,
+    order,
+    ...(section === undefined ? {} : { section }),
+    sources,
+    slides,
+    exercises,
+  }
 }
 
 /**

@@ -2,6 +2,7 @@
 id: semantics
 title: Semantics first
 order: 1
+section: Basics
 sources:
   - {
       title: 'Using ARIA: the first rule of ARIA use',

@@ -22,6 +22,21 @@ function problem(source: string): string {
 }
 
 describe('parseLesson', () => {
+  test('section is optional and trimmed, an empty one is an error', () => {
+    const withSection = parseLesson(
+      lesson('# T\n\nText.').replace('order: 1\n', 'order: 1\nsection:  Widgets \n'),
+      FILE,
+    )
+    expect(withSection.section).toBe('Widgets')
+    expect(parseLesson(lesson('# T\n\nText.'), FILE)).not.toHaveProperty('section')
+    expect(
+      problem(lesson('# T\n\nText.').replace('order: 1\n', 'order: 1\nsection: ""\n')),
+    ).toContain('"section" must be non-empty text')
+    expect(
+      problem(lesson('# T\n\nText.').replace('order: 1\n', 'order: 1\nsection: 4\n')),
+    ).toContain('"section" must be non-empty text')
+  })
+
   test('single-exercise lesson', () => {
     const parsed = parseLesson(
       `${frontmatter('sources:\n  - { title: MDN, url: "https://developer.mozilla.org/" }\n')}

@@ -2,6 +2,7 @@
 id: descriptions-errors
 title: Descriptions and form errors
 order: 5
+section: Basics
 sources:
   - {
       title: 'APG: Names and descriptions',

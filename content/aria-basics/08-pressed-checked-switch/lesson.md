@@ -2,6 +2,7 @@
 id: pressed-checked-switch
 title: 'States: aria-pressed, aria-checked, switch'
 order: 8
+section: States
 sources:
   - {
       title: 'APG: Button pattern (toggle button)',

@@ -2,6 +2,7 @@
 id: menu-button
 title: Menu button
 order: 14
+section: Widgets
 sources:
   - {
       title: 'WAI-ARIA APG: Menu Button pattern',

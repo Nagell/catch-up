@@ -2,6 +2,7 @@
 id: live-regions
 title: Live regions
 order: 9
+section: States
 sources:
   - {
       title: 'MDN: ARIA live regions',

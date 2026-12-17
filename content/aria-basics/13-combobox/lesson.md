@@ -2,6 +2,7 @@
 id: combobox
 title: Combobox with listbox
 order: 13
+section: Widgets
 sources:
   - {
       title: 'WAI-ARIA APG: Combobox pattern',

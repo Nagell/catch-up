@@ -2,6 +2,7 @@
 id: modal-dialog
 title: Modal dialog
 order: 12
+section: Widgets
 sources:
   - {
       title: 'WAI-ARIA APG: Dialog (Modal) pattern',

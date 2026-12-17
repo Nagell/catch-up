@@ -2,6 +2,7 @@
 id: hiding-content
 title: Hiding content
 order: 6
+section: Basics
 sources:
   - {
       title: 'MDN: aria-hidden',

@@ -2,6 +2,7 @@
 id: tabs
 title: Tabs
 order: 11
+section: Widgets
 sources:
   - {
       title: 'WAI-ARIA APG: Tabs pattern',
