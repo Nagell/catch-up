@@ -20,6 +20,21 @@ export interface SavedLesson {
   exercise: string
 }
 
+/** Pane sizes in percent of their container, and whether the accessibility tree is open. */
+export interface PaneLayout {
+  /** Width of the theory column, of the whole work area. */
+  theory: number
+  /** Width of the preview column, of the whole work area. */
+  preview: number
+  /** Height of the checks, of the theory column. */
+  checks: number
+  /** Height of the live preview, of the preview column. */
+  stage: number
+  /** Height of the accessibility tree when open, of the preview column. */
+  tree: number
+  treeOpen: boolean
+}
+
 export interface ProgressData {
   last: { course: string; lesson: string } | null
   /** Keyed `course/lesson`. */
@@ -28,6 +43,8 @@ export interface ProgressData {
   exercises: Record<string, SavedExercise>
   /** The learner's choice for the lesson list; absent until they choose. */
   railCollapsed?: boolean
+  /** Pane sizes the learner chose; each value is checked when it is read. */
+  layout?: Partial<Record<keyof PaneLayout | 'version', unknown>>
 }
 
 export interface Progress {
@@ -46,6 +63,9 @@ export interface Progress {
   /** Whether the learner collapsed the lesson list; undefined until they choose. */
   getRailCollapsed(): boolean | undefined
   setRailCollapsed(collapsed: boolean): void
+  /** The saved pane sizes; entries that are missing or not valid are left out. */
+  getLayout(): Partial<PaneLayout>
+  setLayout(patch: Partial<PaneLayout>): void
   /** Write pending changes now. */
   flush(): void
   /** Flush and stop listening for `pagehide`. */
@@ -89,18 +109,38 @@ function isSavedLesson(value: unknown): value is SavedLesson {
 
 function isProgressData(value: unknown): value is ProgressData {
   if (!isRecord(value)) return false
-  const { last, lessons, exercises, railCollapsed } = value
+  const { last, lessons, exercises, railCollapsed, layout } = value
   const lastOk =
     last === null ||
     (isRecord(last) && typeof last.course === 'string' && typeof last.lesson === 'string')
   return (
     lastOk &&
     (railCollapsed === undefined || typeof railCollapsed === 'boolean') &&
+    (layout === undefined || isRecord(layout)) &&
     isRecord(lessons) &&
     Object.values(lessons).every(isSavedLesson) &&
     isRecord(exercises) &&
     Object.values(exercises).every(isSavedExercise)
   )
+}
+
+/** Smallest and largest saved pane size, in percent. */
+const SIZE_RANGE = [5, 90] as const
+/** Bumped when the default layout changes, so sizes saved for an older one are dropped once. */
+export const LAYOUT_VERSION = 2
+const SIZE_KEYS = ['theory', 'preview', 'checks', 'stage', 'tree'] as const
+
+function validLayout(raw: ProgressData['layout']): Partial<PaneLayout> {
+  const out: Partial<PaneLayout> = {}
+  if (!raw) return out
+  if (typeof raw.treeOpen === 'boolean') out.treeOpen = raw.treeOpen
+  if (raw.version !== LAYOUT_VERSION) return out
+  for (const key of SIZE_KEYS) {
+    const value = raw[key]
+    if (typeof value === 'number' && value >= SIZE_RANGE[0] && value <= SIZE_RANGE[1])
+      out[key] = value
+  }
+  return out
 }
 
 function emptyData(): ProgressData {
@@ -206,6 +246,11 @@ export function createProgress(options: ProgressOptions = {}): Progress {
     setRailCollapsed(collapsed) {
       if (data.railCollapsed === collapsed) return
       data.railCollapsed = collapsed
+      changed()
+    },
+    getLayout: () => validLayout(data.layout),
+    setLayout(patch) {
+      data.layout = { ...validLayout(data.layout), ...patch, version: LAYOUT_VERSION }
       changed()
     },
     flush,

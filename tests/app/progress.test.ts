@@ -98,9 +98,7 @@ describe('saved edits and position', () => {
       lessons: { 'demo/parts': { slide: 0, exercise: 'throwing-script' } },
     })
     mounted = await mountApp({ path: '/', storage: second })
-    await expect
-      .element(page.getByRole('heading', { level: 2, name: 'Your exhibit' }))
-      .toBeVisible()
+    await expect.element(page.getByRole('heading', { level: 2, name: 'Checks' })).toBeVisible()
     await expect
       .element(page.getByRole('link', { name: /Part 2: Throwing script/ }))
       .toHaveAttribute('aria-current', 'true')
@@ -124,9 +122,7 @@ describe('saved edits and position', () => {
     mounted = await mountApp({ path: '/', storage })
     await expect.element(page.getByRole('heading', { level: 1, name: 'Buttons' })).toBeVisible()
     await expect.element(page.getByText('3 of 3')).toBeVisible()
-    await expect
-      .element(page.getByRole('heading', { level: 2, name: 'Your exhibit' }))
-      .toBeVisible()
+    await expect.element(page.getByRole('heading', { level: 2, name: 'Checks' })).toBeVisible()
     mounted.progress.flush()
     await typeCode(mounted.host, '<p>edit</p>')
     mounted.progress.flush()
