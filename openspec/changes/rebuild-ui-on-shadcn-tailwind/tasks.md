@@ -24,7 +24,7 @@
 - [x] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
 - [x] 4.4 `PreviewPanel`, `TranscriptPanel` (Step mode uses Toggle, Speaking uses Badge) and `TreePanel` (Collapsible). Verify: preview, step mode and tree tests pass; the pressed Step mode stays readable on touch emulation.
 - [x] 4.5 `ExerciseWorkspace`, `LessonView`, `App` and `SplitHandle` styling in Tailwind, including the phone stacking rules as responsive utilities. Verify: layout and splitter tests pass; the 1440 px layout test still sees all five panels.
-- [ ] 4.6 Move the 24 class-based test selectors to roles, names or `data-testid`. Verify: `rg "querySelector\\(['\"]\\." tests/app` finds none and the suite passes.
+- [x] 4.6 Move the 24 class-based test selectors to roles, names or `data-testid`. Verify: `rg "querySelector\\(['\"]\\." tests/app` finds none and the suite passes.
 
 ## 5. Confirmation dialogs
 

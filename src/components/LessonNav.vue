@@ -108,8 +108,8 @@ function toggle(): void {
         <PanelLeftClose v-else class="size-5" aria-hidden="true" />
       </Button>
     </header>
-    <nav id="lesson-list" class="lesson-nav w-full" aria-label="Lessons">
-      <div v-for="course in courses" :key="course.id" class="course">
+    <nav id="lesson-list" class="w-full" aria-label="Lessons">
+      <div v-for="course in courses" :key="course.id">
         <h2 class="mx-2 text-[0.9375rem] font-bold text-white group-data-[collapsed]/rail:sr-only">
           {{ course.title }}
         </h2>
@@ -161,10 +161,10 @@ function toggle(): void {
                   >
                     <Check v-if="isDone(course, stop.lesson)" :size="14" :stroke-width="3" />
                   </span>
-                  <span class="lesson-number sr-only">{{ stop.number }}.</span>{{ ' ' }}
-                  <span class="lesson-title group-data-[collapsed]/rail:sr-only">{{
-                    stop.lesson.title
-                  }}</span>{{ ' ' }}
+                  <span class="sr-only">{{ stop.number }}.</span>{{ ' ' }}
+                  <span class="group-data-[collapsed]/rail:sr-only">{{ stop.lesson.title }}</span>{{
+                    ' '
+                  }}
                   <span
                     v-if="doneText(course, stop.lesson)"
                     class="ms-auto text-xs font-medium whitespace-nowrap text-rail-muted tabular-nums group-data-[collapsed]/rail:sr-only"

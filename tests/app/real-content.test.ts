@@ -29,18 +29,18 @@ async function open(path: string): Promise<HTMLElement> {
 
 describe('the real content in the app', () => {
   test('the list shows every lesson of every course, numbered from 1 in order', async () => {
-    const host = await open('/')
-    const lists = [...host.querySelectorAll('.lesson-nav .course')]
-    expect(lists).toHaveLength(courses.length)
-    lists.forEach((list, index) => {
-      const course = courses[index]!
-      const links = [...list.querySelectorAll('a')]
-      expect(links.map((a) => a.querySelector('.lesson-number')?.textContent)).toEqual(
-        course.lessons.map((_, n) => `${n + 1}.`),
-      )
-      expect(links.map((a) => a.querySelector('.lesson-title')?.textContent)).toEqual(
-        course.lessons.map((lesson) => lesson.title),
-      )
+    await open('/')
+    const nav = page.getByRole('navigation', { name: 'Lessons' })
+    const headings = nav.getByRole('heading', { level: 2 }).elements()
+    expect(headings.map((h) => h.textContent?.trim())).toEqual(courses.map((c) => c.title))
+    // Each link starts with its number and its title; courses follow one another in order.
+    const links = nav.getByRole('link').elements()
+    const expected = courses.flatMap((course) =>
+      course.lessons.map((lesson, n) => `${n + 1}. ${lesson.title}`),
+    )
+    expect(links).toHaveLength(expected.length)
+    links.forEach((link, index) => {
+      expect(link.textContent?.replace(/\s+/g, ' ').trim().startsWith(expected[index]!)).toBe(true)
     })
   })
 
@@ -49,10 +49,8 @@ describe('the real content in the app', () => {
   )
 
   test.each(lessons)('$courseId / $title opens and its first exercise runs', async (lesson) => {
-    const host = await open(`/${lesson.courseId}/${lesson.id}`)
+    await open(`/${lesson.courseId}/${lesson.id}`)
     await expect.element(page.getByRole('heading', { level: 1, name: lesson.title })).toBeVisible()
-    await expect
-      .poll(() => host.querySelector('.summary')?.textContent ?? '', LONG)
-      .toMatch(/checks pass/)
+    await expect.element(page.getByText(/checks pass/).first(), LONG).toBeVisible()
   })
 })

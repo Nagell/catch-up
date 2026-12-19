@@ -164,7 +164,12 @@ async function reset(): Promise<void> {
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col max-[1099px]:block">
-    <div ref="columns" class="columns flex min-h-0 flex-1 max-[1099px]:block" :style="vars">
+    <div
+      ref="columns"
+      data-testid="columns"
+      class="flex min-h-0 flex-1 max-[1099px]:block"
+      :style="vars"
+    >
       <div
         id="pane-theory"
         ref="theoryCol"
@@ -207,7 +212,7 @@ async function reset(): Promise<void> {
         @update:model-value="set('theory', $event)"
       />
       <div
-        class="col-editor flex min-h-0 min-w-85 flex-[1_1_0] flex-col gap-3 max-[1099px]:flex-none max-[1099px]:min-w-0 max-[1099px]:border-t max-[1099px]:border-border max-[1099px]:[&>*+*]:border-t max-[1099px]:[&>*+*]:border-border"
+        class="flex min-h-0 min-w-85 flex-[1_1_0] flex-col gap-3 max-[1099px]:flex-none max-[1099px]:min-w-0 max-[1099px]:border-t max-[1099px]:border-border max-[1099px]:[&>*+*]:border-t max-[1099px]:[&>*+*]:border-border"
       >
         <div
           v-if="stale"

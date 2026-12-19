@@ -39,7 +39,7 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
       </p>
       <ul
         v-else
-        class="tree m-0 list-none p-0 font-mono text-code leading-[1.6]"
+        class="m-0 list-none p-0 font-mono text-code leading-[1.6]"
         aria-label="Accessible elements"
       >
         <li
@@ -49,7 +49,7 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
           :style="{ paddingInlineStart: `${node.depth}rem` }"
         >
           <strong class="me-1 text-heading">{{ node.role }}</strong>
-          <span v-if="node.name" class="name">"{{ node.name }}"</span>
+          <span v-if="node.name">"{{ node.name }}"</span>
           <span v-else class="text-muted-foreground">(no name)</span>
           <span v-if="node.description" class="ms-1 inline-block text-muted-foreground"
             >description: "{{ node.description }}"</span

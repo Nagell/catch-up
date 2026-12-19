@@ -92,10 +92,17 @@ export { page }
 
 /** The CodeMirror view of the editor that is currently shown. */
 export function editorView(host: HTMLElement): EditorView {
-  const dom = host.querySelector<HTMLElement>('.cm-editor')
-  const view = dom && EditorView.findFromDOM(dom)
+  const content = host.querySelector<HTMLElement>('[role="textbox"]')
+  const view = content && EditorView.findFromDOM(content)
   if (!view) throw new Error('No editor in the app')
   return view
+}
+
+/** The editor's lines (without the task block), found through the view instead of CodeMirror's class names. */
+export function editorLines(host: HTMLElement): HTMLElement[] {
+  return [...editorView(host).contentDOM.children].filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && el.id !== 'code-editor-task',
+  )
 }
 
 /** Replace the editor's text the way typing would (an edit from the user, not from the app). */

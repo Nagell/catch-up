@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 import { page } from 'vitest/browser'
-import { announcement, demoCourses, editorView, LONG, mountApp, typeCode } from './harness'
+import {
+  announcement,
+  demoCourses,
+  editorLines,
+  editorView,
+  LONG,
+  mountApp,
+  typeCode,
+} from './harness'
 import type { MountedApp } from './harness'
 
 let mounted: MountedApp | undefined
@@ -8,6 +16,12 @@ beforeEach(() => {
   vi.restoreAllMocks()
 })
 afterEach(() => mounted?.unmount())
+
+/** The guide's list of phrases, and the tree's list, found by role and name. */
+const transcript = () => page.getByRole('list', { name: 'Transcript' })
+const treeList = () => page.getByRole('list', { name: 'Accessible elements' })
+/** The visually hidden text the guide speaks in step mode (no role fits a live-region sentence). */
+const spokenText = () => page.getByTestId('spoken-text').element()
 
 const FIXED = '<button type="button">Save</button>'
 
@@ -39,14 +53,14 @@ describe('theory slides', () => {
   })
 
   test('Alt+arrow pages the slides, but not while focus is in the editor', async () => {
-    const app = await openButtons()
+    await openButtons()
     document.body.focus()
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true }),
     )
     await expect.element(page.getByText('2 of 3')).toBeVisible()
 
-    const content = app.host.querySelector<HTMLElement>('.cm-content')!
+    const content = page.getByRole('textbox', { name: 'HTML code' }).element() as HTMLElement
     content.focus()
     content.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true }),
@@ -63,16 +77,16 @@ describe('theory slides', () => {
 
 describe('editor', () => {
   test('is labelled, and Escape then Tab leaves it', async () => {
-    const app = await openButtons()
+    await openButtons()
     const hint = page.getByText('Press Escape, then Tab, to leave the editor.')
     // Shown only while the editor has focus, but always part of its description.
     await expect.element(hint).not.toBeVisible()
-    expect(app.host.querySelector('.cm-content')!.getAttribute('aria-describedby')).toContain(
-      'code-editor-hint',
-    )
+    expect(
+      page.getByRole('textbox', { name: 'HTML code' }).element().getAttribute('aria-describedby'),
+    ).toContain('code-editor-hint')
     const content = page.getByRole('textbox', { name: 'HTML code' })
     await expect.element(content).toBeVisible()
-    app.host.querySelector<HTMLElement>('.cm-content')!.focus()
+    ;(page.getByRole('textbox', { name: 'HTML code' }).element() as HTMLElement).focus()
     await expect.element(content).toHaveFocus()
     await expect.element(hint).toBeVisible()
     await page.getByRole('textbox', { name: 'HTML code' }).click()
@@ -83,11 +97,11 @@ describe('editor', () => {
 
   test('shows the task as a labelled header that is not part of the code', async () => {
     const app = await openButtons()
-    const task = app.host.querySelector<HTMLElement>('.cm-task')!
+    const task = document.getElementById('code-editor-task')!
     expect(task.textContent).toContain('Make it a real button named "Save".')
     const view = editorView(app.host)
     // Before line 1, in the editor's own scrolling flow, and not in the document.
-    const firstLine = view.contentDOM.querySelector('.cm-line')!
+    const firstLine = editorLines(app.host)[0]!
     expect(view.contentDOM.contains(task)).toBe(true)
     expect(task.compareDocumentPosition(firstLine) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(view.state.doc.toString()).not.toContain('real button named')
@@ -110,7 +124,7 @@ describe('editor', () => {
       app.host,
       '<div>\n    <p class="a-very-long-class-name another-long-class-name yet-another-name and-one-more">Text that wraps around because it is long enough to need several lines of space</p>\n</div>',
     )
-    const lines = [...app.host.querySelectorAll<HTMLElement>('.cm-line')]
+    const lines = editorLines(app.host)
     const indented = lines.find((l) => l.textContent!.startsWith('    <p'))!
     await expect.poll(() => getComputedStyle(indented).textIndent).not.toBe('0px')
     const style = getComputedStyle(indented)
@@ -123,8 +137,8 @@ describe('editor', () => {
     await page.viewport(1440, 900)
     await expect.poll(() => window.innerWidth).toBe(1440)
     onTestFinished(() => page.viewport(414, 896))
-    const app = await openButtons()
-    app.host.querySelector<HTMLElement>('.cm-content')!.focus()
+    await openButtons()
+    ;(page.getByRole('textbox', { name: 'HTML code' }).element() as HTMLElement).focus()
     const pane = page.getByRole('region', { name: 'Code editor' }).element() as HTMLElement
     await expect.poll(() => getComputedStyle(pane).outlineStyle).toBe('solid')
     const ring = getComputedStyle(pane)
@@ -164,8 +178,8 @@ describe('live update and checklist', () => {
       .toBe('All checks pass — exercise complete')
     await expect.element(page.getByText('Exercise complete. Every check passes.')).toBeVisible()
     await expect.element(page.getByText('button, Save')).toBeVisible()
-    const statuses = app.host.querySelectorAll('.checks .status')
-    expect([...statuses].map((s) => s.textContent)).toEqual(['Passed', 'Passed'])
+    const statuses = page.getByText('Passed', { exact: true }).elements()
+    expect(statuses.map((s) => s.textContent)).toEqual(['Passed', 'Passed'])
   })
 
   test('typing continuously produces no announcement until the pause, then exactly one', async () => {
@@ -220,10 +234,10 @@ describe('live update and checklist', () => {
       '<label for="p">Password</label><input id="p" type="password" aria-describedby="d"><p id="d">At least 12 characters</p>',
     )
     await expect
-      .poll(() => app.host.querySelector('.tree')?.textContent ?? '', LONG)
+      .poll(() => treeList().query()?.textContent ?? '', LONG)
       .toContain('description: "At least 12 characters"')
-    expect(app.host.querySelector('.tree')?.textContent).toContain('textbox')
-    expect(app.host.querySelector('.tree')?.textContent).toContain('"Password"')
+    expect(treeList().query()?.textContent).toContain('textbox')
+    expect(treeList().query()?.textContent).toContain('"Password"')
   })
 })
 
@@ -271,9 +285,7 @@ describe('step mode', () => {
       await typeCode(mounted.host, code)
       // The pipeline runs after a pause; wait until the guide has read the new preview.
       const first = code.match(/>([^<]+)</)![1]!
-      await expect
-        .poll(() => mounted!.host.querySelector('.transcript')?.textContent ?? '', LONG)
-        .toContain(first)
+      await expect.poll(() => transcript().query()?.textContent ?? '', LONG).toContain(first)
     }
     await page.getByRole('button', { name: 'Step mode' }).click()
     await expect.element(page.getByRole('button', { name: 'Next item' })).toBeVisible()
@@ -299,7 +311,7 @@ describe('step mode', () => {
       '/demo/parts/menu-disclosure',
       '<button>One</button><button>Two</button><button>Three</button>',
     )
-    const spoken = app.host.querySelector('.spoken-text')!
+    const spoken = spokenText()
     const frame = frameOf(app.host)
     frame.contentDocument!.querySelector('button')!.focus()
     await expect.poll(() => spoken.textContent, LONG).toBe('button, One')
@@ -316,7 +328,7 @@ describe('step mode', () => {
       '/demo/parts/menu-disclosure',
       '<button>One</button><div tabindex="0">Plain panel</div>',
     )
-    const spoken = app.host.querySelector('.spoken-text')!
+    const spoken = spokenText()
     const frame = frameOf(app.host)
     frame.contentDocument!.querySelector('button')!.focus()
     await expect.poll(() => spoken.textContent, LONG).toBe('button, One')
@@ -326,7 +338,7 @@ describe('step mode', () => {
 
   test('stepping into a disclosure: Enter expands it and the guide says so', async () => {
     const app = await openStepMode('/demo/parts/menu-disclosure')
-    const spoken = app.host.querySelector('.spoken-text')!
+    const spoken = spokenText()
     const frame = frameOf(app.host)
     frame.contentDocument!.querySelector('button')!.focus()
     await expect.poll(() => spoken.textContent, LONG).toMatch(/button, Menu, not expanded/)
@@ -338,7 +350,7 @@ describe('step mode', () => {
 
   test('Next item reads non-focusable text and marks it, without taking focus from the button', async () => {
     const app = await openStepMode('/demo/parts/menu-disclosure', '<h1>Title</h1><p>Some intro</p>')
-    const spoken = app.host.querySelector('.spoken-text')!
+    const spoken = spokenText()
     const next = page.getByRole('button', { name: 'Next item' })
     await next.click()
     await expect.poll(() => spoken.textContent, LONG).toMatch(/heading, Title/)
@@ -356,17 +368,21 @@ describe('step mode', () => {
     )
     const tabs = frameOf(app.host).contentDocument!.querySelectorAll<HTMLElement>('[role="tab"]')
     const rowsText = () =>
-      [...app.host.querySelectorAll('.transcript li .phrase')].map((el) => el.textContent)
+      transcript()
+        .getByRole('listitem')
+        .elements()
+        .map((el) => el.textContent?.replace(/\s*Speaking\s*$/, '').trim())
     tabs[0]!.focus()
     await expect.poll(() => rowsText().at(-1), LONG).toMatch(/^tab, One, selected/)
     tabs[1]!.focus()
     await expect.poll(() => rowsText().at(-1), LONG).toMatch(/^tab, Two, selected/)
-    const current = app.host.querySelector('.transcript li[aria-current="true"]')!
+    const rows = transcript().getByRole('listitem').elements()
+    const current = rows.find((li) => li.getAttribute('aria-current') === 'true')!
     expect(current.textContent).toContain('Two')
     expect(current.textContent).toContain('Speaking')
-    expect(app.host.querySelectorAll('.transcript li[aria-current]').length).toBe(1)
+    expect(rows.filter((li) => li.hasAttribute('aria-current')).length).toBe(1)
     // The tree shows Two selected and One not, as the preview and the guide do.
-    const tree = () => app.host.querySelector('.tree')!.textContent!.replace(/\s+/g, ' ')
+    const tree = () => treeList().element().textContent!.replace(/\s+/g, ' ')
     await expect.poll(tree, LONG).toMatch(/tab\s*"Two"\s*selected: true/)
     expect(tree()).toMatch(/tab\s*"One"\s*selected: false/)
   })
@@ -378,7 +394,7 @@ describe('step mode', () => {
       .toBeVisible()
     await page.getByRole('button', { name: 'Step mode' }).click()
     await page.getByRole('button', { name: 'Next item' }).click()
-    const spoken = mounted.host.querySelector('.spoken-text')!
+    const spoken = spokenText()
     await expect.poll(() => spoken.textContent, LONG).toMatch(/Menu/)
     await typeCode(mounted.host, '<button aria-expanded="false">Other</button>')
     await expect.poll(() => spoken.textContent, LONG).not.toMatch(/Menu/)

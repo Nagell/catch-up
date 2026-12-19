@@ -130,12 +130,12 @@ describe('layout', () => {
     const at = (name: string) =>
       headings.find((h) => h.textContent?.trim() === name)!.getBoundingClientRect()
     expect(at('Checks').top).toBeGreaterThan(
-      mounted.host.querySelector('.slide-controls')!.getBoundingClientRect().top,
+      page.getByRole('button', { name: 'Next' }).element().getBoundingClientRect().top,
     )
     expect(at('Screen reader guide').top).toBeGreaterThan(at('Live preview').top)
     // The preview gets about two fifths of the work area.
     const preview = mounted.host.querySelector('#pane-preview')!.getBoundingClientRect()
-    const work = mounted.host.querySelector('.columns')!.getBoundingClientRect()
+    const work = page.getByTestId('columns').element().getBoundingClientRect()
     expect(preview.width / work.width).toBeGreaterThan(0.27)
     const editor = editorView(mounted.host)
     await expect

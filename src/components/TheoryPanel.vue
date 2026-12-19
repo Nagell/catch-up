@@ -153,9 +153,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         aria-hidden="true"
       />
     </div>
-    <div
-      class="slide-controls flex flex-none items-center justify-between gap-3 border-t border-border px-4 py-2"
-    >
+    <div class="flex flex-none items-center justify-between gap-3 border-t border-border px-4 py-2">
       <Button
         variant="outline"
         class="@max-[300px]:w-8 @max-[300px]:px-0"

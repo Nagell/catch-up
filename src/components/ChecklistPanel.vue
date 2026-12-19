@@ -41,8 +41,8 @@ function hintId(check: CheckOutcome): string {
       </p>
       <p v-if="!result" class="m-0 text-sm text-muted-foreground">Running checks…</p>
       <template v-else>
-        <p class="summary sr-only">{{ summary }}</p>
-        <ul class="checks m-0 flex list-none flex-col p-0">
+        <p class="sr-only">{{ summary }}</p>
+        <ul class="m-0 flex list-none flex-col p-0">
           <li
             v-for="check in result.checks"
             :key="check.id"
@@ -63,7 +63,7 @@ function hintId(check: CheckOutcome): string {
             <span :class="check.passed ? 'col-span-2' : ''">
               <span>{{ check.label }}</span>
               {{ ' ' }}
-              <span class="status sr-only">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
+              <span class="sr-only">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
             </span>
             <Button
               v-if="!check.passed"

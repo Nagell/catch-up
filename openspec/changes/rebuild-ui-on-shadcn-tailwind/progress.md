@@ -159,3 +159,11 @@ For tasks 5–7 and 9.1:
 - The global `button {}` rule, `button.primary`, `button[aria-pressed]` — only the dialog's Close button still needs them; the tab and tree triggers carry `border-0 rounded-none bg-transparent min-h-0` to escape it (remove those when it goes).
 - `.solution-dialog` (+ backdrop, h2, h3), `html:has(dialog[open])` scroll lock, `.diff*` — task 5.1.
 - `.slide` Markdown block stays in `@layer components` (kept by design).
+
+## 4.6 Tests use roles, not classes
+
+- Check command (finds nothing): `grep -rnE "querySelector(All)?(<[^>]*>)?\(['\"][^'\"]*\.[a-zA-Z]" tests/app --include='*.ts'` (the pattern from the task, plus an optional generic argument, because the tests call `querySelector<HTMLElement>(...)`). `rg` with the same pattern also returns nothing.
+- Replaced: nav links and headings by `navigation "Lessons"` + `link`/`heading`; the editor by `textbox "HTML code"`, the editor pane by `region "Code editor"`, the editor view found from the textbox, the editor's lines from `view.contentDOM.children` (new `editorLines` in `harness.ts`) and the task block by its id (`code-editor-task`); the transcript and the tree by `list "Transcript"` and `list "Accessible elements"`; the check statuses by their text; the pager row by the Next button; the check summary by the visible "checks pass" text. `data-testid` is used only for the columns container (`columns`) and the guide's visually hidden spoken sentence (`spoken-text`), where no role fits; the existing `check-announcement` stays.
+- Hook classes removed from the components: `lesson-nav`, `course`, `lesson-number`, `lesson-title`, `summary`, `checks`, `status`, `slide-controls`, `transcript`, `tree`, `phrase`, `spoken-text`, `name`, `col-editor`, `columns`.
+- No assertion weakened. The transcript row text drops the "Speaking" badge before it is compared (it used the inner `.phrase` span before). The real-content nav test compares "N. Title" at the start of each link (the link's text also carries a done label).
+- Gates: lint, typecheck, test (204 passed), build pass.

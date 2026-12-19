@@ -24,10 +24,12 @@ function saved(storage: Storage): ProgressData {
   return JSON.parse(storage.getItem(STORAGE_KEY) ?? 'null') as ProgressData
 }
 
-function navLinkTexts(app: MountedApp): (string | undefined)[] {
-  return [...app.host.querySelectorAll('.lesson-nav a')].map((a) =>
-    a.textContent?.replace(/\s+/g, ' ').trim(),
-  )
+function navLinkTexts(): (string | undefined)[] {
+  return page
+    .getByRole('navigation', { name: 'Lessons' })
+    .getByRole('link')
+    .elements()
+    .map((a) => a.textContent?.replace(/\s+/g, ' ').trim())
 }
 
 describe('navigation', () => {
@@ -150,21 +152,21 @@ describe('done marks', () => {
   test('a finished lesson shows Done as text and keeps it after later breakage', async () => {
     const storage = new MemoryStorage()
     mounted = await mountApp({ path: '/demo/buttons', storage })
-    expect(navLinkTexts(mounted)[0]).toBe('1. Buttons')
+    expect(navLinkTexts()[0]).toBe('1. Buttons')
     await typeCode(mounted.host, FIXED)
-    await expect.poll(() => navLinkTexts(mounted!)[0], LONG).toBe('1. Buttons Done')
+    await expect.poll(() => navLinkTexts()[0], LONG).toBe('1. Buttons Done')
     await typeCode(mounted.host, '<p>broken</p>')
     await expect.poll(() => announcement(mounted!.host), LONG).toBe('0 of 2 checks pass')
-    expect(navLinkTexts(mounted)[0]).toBe('1. Buttons Done')
+    expect(navLinkTexts()[0]).toBe('1. Buttons Done')
 
     mounted.unmount()
     mounted = await mountApp({ path: '/demo/buttons', storage })
-    expect(navLinkTexts(mounted)[0]).toBe('1. Buttons Done')
+    expect(navLinkTexts()[0]).toBe('1. Buttons Done')
   })
 
   test('a two-part lesson with one part done shows "1 of 2 done"', async () => {
     mounted = await mountApp({ path: '/demo/parts/menu-disclosure' })
-    await expect.poll(() => navLinkTexts(mounted!)[1], LONG).toBe('2. Two parts 1 of 2 done')
+    await expect.poll(() => navLinkTexts()[1], LONG).toBe('2. Two parts 1 of 2 done')
   })
 })
 

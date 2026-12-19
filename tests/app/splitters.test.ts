@@ -16,7 +16,7 @@ async function open(storage?: Storage): Promise<MountedApp> {
   mounted = await mountApp({ path: '/demo/buttons', storage })
   await expect.element(page.getByRole('heading', { level: 1, name: 'Buttons' })).toBeVisible()
   await expect
-    .poll(() => mounted!.host.querySelector('.columns')!.getBoundingClientRect().width, LONG)
+    .poll(() => page.getByTestId('columns').element()!.getBoundingClientRect().width, LONG)
     .toBeGreaterThan(900)
   return mounted
 }
@@ -31,6 +31,11 @@ function handle(host: HTMLElement, label: string): HTMLElement {
 
 function widthOf(host: HTMLElement, selector: string): number {
   return host.querySelector(selector)!.getBoundingClientRect().width
+}
+
+/** The editor column is as wide as its labelled editor region. */
+function editorWidth(): number {
+  return page.getByRole('region', { name: 'Code editor' }).element().getBoundingClientRect().width
 }
 
 function pointer(el: Element, type: string, x: number, y = 100): void {
@@ -72,7 +77,7 @@ describe('splitters', () => {
     const app = await open()
     const separator = handle(app.host, 'Resize editor and preview')
     const before = widthOf(app.host, '#pane-preview')
-    const editorBefore = widthOf(app.host, '.col-editor')
+    const editorBefore = editorWidth()
     const box = separator.getBoundingClientRect()
     const x = box.left + box.width / 2
     pointer(separator, 'pointerdown', x)
@@ -80,7 +85,7 @@ describe('splitters', () => {
     expect(document.documentElement.classList.contains('is-resizing')).toBe(true)
     pointer(window.document.body, 'pointermove', x - 100)
     await expect.poll(() => widthOf(app.host, '#pane-preview')).toBeGreaterThan(before + 60)
-    expect(widthOf(app.host, '.col-editor')).toBeLessThan(editorBefore - 60)
+    expect(editorWidth()).toBeLessThan(editorBefore - 60)
     expect(separator.getAttribute('data-dragging') === 'true').toBe(true)
     await expect
       .poll(() => getComputedStyle(separator, '::before').backgroundColor)
@@ -96,9 +101,9 @@ describe('splitters', () => {
     const x = separator.getBoundingClientRect().left + 12
     pointer(separator, 'pointerdown', x)
     pointer(document.body, 'pointermove', x - 1200)
-    await expect.poll(() => widthOf(app.host, '.col-editor')).toBeGreaterThanOrEqual(339)
+    await expect.poll(() => editorWidth()).toBeGreaterThanOrEqual(339)
     pointer(document.body, 'pointerup', x - 1200)
-    expect(widthOf(app.host, '.col-editor')).toBeLessThan(400)
+    expect(editorWidth()).toBeLessThan(400)
   })
 
   test('ArrowLeft five times widens the preview in steps and changes the announced value', async () => {
