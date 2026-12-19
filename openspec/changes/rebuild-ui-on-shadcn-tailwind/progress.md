@@ -49,3 +49,10 @@ Gates: lint, typecheck, test, build pass.
 - Gotcha during the work: my first alias lines were rewritten by my own rename pass (code chips went dark). Caught by the screenshot comparison.
 - Check: the same six screenshots and the 152-state computed-style dump match the pre-change ones (0 pixel differences, 0 geometry differences, 0 colour differences) in both schemes.
 - Gates: see below.
+
+## 2.4 Slide Markdown in `@layer components`
+
+- The `.slide` rules (font, headings, paragraphs, lists, markers, code chips, `pre`) and `.chip` moved from the legacy layer into one `@layer components` block at the end of `main.css`, with a comment explaining `white-space: nowrap` and `glueChips()`. `.slide-scroll` (layout) stays in legacy.
+- `.hint-text code` used to share a selector with the slide chip rule. It has its own legacy rule now, unchanged, so the move does not touch it.
+- Check: lesson 1 at 1440 px (light): all 5 chips in the slide have `white-space: nowrap`, none spans two lines, `glueChips` produced one `.chip` wrapper. Screenshot looked at: `<button>`, `<a href>` and `<input type="checkbox">` stay whole. The six standard screenshots and the 152-state computed-style dump still match the pre-change ones (0 pixel, 0 geometry, 0 colour differences). Theory tests pass.
+- Gates: lint, typecheck, test (204 passed), build pass.

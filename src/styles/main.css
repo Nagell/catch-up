@@ -1236,57 +1236,6 @@
     overflow: auto;
   }
 
-  .slide {
-    font-size: var(--fs-md);
-    line-height: var(--lh-prose);
-  }
-
-  .slide pre {
-    white-space: pre;
-    overflow-x: auto;
-  }
-
-  .slide h2 {
-    margin: 0 0 var(--s-3);
-    font-size: var(--fs-xl);
-    font-weight: 800;
-    line-height: var(--lh-head);
-    color: var(--heading);
-  }
-
-  .slide h3 {
-    margin: var(--s-5) 0 var(--s-2);
-    font-size: var(--fs-lg);
-    line-height: var(--lh-head);
-    color: var(--heading);
-  }
-
-  .slide h4 {
-    margin: var(--s-4) 0 var(--s-1);
-    font-size: var(--fs-md);
-    color: var(--heading);
-  }
-
-  .slide p,
-  .slide ul,
-  .slide ol {
-    margin: 0 0 var(--s-3);
-  }
-
-  .slide ul,
-  .slide ol {
-    padding-inline-start: var(--s-5);
-  }
-
-  .slide li {
-    margin-bottom: var(--s-1);
-  }
-
-  .slide li::marker {
-    color: var(--muted-foreground);
-  }
-
-  .slide :not(pre) > code,
   .hint-text code {
     padding: 1px 3px;
     white-space: nowrap;
@@ -1294,14 +1243,6 @@
     color: var(--heading);
     background: var(--tint);
     border-radius: var(--s-1);
-  }
-
-  .slide pre code {
-    font-size: var(--fs-mono);
-  }
-
-  .chip {
-    white-space: nowrap;
   }
 
   .theory {
@@ -2086,5 +2027,79 @@
     .tree-body {
       max-height: 20rem;
     }
+  }
+}
+
+/*
+ * Slide Markdown. The slide HTML comes from Markdown through v-html, so it cannot take utility classes.
+ * Code chips stay on one line (nowrap), and glueChips() in TheoryPanel.vue wraps a chip with the
+ * punctuation next to it in .chip so a bracket or colon never detaches from its token.
+ */
+@layer components {
+  .slide {
+    font-size: var(--fs-md);
+    line-height: var(--lh-prose);
+  }
+
+  .slide pre {
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .slide h2 {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    line-height: var(--lh-head);
+    color: var(--heading);
+  }
+
+  .slide h3 {
+    margin: var(--s-5) 0 var(--s-2);
+    font-size: var(--fs-lg);
+    line-height: var(--lh-head);
+    color: var(--heading);
+  }
+
+  .slide h4 {
+    margin: var(--s-4) 0 var(--s-1);
+    font-size: var(--fs-md);
+    color: var(--heading);
+  }
+
+  .slide p,
+  .slide ul,
+  .slide ol {
+    margin: 0 0 var(--s-3);
+  }
+
+  .slide ul,
+  .slide ol {
+    padding-inline-start: var(--s-5);
+  }
+
+  .slide li {
+    margin-bottom: var(--s-1);
+  }
+
+  .slide li::marker {
+    color: var(--muted-foreground);
+  }
+
+  .slide :not(pre) > code {
+    padding: 1px 3px;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--heading);
+    background: var(--tint);
+    border-radius: var(--s-1);
+  }
+
+  .slide pre code {
+    font-size: var(--fs-mono);
+  }
+
+  .chip {
+    white-space: nowrap;
   }
 }

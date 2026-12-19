@@ -10,7 +10,7 @@
 - [x] 2.1 Install `tailwindcss`, `@tailwindcss/vite`, `tw-animate-css`, `reka-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`; add the Vite plugin; add `components.json` (style new-york, `src/components/ui`, `@` alias, `@lucide/vue` icons) and the `cn()` helper in `src/lib/utils.ts`. Verify: `pnpm build` succeeds.
 - [x] 2.2 Restructure `main.css`: `@import "tailwindcss"` and `tw-animate-css`, layer order `theme, base, legacy, components, utilities`, all current rules moved into `@layer legacy` unchanged. Verify: lint, typecheck and the full test suite pass; screenshots at 1440 px and 412 px, light and dark, match the pre-change ones apart from preflight differences, which are listed in `progress.md`.
 - [x] 2.3 Define tokens with shadcn names plus our extras (orange, pass, code, rail) for light and `.dark`, map them in `@theme inline`, and add the motion tokens (two durations, one easing) with the reduced-motion base rule. Verify: the colour and contrast tests in `tests/app` pass in both schemes.
-- [ ] 2.4 Move slide Markdown styles into a `@layer components` block under the existing `.slide` class. Verify: theory slide tests pass and a 1440 px screenshot of lesson 1 shows unbroken code chips.
+- [x] 2.4 Move slide Markdown styles into a `@layer components` block under the existing `.slide` class. Verify: theory slide tests pass and a 1440 px screenshot of lesson 1 shows unbroken code chips.
 
 ## 3. Shared components
 
