@@ -14,7 +14,7 @@
 
 ## 3. Shared components
 
-- [ ] 3.1 Add the shadcn-vue components Button, Toggle, Tabs, Dialog, AlertDialog, Collapsible, Badge, DropdownMenu and Tooltip to `src/components/ui`, with icon imports from `@lucide/vue`; fix any lint findings in the copied files instead of ignoring them. Verify: `pnpm typecheck` and `pnpm lint` pass.
+- [x] 3.1 Add the shadcn-vue components Button, Toggle, Tabs, Dialog, AlertDialog, Collapsible, Badge, DropdownMenu and Tooltip to `src/components/ui`, with icon imports from `@lucide/vue`; fix any lint findings in the copied files instead of ignoring them. Verify: `pnpm typecheck` and `pnpm lint` pass.
 - [ ] 3.2 Replace the hand-made buttons (pager, Show solution, Reset, Previous/Next item, rail toggle) with Button variants, and remove their legacy rules. Verify: the affected `tests/app` tests pass; hover, pressed, focus and disabled states are visible in a screenshot set.
 
 ## 4. Component migration (one component per step, legacy rules deleted as each one moves)

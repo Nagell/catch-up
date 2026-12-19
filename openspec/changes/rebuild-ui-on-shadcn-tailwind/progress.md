@@ -56,3 +56,24 @@ Gates: lint, typecheck, test, build pass.
 - `.hint-text code` used to share a selector with the slide chip rule. It has its own legacy rule now, unchanged, so the move does not touch it.
 - Check: lesson 1 at 1440 px (light): all 5 chips in the slide have `white-space: nowrap`, none spans two lines, `glueChips` produced one `.chip` wrapper. Screenshot looked at: `<button>`, `<a href>` and `<input type="checkbox">` stay whole. The six standard screenshots and the 152-state computed-style dump still match the pre-change ones (0 pixel, 0 geometry, 0 colour differences). Theory tests pass.
 - Gates: lint, typecheck, test (204 passed), build pass.
+
+## Shared scale (used by 3.2 onward; later tasks reuse it)
+
+Decided before 3.2, from findings F7, F9, F10, F12, F13, F16–F19. Utility names are the ones `@theme inline` defines (note `rounded-sm` is 8 px in this theme, not Tailwind's default).
+
+- Spacing: 4 px base. Pane padding `p-4` (16 px) on every side; 12 px (`gap-3`) between stacked groups in a pane; 8 px (`gap-2`) inside a control row or between a control and its icon.
+- Control heights: 32 px default (`h-8`, `size-8` for icon buttons) and 24 px compact (`h-6`, `size-6`). Header and bar height: 44 px (`h-11`). Nav rows (rail stops, part tabs) are list rows, not buttons: 36 px (`h-9`).
+- Radii: control `rounded-sm` (8 px), panel and dialog `rounded-lg` (12 px), `rounded-full` for discs and pills. Inline code keeps 4 px (`rounded-xs` is not defined: use `rounded-[4px]` until 9.1).
+- Borders: control 1 px `border-input`; separator 1 px `border-border`. 3 px only for the focus ring and the current-tab underline. No global `* { border-color }` rule (decision for 3.1): our components name their border colour, so the legacy look cannot change.
+- Focus ring: `outline-3 outline-offset-2 outline-ring` on `focus-visible` (white on the dark rail and guide bar); the editor keeps its inset ring.
+- States on every control: hover = 12 % step toward the foreground (`color-mix`), pressed (`:active`) = 22 % step plus `translate-y-px`, hover only through `enabled:hover:` (Tailwind wraps `hover:` in `@media (hover: hover)`, so it does not stick on touch). Disabled = `bg-muted`, `border-border`, `text-muted-foreground`, `cursor-not-allowed`; no opacity.
+- Motion: `duration-(--duration-fast)` (120 ms) and `ease-standard` for hover and press; `--duration` (180 ms) for disclosure and fades.
+- Current/selected: orange disc ("you are here" in lists), 3 px orange underline for tabs, orange line for splitters; filled dark/orange toggle only for Step mode.
+- Orange only for current/speaking/active splitter; green only for passed.
+
+## 3.1 shadcn-vue components
+
+- Ran `pnpm dlx shadcn-vue@latest add button toggle tabs dialog alert-dialog collapsible badge dropdown-menu tooltip -y`. The CLI also added a bogus `cn` dependency to `package.json` and imported `cn` from `'cn'` in 31 files; I reverted `package.json` and the lockfile and pointed the imports at `@/lib/utils`. Icons already come from `@lucide/vue`.
+- Lint findings fixed in the files: `vue/multi-word-component-names` on Badge, Button, Collapsible, Dialog, Tabs, Toggle, Tooltip (each got `defineOptions({ name: 'Ui…' })`), and `vue/require-default-prop` on Button (defaults for `variant` and `size`). No ignore patterns added. Prettier reformatted the files to the repo style.
+- Base border rule: not added (see the scale above).
+- Gates: lint, typecheck, test (204 passed), build pass.
