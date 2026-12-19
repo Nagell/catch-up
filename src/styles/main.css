@@ -324,6 +324,18 @@
   }
 }
 
+/*
+ * Enter and exit of dialogs, menus and tooltips (tw-animate-css reads these two variables):
+ * the shared easing, 180 ms in and 120 ms out. Reduced motion turns the animation off in @layer base.
+ */
+@utility popup-motion {
+  --tw-ease: var(--ease-standard);
+  --tw-duration: var(--duration);
+  &[data-state='closed'] {
+    --tw-duration: var(--duration-fast);
+  }
+}
+
 /* One header for every pane: 44 px, a 1 px line below, 16 px at the sides. */
 @utility pane-head {
   @apply m-0 flex min-h-11 flex-none items-center justify-between gap-3 border-b border-border px-4 text-[0.9375rem] leading-[1.4] font-bold text-heading;

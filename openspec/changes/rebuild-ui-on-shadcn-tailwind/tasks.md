@@ -37,7 +37,7 @@
 
 ## 7. Motion
 
-- [ ] 7.1 Apply the motion tokens to hover and press transitions, Collapsible, Dialog, AlertDialog and DropdownMenu. Verify: a reduced-motion test (emulated `prefers-reduced-motion: reduce`) finds no running transition or animation when opening the tree and pressing a button.
+- [x] 7.1 Apply the motion tokens to hover and press transitions, Collapsible, Dialog, AlertDialog and DropdownMenu. Verify: a reduced-motion test (emulated `prefers-reduced-motion: reduce`) finds no running transition or animation when opening the tree and pressing a button.
 
 ## 8. Critique findings
 
@@ -61,9 +61,9 @@
 - [x] 8.18 F18: Focus rings come in five different shapes. Verify: the fix described under F18 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.19 F19: Disabled is only `opacity: 0.55` and a cursor. Verify: the fix described under F19 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.20 F20: Current/selected states are not shown the same way across the rail, tabs and checks. Verify: the fix described under F20 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.21 F21: Every structural change snaps in one frame. Verify: the fix described under F21 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.21 F21: Every structural change snaps in one frame. Verify: the fix described under F21 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.22 F22: Step mode shifts the guide's content down with no reserved space. Verify: the fix described under F22 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.23 F23: Two duration tiers and no shared motion tokens. Verify: the fix described under F23 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.23 F23: Two duration tiers and no shared motion tokens. Verify: the fix described under F23 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.24 F24: Three button looks in one pane group. Verify: the fix described under F24 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.25 F25: Rail rows and labels are small and low in the hierarchy. Verify: the fix described under F25 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.26 F26: Check rows repeat "Not yet" and a Hint button per row. Verify: the fix described under F26 in `critique.md`, shown in a screenshot at the width and scheme where it was found.

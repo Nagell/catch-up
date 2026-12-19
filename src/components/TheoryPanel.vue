@@ -102,6 +102,13 @@ function glueChips(): void {
   })
 }
 
+// The slide fades in when the learner changes slides, not on the first render.
+const swapped = ref(false)
+watch(
+  () => props.slide,
+  () => (swapped.value = true),
+)
+
 watch(() => props.slide, decorateCode, { flush: 'post' })
 onMounted(decorateCode)
 
@@ -133,8 +140,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           tabindex="-1"
           :aria-label="`Slide ${slide + 1} of ${slides.length}`"
         >
-          <!-- eslint-disable-next-line vue/no-v-html -- lesson content is trusted repo code -->
-          <div ref="slideBody" class="slide" v-html="slides[slide]" />
+          <!-- eslint-disable vue/no-v-html -- lesson content is trusted repo code -->
+          <div
+            :key="slide"
+            ref="slideBody"
+            class="slide"
+            :class="swapped && 'animate-in fade-in-0 duration-(--duration) ease-standard'"
+            v-html="slides[slide]"
+          />
+          <!-- eslint-enable vue/no-v-html -->
         </div>
         <div v-if="sources.length" class="mt-4 pb-2">
           <h3 class="mb-1 text-sm font-bold text-heading">Sources</h3>

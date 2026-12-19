@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Eye, RotateCcw } from '@lucide/vue'
 import { useElementSize } from '@vueuse/core'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import type { Exercise } from '@/content/types'
 import { useAppContext } from '@/keys'
@@ -140,6 +140,18 @@ const vars = computed(() => ({
   '--stage': `${stageSize.value}%`,
   '--tree': `${treeSize.value}%`,
 }))
+
+// Opening or closing the tree animates the pane's size. Dragging the splitter must not, so the
+// transition only applies while this flag is set (one duration after a toggle).
+const treeAnimating = ref(false)
+let treeTimer: ReturnType<typeof setTimeout> | undefined
+function setTreeOpen(open: boolean): void {
+  treeAnimating.value = true
+  set('treeOpen', open)
+  clearTimeout(treeTimer)
+  treeTimer = setTimeout(() => (treeAnimating.value = false), 220)
+}
+onBeforeUnmount(() => clearTimeout(treeTimer))
 
 const solutionOpen = ref(false)
 const solutionButton = ref<InstanceType<typeof Button> | null>(null)
@@ -310,14 +322,15 @@ async function reset(): Promise<void> {
         />
         <div
           id="pane-tree"
-          class="min-h-0 flex-none overflow-hidden data-[open=true]:flex-[0_0_var(--tree)] max-[1099px]:data-[open=true]:flex-none max-[1099px]:data-[open=true]:overflow-visible"
+          class="min-h-0 flex-[0_0_2.75rem] overflow-hidden data-[open=true]:flex-[0_0_var(--tree)] data-[animating=true]:transition-[flex-basis] data-[animating=true]:duration-(--duration) data-[animating=true]:ease-standard max-[1099px]:flex-none max-[1099px]:data-[open=true]:flex-none max-[1099px]:data-[open=true]:overflow-visible"
           :data-open="layout.treeOpen"
+          :data-animating="treeAnimating"
         >
           <TreePanel
             :nodes="(stepMode ? liveTree : null) ?? result?.tree ?? []"
             :pending="result === null"
             :open="layout.treeOpen"
-            @update:open="set('treeOpen', $event)"
+            @update:open="setTreeOpen"
           />
         </div>
       </div>

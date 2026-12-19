@@ -50,11 +50,11 @@ function hintId(check: CheckOutcome): string {
           >
             <!-- The status is the icon: a green tick when passed, an empty circle when not. The words stay for screen readers. -->
             <span
-              class="grid size-5 place-items-center rounded-full"
+              class="grid size-5 place-items-center rounded-full border transition-colors duration-(--duration) ease-standard"
               :class="
                 check.passed
-                  ? 'bg-pass text-primary-foreground'
-                  : 'border border-input text-muted-foreground'
+                  ? 'border-pass bg-pass text-primary-foreground'
+                  : 'border-input bg-transparent text-muted-foreground'
               "
               aria-hidden="true"
             >
@@ -75,20 +75,24 @@ function hintId(check: CheckOutcome): string {
             >
               Hint<span class="sr-only"> for: {{ check.label }}</span>
             </Button>
-            <div
-              v-if="!check.passed"
-              v-show="openHints.has(check.id)"
-              :id="hintId(check)"
-              class="col-span-2 col-start-2 rounded-sm bg-muted p-2"
+            <Transition
+              enter-active-class="animate-in fade-in-0 duration-(--duration) ease-standard"
             >
-              <p class="m-0">{{ check.hint }}</p>
-              <p v-if="check.message" class="m-0 text-muted-foreground">{{ check.message }}</p>
-            </div>
+              <div
+                v-if="!check.passed"
+                v-show="openHints.has(check.id)"
+                :id="hintId(check)"
+                class="col-span-2 col-start-2 rounded-sm bg-muted p-2"
+              >
+                <p class="m-0">{{ check.hint }}</p>
+                <p v-if="check.message" class="m-0 text-muted-foreground">{{ check.message }}</p>
+              </div>
+            </Transition>
           </li>
         </ul>
         <p
           v-if="complete"
-          class="m-0 mt-2 rounded-sm bg-pass-tint px-3 py-2 text-sm font-bold text-pass-text"
+          class="m-0 mt-2 animate-in rounded-sm bg-pass-tint px-3 py-2 text-sm font-bold text-pass-text duration-(--duration) ease-standard fade-in-0"
         >
           Exercise complete. Every check passes.
         </p>

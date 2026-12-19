@@ -27,8 +27,9 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
         Accessibility tree
       </CollapsibleTrigger>
     </h2>
+    <!-- Desktop: the pane grows (ExerciseWorkspace) while the content fades. Phones: the content grows in height. -->
     <CollapsibleContent
-      class="min-h-0 flex-1 overflow-auto p-4 max-[1099px]:max-h-80 max-[1099px]:flex-none"
+      class="min-h-0 flex-1 overflow-auto p-4 duration-(--duration) ease-standard data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 max-[1099px]:max-h-80 max-[1099px]:flex-none max-[1099px]:data-[state=closed]:animate-collapsible-up max-[1099px]:data-[state=open]:animate-collapsible-down"
     >
       <p class="m-0 mb-2 text-sm text-muted-foreground">
         Role, name, description and states the browser exposes for the preview.
