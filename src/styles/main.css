@@ -1620,17 +1620,17 @@ button.primary:hover {
   background: var(--surface);
   border: 1px solid var(--control-border);
   border-radius: var(--radius);
-}
-
-.solution-dialog::backdrop {
-  background: rgb(10 11 13 / 0.65);
-}
   overscroll-behavior: contain;
 }
 
 /* A modal dialog makes the page inert but not still: stop it scrolling too. */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+.solution-dialog::backdrop {
+  background: rgb(10 11 13 / 0.65);
+}
 
 .solution-dialog h2 {
   margin-top: 0;
@@ -1711,9 +1711,15 @@ html:has(dialog[open]) {
     clip-path: none;
   }
 
+  /* One row per section: the stops scroll sideways instead of wrapping. */
   .rail.collapsed .lesson-nav ol {
+    grid-column: 2;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
+    padding: 3px;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
 
   .rail.collapsed .group + .group {
@@ -1722,15 +1728,18 @@ html:has(dialog[open]) {
     border-top: 0;
   }
 
+  /* A fixed label column keeps every row's stops lined up. */
   .rail.collapsed .group {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
     align-items: center;
     gap: var(--s-1) var(--s-2);
+    padding-inline-start: var(--s-2);
   }
 
   .rail.collapsed .section {
     margin: 0;
+    text-align: start;
   }
 
   .lesson {
