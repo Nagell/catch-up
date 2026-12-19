@@ -4,7 +4,7 @@ An interactive ARIA training app. You get broken markup in a code editor, fix it
 
 A lesson is a few theory slides followed by one or more exercises. Each exercise has starter HTML (and optionally JavaScript) that is broken on purpose, a live preview, the accessibility tree, a simulated screen reader read-through and a checklist. "Show solution" opens the reference solution next to your own code. Code and progress are kept in `localStorage`.
 
-Stack: Vite 8, Vue 3.5, TypeScript 6, CodeMirror 6, Vitest 5 in browser mode, pnpm.
+Stack: Vite 8, Vue 3.5, TypeScript 6, Tailwind CSS 4, shadcn-vue (on Reka UI), CodeMirror 6, Vitest 5 in browser mode, pnpm.
 
 ## Quick start
 
@@ -81,7 +81,10 @@ id: fake-button
 title: Real buttons
 order: 15
 sources:
-  - { title: 'MDN: button', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button' }
+  - {
+      title: 'MDN: button',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button',
+    }
 ---
 
 # Use the element that exists
@@ -146,17 +149,17 @@ export default defineChecks({
 
 Builders in `src/engine/check-builders.ts`:
 
-| Builder | Purpose |
-| --- | --- |
-| `check(meta, ...assertions)` | One checklist item made of assertions that must all pass. |
-| `hasRole(role, { name?, description?, states? })` | An element with this role exists. `name` and `description` are an exact trimmed string or a `RegExp`, `states` is e.g. `{ expanded: false, level: 2 }`. |
-| `noRole(role, { name? })` | No element with this role (and name) exists. |
-| `spoken(pattern)` | Some phrase of the read-through contains the text (case-insensitive) or matches the `RegExp`. |
-| `notSpoken(pattern)` | No phrase contains or matches it. |
-| `noAxeViolations({ rules?, pageRules? }?)` | axe-core finds no violations. `rules` limits to rule ids, `pageRules: true` turns page-level rules on (off by default, exercises are fragments). |
-| `noErrors()` | The learner's JavaScript has not thrown. |
-| `focusIs(role, { name? })` | Focus is on this element. Only valid inside `afterKeys`. |
-| `afterKeys({ focus?, keys }, ...assertions)` | Render again in a fresh frame, focus `focus: { role, name? }`, press `keys` (`KeyboardEvent.key` names: `"Tab"`, `"Shift+Tab"`, `"Enter"`, `" "`, `"ArrowRight"`...), then run the assertions on the result. Fails if the code throws while handling the keys. Without `focus`, keys go to whatever has focus after render. |
+| Builder                                           | Purpose                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check(meta, ...assertions)`                      | One checklist item made of assertions that must all pass.                                                                                                                                                                                                                                                                   |
+| `hasRole(role, { name?, description?, states? })` | An element with this role exists. `name` and `description` are an exact trimmed string or a `RegExp`, `states` is e.g. `{ expanded: false, level: 2 }`.                                                                                                                                                                     |
+| `noRole(role, { name? })`                         | No element with this role (and name) exists.                                                                                                                                                                                                                                                                                |
+| `spoken(pattern)`                                 | Some phrase of the read-through contains the text (case-insensitive) or matches the `RegExp`.                                                                                                                                                                                                                               |
+| `notSpoken(pattern)`                              | No phrase contains or matches it.                                                                                                                                                                                                                                                                                           |
+| `noAxeViolations({ rules?, pageRules? }?)`        | axe-core finds no violations. `rules` limits to rule ids, `pageRules: true` turns page-level rules on (off by default, exercises are fragments).                                                                                                                                                                            |
+| `noErrors()`                                      | The learner's JavaScript has not thrown.                                                                                                                                                                                                                                                                                    |
+| `focusIs(role, { name? })`                        | Focus is on this element. Only valid inside `afterKeys`.                                                                                                                                                                                                                                                                    |
+| `afterKeys({ focus?, keys }, ...assertions)`      | Render again in a fresh frame, focus `focus: { role, name? }`, press `keys` (`KeyboardEvent.key` names: `"Tab"`, `"Shift+Tab"`, `"Enter"`, `" "`, `"ArrowRight"`...), then run the assertions on the result. Fails if the code throws while handling the keys. Without `focus`, keys go to whatever has focus after render. |
 
 A local assertion is a function from the context to `{ passed, message? }` (sync or async). Use it when no builder fits:
 
@@ -174,6 +177,22 @@ const labelIsShort: Assertion = (ctx) => {
 `ctx` has `tree` (role, name, description, states, depth, element), `transcript`, `errors`, `audit()` and `fresh()`. The full contract is in `src/engine/contract.ts`.
 
 Hints should point at the concept, not give the answer: "The panel is hidden at first. Which state tells that to a screen reader?" Write failure messages for someone who does not know the fix yet. A good check set fails on the starter (at least one check) and passes on the solution, `lessons.test.ts` enforces both.
+
+## Styling
+
+Styling is Tailwind CSS v4, configured CSS-first in `src/styles/main.css`: there is no `tailwind.config` file. That file holds the colour tokens (light in `:root`, dark in `.dark`), the `@theme` blocks that turn them into utilities, the motion tokens, the base element rules, the `.slide` block for Markdown slides and a few custom utilities (`focus-ring`, `pane-head`, `scroll-fade`). Components use utility classes in their templates. The visual rules (colours and their roles, sizes, states) are in [DESIGN.md](DESIGN.md).
+
+The UI components in `src/components/ui` come from shadcn-vue (`components.json` holds its settings). To add one:
+
+```sh
+pnpm dlx shadcn-vue@latest add <name>
+```
+
+Then fix up the generated files: icons come from `@lucide/vue` and `cn` from `@/lib/utils`. Check `package.json` after adding: the CLI once added a bogus `cn` dependency and imported `cn` from `'cn'`. Restyle the new component to the shared scale in DESIGN.md (32 px or 24 px controls, 8 px corners, 1 px border, the `focus-ring` utility).
+
+### Theme
+
+The theme menu in the lesson rail offers System, Light and Dark. The choice is stored in `localStorage` under `a11y-training:theme`, and the app puts a `dark` or `light` class on `<html>`. A small inline script in `index.html` applies the stored choice before the first paint, so the page never flashes the other scheme. Its key must match `THEME_STORAGE_KEY` in `src/theme.ts` (a test checks this). The live preview always stays light.
 
 ## Testing and linting
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T03:30:33+00:00",
+  "generatedAt": "2026-12-19T23:40:54+00:00",
   "title": "Design System: ARIA training",
   "extensions": {
     "colorMeta": {
@@ -9,8 +9,8 @@
         "displayName": "Graphite",
         "canonical": "#2b2e33",
         "dark": "#e8e9eb",
-        "cssVar": "--accent",
-        "purpose": "Primary and pressed buttons, guide bar, finished stop disc. Inverts to near-white in dark.",
+        "cssVar": "--primary",
+        "purpose": "Filled button (dialog confirm), guide bar, finished header disc. Inverts to near-white in dark.",
         "tonalRamp": [
           "#242628",
           "#3e4146",
@@ -27,8 +27,8 @@
         "displayName": "Graphite Hover",
         "canonical": "#40444b",
         "dark": "#ffffff",
-        "cssVar": "--accent-hover",
-        "purpose": "Hover fill for primary and pressed buttons.",
+        "cssVar": "--primary-hover",
+        "purpose": "Hover fill of the filled button.",
         "tonalRamp": [
           "#242628",
           "#3f4146",
@@ -46,7 +46,7 @@
         "canonical": "#17181b",
         "dark": "#f3f4f5",
         "cssVar": "--heading",
-        "purpose": "Headings, pane titles, default button text, focus ring, current rail row.",
+        "purpose": "Headings, pane titles, outline button text, the focus ring (--ring).",
         "tonalRamp": [
           "#242528",
           "#3f4046",
@@ -92,6 +92,24 @@
           "#aeb1b7",
           "#cfd1d3",
           "#f2f2f3"
+        ]
+      },
+      "rail-current": {
+        "role": "primary",
+        "displayName": "Rail Current",
+        "canonical": "#4a4e56",
+        "dark": "#353941",
+        "cssVar": "--rail-current",
+        "purpose": "Current lesson's row in the rail: lighter than the rail and than hover.",
+        "tonalRamp": [
+          "#1c1e22",
+          "#2b2e33",
+          "#3b3e45",
+          "#4a4e56",
+          "#666a72",
+          "#878b92",
+          "#b0b3b8",
+          "#e4e5e7"
         ]
       },
       "stop-orange": {
@@ -207,7 +225,7 @@
         "displayName": "Gallery Grey",
         "canonical": "#f2f2f0",
         "dark": "#0e0f11",
-        "cssVar": "--bg",
+        "cssVar": "--background",
         "purpose": "Page ground around the workspace panel.",
         "tonalRamp": [
           "#282825",
@@ -225,8 +243,8 @@
         "displayName": "Surface",
         "canonical": "#ffffff",
         "dark": "#151619",
-        "cssVar": "--surface",
-        "purpose": "Workspace panel, pane heads, default buttons, splitter grip.",
+        "cssVar": "--card",
+        "purpose": "Panel, pane heads, outline buttons, dialogs, menu, splitter grip (--card, --popover).",
         "tonalRamp": [
           "#262626",
           "#424242",
@@ -243,8 +261,8 @@
         "displayName": "Surface Inset",
         "canonical": "#f6f6f5",
         "dark": "#1b1d21",
-        "cssVar": "--surface-2",
-        "purpose": "pre blocks and revealed hint text.",
+        "cssVar": "--muted",
+        "purpose": "pre blocks, hint text, disabled controls.",
         "tonalRamp": [
           "#272725",
           "#454540",
@@ -261,8 +279,8 @@
         "displayName": "Grey Wash",
         "canonical": "#ececea",
         "dark": "#2a2d33",
-        "cssVar": "--tint",
-        "purpose": "Hover on default buttons and part tabs; inline code in prose.",
+        "cssVar": "--accent",
+        "purpose": "Background of inline code in slides (--accent, --secondary).",
         "tonalRamp": [
           "#272725",
           "#454540",
@@ -279,7 +297,7 @@
         "displayName": "Ink",
         "canonical": "#1f2124",
         "dark": "#e8e9eb",
-        "cssVar": "--text",
+        "cssVar": "--foreground",
         "purpose": "Body text.",
         "tonalRamp": [
           "#252628",
@@ -297,7 +315,7 @@
         "displayName": "Muted Ink",
         "canonical": "#5a5e65",
         "dark": "#a3a8b0",
-        "cssVar": "--muted",
+        "cssVar": "--muted-foreground",
         "purpose": "Notes, slide position, Not yet, tree states, line numbers.",
         "tonalRamp": [
           "#252628",
@@ -315,7 +333,7 @@
         "displayName": "Hairline",
         "canonical": "#dcdcd9",
         "dark": "#31343a",
-        "cssVar": "--line",
+        "cssVar": "--border",
         "purpose": "Panel border, pane head rules, check rows, splitter lines.",
         "tonalRamp": [
           "#272725",
@@ -333,8 +351,8 @@
         "displayName": "Control Border",
         "canonical": "#6e7279",
         "dark": "#7d838c",
-        "cssVar": "--control-border",
-        "purpose": "1.5px border on buttons, empty check rings, empty segments.",
+        "cssVar": "--input",
+        "purpose": "1px border of outline buttons, empty check rings, empty progress segments.",
         "tonalRamp": [
           "#252627",
           "#404245",
@@ -766,7 +784,7 @@
         "canonical": "#a01616",
         "dark": "#ff9b9b",
         "cssVar": "--syn-invalid",
-        "purpose": "Invalid code.",
+        "purpose": "Invalid code; --destructive shares it.",
         "tonalRamp": [
           "#371515",
           "#661f1f",
@@ -782,60 +800,60 @@
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Lesson title by its stop disc, slide title, dialog title."
+        "purpose": "Lesson title by its stop disc, slide title."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "App title in the rail (800), slide sub-headings."
+        "purpose": "App title in the rail (800), dialog titles, slide sub-headings."
       },
       "pane-title": {
         "displayName": "Pane title",
-        "purpose": "Every shared pane head h2 and the rail course name."
+        "purpose": "Every pane head h2 and the rail course name."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Slide prose at 1.6; UI text elsewhere at 1.4."
+        "purpose": "Slide prose at 1.6; base page text at 1.4."
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Buttons and part tabs (600), rail links, checks, notes, hints, progress count (700)."
+        "purpose": "Buttons and tabs (600), rail links, checks, notes, hints, task text, progress count (700)."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Rail disc numbers, check status, Hint button, Speaking badge."
+        "purpose": "Compact Hint button, rail disc numbers, Speaking badge, tooltips."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Editor (1.7), task comment (italic), transcript rows (1.5), accessibility tree."
+        "purpose": "Editor (1.7), transcript rows (1.5), tree and pre (1.6), diff."
       }
     },
     "shadows": [
       {
         "name": "none",
         "value": "none",
-        "purpose": "The system is flat; depth comes from tone and hairlines."
+        "purpose": "The page is flat; depth comes from tone and hairlines."
       },
       {
         "name": "dialog-backdrop",
-        "value": "rgb(10 11 13 / 0.65)",
-        "purpose": "Solution dialog backdrop veil."
+        "value": "rgb(0 0 0 / 0.8)",
+        "purpose": "Veil behind dialogs and alert dialogs."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All transitions."
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "The one easing for every transition and animation."
       },
       {
-        "name": "state-fast",
-        "value": "150ms",
-        "purpose": "Button, tab, rail hover and splitter line/grip changes."
+        "name": "duration-fast",
+        "value": "120ms",
+        "purpose": "Hover, press and colour changes on controls, rail rows, splitters; popup exit."
       },
       {
-        "name": "state-slow",
-        "value": "200ms",
-        "purpose": "Disc, segment and transcript row state changes."
+        "name": "duration",
+        "value": "180ms",
+        "purpose": "Disclosure, fades, check/segment/spoken-row colours; popup enter."
       },
       {
         "name": "disc-fill",
@@ -850,7 +868,7 @@
       {
         "name": "reduced-motion",
         "value": "animation and transition none",
-        "purpose": "All motion removed under prefers-reduced-motion."
+        "purpose": "All movement off under prefers-reduced-motion; state changes stay."
       }
     ],
     "breakpoints": [
@@ -861,23 +879,32 @@
       {
         "name": "rail-open-default",
         "value": "min-width: 1600px"
+      },
+      {
+        "name": "pager-icon-only",
+        "value": "container max-width: 300px"
       }
     ],
     "borders": [
       {
         "name": "hairline",
-        "value": "1px solid var(--line)",
-        "purpose": "Panel, pane heads, check rows, splitter lines."
+        "value": "1px solid var(--border)",
+        "purpose": "Panel, headers, check rows, dialogs, menu, preview frame, splitter lines."
       },
       {
         "name": "control",
-        "value": "1.5px solid var(--control-border)",
-        "purpose": "Controls and state markers."
+        "value": "1px solid var(--input)",
+        "purpose": "Outline buttons and state markers."
       },
       {
         "name": "focus",
-        "value": "3px solid var(--focus), offset 2px",
-        "purpose": "Global focus ring; white on rail and guide bar; drawn inside the editor pane edge."
+        "value": "3px solid var(--focus-ring, var(--ring)), offset 2px",
+        "purpose": "The one focus ring; white on rail and guide bar; inset (-3px) for clipped scrollers and the editor."
+      },
+      {
+        "name": "tab-current",
+        "value": "3px solid var(--orange) underline",
+        "purpose": "Current tab."
       },
       {
         "name": "splitter-active",
@@ -885,13 +912,29 @@
         "purpose": "Splitter on hover, focus and drag."
       }
     ],
+    "controls": {
+      "heights": {
+        "default": "32px",
+        "compact": "24px",
+        "header": "44px",
+        "navRow": "36px"
+      },
+      "hover": "12% step toward --foreground (color-mix in oklab), enabled and hover-capable pointers only",
+      "pressed": "22% step plus translateY(1px)",
+      "disabled": "bg --muted, border --border, text --muted-foreground, cursor not-allowed, no opacity"
+    },
+    "theme": {
+      "choices": ["System", "Light", "Dark"],
+      "storageKey": "a11y-training:theme",
+      "mechanism": ".dark or .light class on <html>, set before first paint by the inline script in index.html and kept by ThemeMenu.vue"
+    },
     "paneLayout": {
       "defaults": {
         "theory": "20% width",
         "preview": "29% width",
         "checks": "48% of theory column",
-        "stage": "22% of preview column",
-        "tree": "22% of preview column, open"
+        "stage": "38% of preview column",
+        "tree": "20% of preview column, open"
       },
       "minWidths": {
         "theory": "16.25rem",
@@ -899,100 +942,110 @@
         "preview": "17.5rem"
       },
       "keyboardStep": "2%",
-      "paneHead": "44px"
+      "paneHead": "44px",
+      "splitterHitArea": "8px strip beside the line (16px coarse pointer)"
     }
   },
   "components": [
     {
-      "name": "Button",
+      "name": "Outline Button",
       "kind": "button",
       "refersTo": "button",
-      "description": "Default control: white surface, graphite-ink text, 1.5px control border, 8px corners.",
-      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>Reset</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:1.75rem;padding:.25rem .75rem;font:600 .875rem/1.4 var(--font);color:var(--heading);background:var(--surface);border:1.5px solid var(--control-border);border-radius:.5rem;cursor:pointer;transition:background-color 150ms var(--ease)}.ds-btn:hover{background:var(--tint)}.ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+      "description": "The everyday control: white surface, 1px control border, heading text, 8px corners, 32px.",
+      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>Reset</button> <button class=\"ds-btn ds-btn-sm\">Hint</button> <button class=\"ds-btn\" disabled>Previous</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font-sans);border:1px solid;border-radius:.5rem;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),translate var(--duration-fast) var(--ease-standard);color:var(--heading);background:var(--card);border-color:var(--input)}.ds-btn:hover:enabled{background:color-mix(in oklab,var(--card),var(--foreground) 12%)}.ds-btn:active:enabled{background:color-mix(in oklab,var(--card),var(--foreground) 22%);translate:0 1px}.ds-btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}.ds-btn-sm{height:1.5rem;padding:0 .5rem;gap:.25rem;font-size:.75rem}.ds-btn:disabled{background:var(--muted);border-color:var(--border);color:var(--muted-foreground);cursor:not-allowed}"
     },
     {
-      "name": "Primary / Pressed Button",
+      "name": "Filled Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "button.primary and every aria-pressed=\"true\" toggle: graphite fill, white text.",
-      "html": "<div class=\"ds-row\"><button class=\"ds-tab\" aria-pressed=\"true\">HTML</button><button class=\"ds-tab\" aria-pressed=\"false\">JavaScript</button></div>",
-      "css": ".ds-row{display:flex;gap:.25rem}.ds-tab{display:inline-flex;align-items:center;min-height:1.5rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font);color:var(--heading);background:var(--surface);border:1.5px solid var(--control-border);border-radius:.5rem;cursor:pointer;transition:background-color 150ms var(--ease)}.ds-tab:hover{background:var(--tint)}.ds-tab[aria-pressed=\"true\"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}.ds-tab[aria-pressed=\"true\"]:hover{background:var(--accent-hover)}.ds-tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+      "description": "Graphite fill, white text; only for the confirming action of a dialog.",
+      "html": "<button class=\"ds-btn-fill\">Show solution</button>",
+      "css": ".ds-btn-fill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font-sans);border:1px solid;border-radius:.5rem;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),translate var(--duration-fast) var(--ease-standard);color:var(--primary-foreground);background:var(--primary);border-color:var(--primary)}.ds-btn-fill:hover{background:var(--primary-hover)}.ds-btn-fill:active{background:color-mix(in oklab,var(--primary),black 25%);translate:0 1px}.ds-btn-fill:focus-visible{outline:3px solid var(--ring);outline-offset:2px}"
     },
     {
-      "name": "Lesson Rail Link",
+      "name": "Underline Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "One look for the selected sibling: HTML/JavaScript tabs and part links; 3px orange underline on the current one.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-tab\">HTML</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">JavaScript</button></div>",
+      "css": ".ds-tabs{display:flex;height:2.75rem;background:var(--card);border-bottom:1px solid var(--border)}.ds-tab{display:inline-flex;align-items:center;height:100%;padding:0 .75rem;font:600 .875rem/1.4 var(--font-sans);color:var(--muted-foreground);background:transparent;border:0;border-bottom:3px solid transparent;border-radius:.5rem .5rem 0 0;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}.ds-tab:hover{background:color-mix(in oklab,transparent,var(--foreground) 12%);color:var(--heading)}.ds-tab[aria-selected=true]{color:var(--heading);border-bottom-color:var(--orange)}.ds-tab:focus-visible{outline:3px solid var(--ring);outline-offset:-3px}"
+    },
+    {
+      "name": "Lesson Rail",
       "kind": "nav",
       "refersTo": "rail-link",
-      "description": "Graphite rail rows with numbered stop discs; current row darker with an orange disc.",
-      "html": "<ol class=\"ds-rail\"><li><a href=\"#\" class=\"ds-done\"><span class=\"ds-disc\">1</span>Buttons</a></li><li><a href=\"#\" aria-current=\"page\"><span class=\"ds-disc\">2</span>Parts</a></li><li><a href=\"#\"><span class=\"ds-disc\">3</span>Toggles</a></li></ol>",
-      "css": ".ds-rail{display:flex;flex-direction:column;gap:1px;width:14rem;margin:0;padding:.5rem;list-style:none;background:var(--rail-bg)}.ds-rail a{display:flex;align-items:center;gap:.75rem;min-height:2.25rem;padding:.25rem .5rem;font:400 .875rem/1.2 var(--font);color:var(--rail-text);text-decoration:none;border-radius:.5rem;transition:background-color 150ms var(--ease)}.ds-rail a:hover{background:var(--rail-hover)}.ds-rail a:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-rail a[aria-current=\"page\"]{font-weight:700;color:#fff;background:var(--rail-current)}.ds-disc{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;font:700 .75rem/1 var(--font);font-variant-numeric:tabular-nums;border:2px solid var(--rail-line);border-radius:50%}.ds-done .ds-disc{color:var(--rail-bg);background:#fff;border-color:#fff}.ds-rail a[aria-current=\"page\"] .ds-disc{color:var(--on-orange);background:var(--orange);border-color:var(--orange)}"
+      "description": "Graphite rail: 36px rows, 24px stop discs; current = orange disc plus lighter row fill, no side bar; done = white disc with a check.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Lessons\"><p class=\"ds-rail-sec\">Basics</p><a href=\"#\" class=\"ds-rail-link\"><span class=\"ds-disc ds-done\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>Semantics first</a><a href=\"#\" class=\"ds-rail-link\" aria-current=\"page\"><span class=\"ds-disc ds-now\">2</span>Names and labels</a><a href=\"#\" class=\"ds-rail-link\"><span class=\"ds-disc\">3</span>Landmarks</a></nav>",
+      "css": ".ds-rail{width:14.5rem;padding:.75rem .5rem;background:var(--rail-bg);color:var(--rail-text);--ring:#fff}.ds-rail-sec{margin:.75rem .5rem .25rem;font:700 .875rem/1.4 var(--font-sans);color:var(--rail-muted)}.ds-rail-link{display:flex;align-items:center;gap:.75rem;min-height:2.25rem;padding:.25rem .5rem;font:400 .875rem/1.2 var(--font-sans);color:var(--rail-text);text-decoration:none;border-radius:.5rem;transition:background-color var(--duration-fast) var(--ease-standard)}.ds-rail-link:hover{background:var(--rail-hover)}.ds-rail-link[aria-current=page]{background:var(--rail-current);color:#fff;font-weight:700}.ds-rail-link:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-disc{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;flex:none;font:700 .75rem/1 var(--font-sans);font-variant-numeric:tabular-nums;border:1px solid var(--rail-line);border-radius:50%}.ds-now{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}.ds-done{background:#fff;border-color:#fff;color:var(--rail-bg)}"
     },
     {
-      "name": "Stop Header",
+      "name": "Title Bar and Stop Disc",
       "kind": "custom",
       "refersTo": "stop-disc",
-      "description": "Panel header: orange stop disc, 22px/800 title, progress segments, part tabs with an orange underline on the current part.",
-      "html": "<div class=\"ds-stop\"><div class=\"ds-stop-row\"><h1><span class=\"ds-stop-disc\">11</span>Tabs</h1><p class=\"ds-progress\"><span class=\"ds-seg\"><i class=\"ds-pass\"></i><i></i><i></i><i></i></span>1 of 4 checks pass</p></div><ul class=\"ds-parts\"><li><a href=\"#\" aria-current=\"true\">Part 1: Fix the markup</a></li><li><a href=\"#\">Part 2: Add keyboard support</a></li></ul></div>",
-      "css": ".ds-stop{padding:.5rem 1rem 0;background:var(--surface);border-bottom:1px solid var(--line)}.ds-stop-row{display:flex;align-items:center;gap:1rem}.ds-stop h1{display:flex;align-items:center;gap:.75rem;margin:0;font:800 1.375rem/1.25 var(--font);color:var(--heading)}.ds-stop-disc{display:inline-grid;place-items:center;width:2rem;height:2rem;font:800 .9375rem/1 var(--font);color:var(--on-orange);background:var(--orange);border-radius:50%}.ds-progress{display:flex;align-items:center;gap:.75rem;margin:0 0 0 auto;font:700 .875rem/1.4 var(--font);color:var(--heading);font-variant-numeric:tabular-nums}.ds-seg{display:flex;gap:.25rem}.ds-seg i{width:.875rem;height:.5rem;background:var(--surface);border:1.5px solid var(--control-border);border-radius:4px}.ds-seg i.ds-pass{background:var(--pass);border-color:var(--pass)}.ds-parts{display:flex;gap:.25rem;margin:.25rem 0 0;padding:0;list-style:none}.ds-parts a{display:flex;align-items:center;min-height:2.25rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:color 150ms var(--ease),background-color 150ms var(--ease)}.ds-parts a:hover{color:var(--heading);background:var(--tint)}.ds-parts a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.ds-parts a[aria-current=\"true\"]{color:var(--heading);border-bottom-color:var(--orange)}"
+      "description": "44px title bar: 32px orange stop disc, 22px/800 title, progress segments and count on the right.",
+      "html": "<div class=\"ds-title\"><h1><span class=\"ds-stop\">1</span>Semantics first</h1><p class=\"ds-progress\"><span class=\"ds-seg\"><i class=\"ds-pass\"></i><i></i><i></i><i></i></span>1 of 4 checks pass</p></div>",
+      "css": ".ds-title{display:flex;align-items:center;gap:1rem;height:2.75rem;padding:0 1rem;background:var(--card);border-bottom:1px solid var(--border)}.ds-title h1{display:flex;align-items:center;gap:.75rem;margin:0;font:800 1.375rem/1.25 var(--font-sans);color:var(--heading)}.ds-stop{display:inline-grid;place-items:center;width:2rem;height:2rem;font:800 .9375rem/1 var(--font-sans);color:var(--on-orange);background:var(--orange);border-radius:50%}.ds-progress{display:flex;align-items:center;gap:.75rem;margin:0 0 0 auto;font:700 .875rem/1.4 var(--font-sans);color:var(--heading);font-variant-numeric:tabular-nums}.ds-seg{display:flex;gap:.25rem}.ds-seg i{width:.875rem;height:.5rem;border:1px solid var(--input);border-radius:4px;background:var(--card)}.ds-seg i.ds-pass{background:var(--pass);border-color:var(--pass)}"
     },
     {
       "name": "Pane Head",
       "kind": "custom",
       "refersTo": "pane-head",
-      "description": "The one header every pane opens with: 44px, h2 in the pane-title style, controls on the right, hairline below.",
-      "html": "<section class=\"ds-pane\"><div class=\"ds-pane-head\"><h2>Code editor</h2><button class=\"ds-mini\" aria-pressed=\"true\">HTML</button></div><div class=\"ds-pane-body\">Pane content</div></section>",
-      "css": ".ds-pane{width:22rem;background:var(--surface);border:1px solid var(--line)}.ds-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:0 1rem;font:700 .9375rem/1.4 var(--font);color:var(--heading);border-bottom:1px solid var(--line)}.ds-pane-head h2{margin:0;font:inherit}.ds-pane-body{padding:.75rem 1rem 1rem;font:400 .875rem/1.4 var(--font);color:var(--muted)}.ds-mini{min-height:1.5rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font);color:var(--on-accent);background:var(--accent);border:1.5px solid var(--accent);border-radius:.5rem;cursor:pointer}.ds-mini:hover{background:var(--accent-hover)}.ds-mini:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+      "description": "The shared 44px head of every pane: h2 left, controls right, hairline below.",
+      "html": "<div class=\"ds-pane\"><h2 class=\"ds-pane-head\">Checks</h2><div class=\"ds-pane-body\">Pane content, 16px padding.</div></div>",
+      "css": ".ds-pane{background:var(--card);color:var(--foreground)}.ds-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;margin:0;padding:0 1rem;font:700 .9375rem/1.4 var(--font-sans);color:var(--heading);border-bottom:1px solid var(--border)}.ds-pane-body{padding:1rem;font:400 .875rem/1.4 var(--font-sans)}"
     },
     {
       "name": "Splitter",
       "kind": "custom",
       "refersTo": "splitter-grip",
-      "description": "Hairline window splitter (role separator) with a dotted pill grip; orange on hover, focus and drag.",
-      "html": "<div class=\"ds-split\"><div class=\"ds-col\">Slide</div><div class=\"ds-handle\" role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-label=\"Resize slide column and editor\" aria-valuenow=\"20\" aria-valuemin=\"15\" aria-valuemax=\"35\"><span class=\"ds-grip\"></span></div><div class=\"ds-col\">Code</div></div>",
-      "css": ".ds-split{display:flex;height:9rem;background:var(--surface);border:1px solid var(--line)}.ds-col{flex:1;padding:1rem;font:400 .875rem/1.4 var(--font);color:var(--muted)}.ds-handle{position:relative;display:grid;place-items:center;width:1.5rem;margin-inline:-.75rem;cursor:col-resize;outline:none;z-index:2}.ds-handle::before{content:\"\";position:absolute;inset-block:0;inset-inline:calc(50% - .5px);background:var(--line);transition:background-color 150ms var(--ease),inset 150ms var(--ease)}.ds-grip{position:relative;width:.625rem;height:1.75rem;background-color:var(--surface);background-image:radial-gradient(circle,var(--scroll-thumb) 1.25px,transparent 1.75px);background-size:6px 6px;background-position:center;border:1px solid var(--line);border-radius:99px;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)}.ds-handle:hover::before,.ds-handle:focus-visible::before{background:var(--orange);inset-inline:calc(50% - 1px)}.ds-handle:hover .ds-grip,.ds-handle:focus-visible .ds-grip{border-color:var(--orange)}.ds-handle:active .ds-grip{background-color:var(--orange)}.ds-handle:focus-visible .ds-grip{outline:3px solid var(--focus);outline-offset:1px}"
-    },
-    {
-      "name": "Task Comment in the Editor",
-      "kind": "custom",
-      "refersTo": "task-comment",
-      "description": "The exercise task above line 1, styled as an HTML comment block on the code head.",
-      "html": "<div class=\"ds-code\"><div class=\"ds-task\"><p>&lt;!-- The markup is missing its ARIA.</p><p>Make it a proper tab widget. --&gt;</p></div><pre class=\"ds-lines\"><span class=\"ds-t\">&lt;div</span> <span class=\"ds-a\">class</span>=<span class=\"ds-s\">\"tabs\"</span><span class=\"ds-t\">&gt;</span></pre></div>",
-      "css": ".ds-code{width:30rem;background:var(--code-bg);border:1px solid var(--line)}.ds-task{padding:.75rem 1rem;font:italic 400 .8125rem/1.6 var(--font-mono);font-variant-ligatures:none;color:var(--syn-punct);background:var(--code-head);border-bottom:1px solid var(--code-rule)}.ds-task p{margin:0}.ds-task p+p{margin-top:.5rem}.ds-lines{margin:0;padding:.5rem 1rem;font:400 .8125rem/1.7 var(--font-mono);color:var(--code-text)}.ds-t{color:var(--syn-tag)}.ds-a{color:var(--syn-attr)}.ds-s{color:var(--syn-string)}"
+      "description": "Hairline splitter; grip only on hover, focus and drag; line turns orange and 2px.",
+      "html": "<div class=\"ds-split-demo\"><div class=\"ds-split\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" aria-valuenow=\"20\" tabindex=\"0\"><span class=\"ds-grip\"></span></div></div>",
+      "css": ".ds-split-demo{display:flex;height:8rem;background:var(--card)}.ds-split{position:relative;width:.5rem;margin-left:4rem;cursor:col-resize;outline:none}.ds-split::before{content:'';position:absolute;inset-block:0;left:0;width:1px;background:var(--border);transition:background-color var(--duration-fast) var(--ease-standard),width var(--duration-fast) var(--ease-standard)}.ds-split:hover::before,.ds-split:focus-visible::before{width:2px;background:var(--orange)}.ds-grip{position:absolute;top:50%;left:0;width:10px;height:28px;translate:-50% -50%;border:1px solid var(--orange);border-radius:9999px;background:var(--card) radial-gradient(circle,var(--scroll-thumb) 1.25px,transparent 1.75px) center/6px 6px;opacity:0;pointer-events:none;transition:opacity var(--duration-fast) var(--ease-standard)}.ds-split:hover .ds-grip,.ds-split:focus-visible .ds-grip{opacity:1}.ds-split:focus-visible .ds-grip{outline:3px solid var(--ring);outline-offset:2px}"
     },
     {
       "name": "Screen Reader Guide",
       "kind": "custom",
       "refersTo": "speaking-line",
-      "description": "Graphite guide bar, numbered mono reading list, the spoken row tinted and outlined in orange with a Speaking pill.",
-      "html": "<section class=\"ds-guide\"><div class=\"ds-bar\"><h2>Screen reader guide</h2><button aria-pressed=\"true\">Step mode</button></div><ol class=\"ds-list\"><li>document</li><li class=\"ds-speaking\">button, One<span class=\"ds-badge\">Speaking</span></li><li>button, Two</li></ol></section>",
-      "css": ".ds-guide{width:24rem;background:var(--surface);border:1px solid var(--line)}.ds-bar{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.25rem 1rem;color:var(--bar-text);background:var(--bar-bg)}.ds-bar h2{margin:0 auto 0 0;font:700 .9375rem/1.4 var(--font);color:inherit}.ds-bar button{min-height:1.75rem;padding:.25rem .75rem;font:600 .875rem/1.4 var(--font);color:var(--bar-button-text);background:var(--bar-button);border:1.5px solid var(--bar-button);border-radius:.5rem;cursor:pointer}.ds-bar button:hover{background:var(--orange-tint);border-color:var(--orange-tint)}.ds-bar button[aria-pressed=\"true\"]{color:var(--on-orange);background:var(--orange);border-color:var(--orange)}.ds-bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-list{display:flex;flex-direction:column;gap:2px;margin:0;padding:.5rem;list-style:none;counter-reset:l}.ds-list li{display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:.5rem;padding:.25rem .5rem;font:400 .8125rem/1.5 var(--font-mono);color:var(--text);counter-increment:l;border-radius:.5rem}.ds-list li::before{content:counter(l);font-family:var(--font);font-variant-numeric:tabular-nums;color:var(--muted)}.ds-list li.ds-speaking{font-weight:500;color:var(--orange-tint-text);background:var(--orange-tint);outline:1.5px solid var(--orange);outline-offset:-1.5px}.ds-badge{padding:1px .5rem;font:700 .75rem/1.2 var(--font);color:var(--on-orange);background:var(--orange);border-radius:99px}"
+      "description": "Graphite guide bar with guide-bar buttons and Step mode toggle; spoken row on the speaking tint with the orange Speaking badge.",
+      "html": "<div class=\"ds-guide\"><div class=\"ds-bar\"><h2>Screen reader guide</h2><button class=\"ds-bar-btn\" aria-label=\"Next item\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"5 4 15 12 5 20 5 4\"/><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"/></svg></button><button class=\"ds-bar-btn\" aria-pressed=\"true\">Step mode</button></div><ol class=\"ds-read\"><li>document</li><li>Save draft</li><li aria-current=\"true\">paragraph <span class=\"ds-badge\">Speaking</span></li></ol></div>",
+      "css": ".ds-guide{background:var(--card)}.ds-bar{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.25rem 1rem;background:var(--bar-bg);color:var(--bar-text)}.ds-bar h2{margin:0 auto 0 0;font:700 .9375rem/1.4 var(--font-sans)}.ds-bar-btn{display:inline-flex;align-items:center;gap:.5rem;height:2rem;min-width:2rem;justify-content:center;padding:0 .75rem;font:600 .875rem/1.4 var(--font-sans);color:var(--bar-button-text);background:var(--bar-button);border:1px solid var(--bar-button);border-radius:.5rem;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard)}.ds-bar-btn[aria-label]{padding:0}.ds-bar-btn:hover{background:var(--orange-tint);border-color:var(--orange-tint);color:var(--orange-tint-text)}.ds-bar-btn[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}.ds-bar-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}.ds-read{margin:0;padding:.5rem;list-style:none;font:400 .8125rem/1.5 var(--font-mono)}.ds-read li{display:flex;align-items:center;justify-content:space-between;padding:.25rem .5rem;border-radius:.5rem;outline:1px solid transparent;outline-offset:-1px}.ds-read li[aria-current=true]{background:var(--orange-tint);color:var(--orange-tint-text);font-weight:500;outline-color:var(--orange)}.ds-badge{padding:2px .5rem;font:700 .75rem/1.2 var(--font-sans);color:var(--on-orange);background:var(--orange);border-radius:9999px}"
     },
     {
       "name": "Check Rows",
       "kind": "custom",
       "refersTo": "check-passed-note",
-      "description": "Passed rows in green; failing rows neutral with Not yet and a Hint button.",
-      "html": "<ul class=\"ds-checks\"><li class=\"ds-ok\"><span class=\"ds-icon\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span>The tabs sit in a tab list</span><span class=\"ds-side\"><span class=\"ds-status\">Passed</span></span></li><li class=\"ds-no\"><span class=\"ds-icon\"></span><span>Tab One is selected</span><span class=\"ds-side\"><span class=\"ds-status\">Not yet</span><button class=\"ds-hint\">Hint</button></span></li></ul>",
-      "css": ".ds-checks{width:20rem;margin:0;padding:0 1rem;list-style:none;background:var(--surface)}.ds-checks li{display:grid;grid-template-columns:1.25rem 1fr auto;align-items:center;gap:.25rem .75rem;min-height:3.125rem;padding:.5rem 0;font:400 .875rem/1.4 var(--font);color:var(--text);border-bottom:1px solid var(--line)}.ds-checks li:last-child{border-bottom:0}.ds-icon{display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%}.ds-ok .ds-icon{color:var(--on-accent);background:var(--pass)}.ds-no .ds-icon{border:2px solid var(--control-border)}.ds-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.ds-status{font:700 .75rem/1.2 var(--font)}.ds-ok .ds-status{color:var(--pass-text)}.ds-no .ds-status{color:var(--muted)}.ds-hint{min-height:1.5rem;padding:0 .5rem;font:600 .75rem/1.4 var(--font);color:var(--heading);background:var(--surface);border:1.5px solid var(--control-border);border-radius:.5rem;cursor:pointer}.ds-hint:hover{background:var(--tint)}.ds-hint:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+      "description": "Status icon is the status: green check or empty ring; compact Hint; green completion note.",
+      "html": "<ul class=\"ds-checks\"><li><span class=\"ds-ring ds-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span>The automated audit finds no problems</span></li><li><span class=\"ds-ring\"></span><span>\"Save draft\" is a button</span><button class=\"ds-hint\">Hint</button></li></ul><p class=\"ds-done-note\">Exercise complete</p>",
+      "css": ".ds-checks{margin:0;padding:0 1rem;list-style:none;background:var(--card);font:400 .875rem/1.4 var(--font-sans);color:var(--foreground)}.ds-checks li{display:grid;grid-template-columns:1.25rem 1fr auto;align-items:center;gap:.75rem;min-height:3.125rem;border-bottom:1px solid var(--border)}.ds-ring{display:grid;place-items:center;width:1.25rem;height:1.25rem;border:1px solid var(--input);border-radius:50%}.ds-ok{background:var(--pass);border-color:var(--pass);color:var(--primary-foreground)}.ds-hint{height:1.5rem;padding:0 .5rem;font:600 .75rem/1.4 var(--font-sans);color:var(--heading);background:var(--card);border:1px solid var(--input);border-radius:.5rem;cursor:pointer}.ds-hint:hover{background:color-mix(in oklab,var(--card),var(--foreground) 12%)}.ds-hint:focus-visible{outline:3px solid var(--ring);outline-offset:2px}.ds-done-note{margin:.5rem 1rem;padding:.5rem .75rem;font:700 .875rem/1.4 var(--font-sans);color:var(--pass-text);background:var(--pass-tint);border-radius:.5rem}"
+    },
+    {
+      "name": "Confirmation Dialog",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "Alert dialog: 18px/700 title, one muted sentence, Cancel (outline) and the filled action, right-aligned.",
+      "html": "<div class=\"ds-dialog\" role=\"alertdialog\" aria-labelledby=\"ds-dt\"><h2 id=\"ds-dt\">Show the solution?</h2><p>You see it next to your code. Your own code stays as it is.</p><div class=\"ds-dialog-foot\"><button class=\"ds-dbtn\">Cancel</button><button class=\"ds-dbtn ds-dfill\">Show solution</button></div></div>",
+      "css": ".ds-dialog{display:grid;gap:.75rem;max-width:28rem;padding:1rem;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:.75rem}.ds-dialog h2{margin:0;font:700 1.125rem/1.25 var(--font-sans);color:var(--heading)}.ds-dialog p{margin:0;font:400 .875rem/1.4 var(--font-sans);color:var(--muted-foreground)}.ds-dialog-foot{display:flex;justify-content:flex-end;gap:.5rem}.ds-dbtn{height:2rem;padding:0 .75rem;font:600 .875rem/1.4 var(--font-sans);color:var(--heading);background:var(--card);border:1px solid var(--input);border-radius:.5rem;cursor:pointer}.ds-dbtn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}.ds-dfill{color:var(--primary-foreground);background:var(--primary);border-color:var(--primary)}.ds-dfill:hover{background:var(--primary-hover)}"
     }
   ],
   "narrative": {
     "northStar": "The Audio Guide",
-    "overview": "**Creative North Star: \"The Audio Guide\"**\n\nEach lesson is a numbered stop on a museum audio guide. The learner builds the exhibit in the editor, and the guide pane says it out loud. The world is a neutral grey gallery: a warm off-white ground, white panes, graphite for wayfinding and authority (the lesson rail, the guide bar, headings, primary and pressed controls), warm orange as the only accent and only for \"now\" (the current stop, the phrase being spoken, the splitter you are moving), and green only for things the learner has earned. The dark scheme keeps every role and inverts the ground to graphite.\n\nThe screen is a dense working tool, not a landing page. It is built for a desk monitor (1280 to 1920 px), keyboard first. The code editor always gets the most room. Everything sits in one white workspace panel, cut into three columns (theory and checks, code, preview with guide and tree) by 1px hairlines that are also the splitters. Panes are flat and square inside the panel; they share one 44px header pattern. The tone is friendly and encouraging: failing checks read \"Not yet\" in neutral ink with a Hint button, never as red errors, and a finished exercise gets one small authored moment on the stop disc.\n\nThe interface practises what it teaches. Every pane is a labelled region with a real heading, every toggle is a real `aria-pressed` button, every splitter is an APG window splitter you can move with the keyboard, and focus is always a thick graphite (light) or white (dark) ring.",
+    "overview": "Each lesson is a numbered stop on a museum audio guide. The learner builds the exhibit in the editor, and the guide pane says it out loud. The world is a neutral grey gallery: a warm off-white ground, white panes, graphite for wayfinding and authority (the lesson rail, the guide bar, headings, the confirming action), warm orange as the only accent and only for \"now\" (the current stop, the phrase being spoken, the splitter you are moving), and green only for things the learner has earned. The dark scheme keeps every role and inverts the ground to near-black graphite.\n\nThe screen is a dense working tool, not a landing page. It is built for a desk monitor (1280 to 1920 px), keyboard first. The code editor always gets the most room. Everything sits in one white workspace panel, cut into three columns (theory and checks, code, preview with guide and tree) by 1px hairlines that are also the splitters. Panes are flat and square inside the panel; the lesson title bar and every pane share one 44px header. The tone is friendly and encouraging: a failing check is an empty ring with a Hint button, never a red error, and a finished exercise gets one small authored moment on the stop disc.\n\nThe interface practises what it teaches. Every pane is a labelled region with a real heading, the editor's HTML/JavaScript switch is a real tab list, Step mode is a real toggle button, every splitter is an APG window splitter you can move with the keyboard, confirmations are alert dialogs that return focus to their button, and focus is always a thick graphite (light) or white (dark) ring. The controls are shadcn-vue components on Reka UI, restyled to one shared scale; styling is Tailwind CSS v4 utilities over the custom properties in `src/styles/main.css`.",
     "keyCharacteristics": [
       "Warm grey ground, white panes, graphite chrome; no hue in the ground.",
       "Orange is the only accent and means \"now\"; green means \"passed\".",
       "Figtree for UI and prose; JetBrains Mono for code and for everything the screen reader says.",
       "Numbered stop discs in the rail and in the lesson header.",
-      "One workspace panel, three columns, hairline splitters with a quiet grip.",
-      "Every pane opens with the same 44px pane head.",
-      "Flat: hairlines and tonal insets, no shadows.",
-      "Same roles in light and dark; WCAG 2.2 AA in both."
+      "One workspace panel, three columns, hairline splitters whose grip appears only under the hand or the keyboard.",
+      "One 44px header for the title bar and every pane; controls 32px, compact 24px.",
+      "Flat: hairlines and tonal insets, no shadows on the page.",
+      "Two motion durations (120 and 180 ms) on one easing; reduced motion turns movement off.",
+      "Light, dark or system scheme, chosen in the rail and remembered; same roles in both; WCAG 2.2 AA in both."
     ],
     "rules": [
       {
         "name": "The Orange Means Now Rule",
-        "body": "Orange marks only the present: the current stop and part, the phrase being spoken, the guide's cursor, the splitter under your hand. It is never decoration, never a warning, never a second brand colour.",
+        "body": "Orange marks only the present: the current stop and tab, the phrase being spoken, the guide's cursor, Step mode while on, the splitter under your hand. It is never decoration, never a warning, never a second brand colour.",
         "section": "colors"
       },
       {
@@ -1002,7 +1055,7 @@
       },
       {
         "name": "The Not Yet Rule",
-        "body": "A failing check is neutral (muted text, an empty ring, \"Not yet\"). Red is reserved for code that throws and for removed diff lines.",
+        "body": "A failing check is neutral: an empty ring, with \"Not yet\" for screen readers and a Hint button. Red is reserved for code that throws and for removed diff lines.",
         "section": "colors"
       },
       {
@@ -1011,8 +1064,18 @@
         "section": "colors"
       },
       {
+        "name": "The Two Blocks Rule",
+        "body": "A new colour is a custom property in both `:root` and `.dark`, plus one `--color-*` line in `@theme inline`. No literal colours in components.",
+        "section": "colors"
+      },
+      {
         "name": "The Spoken Mono Rule",
-        "body": "Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, the task comment inside the code) is set in JetBrains Mono. Everything a person wrote for the learner outside the editor is Figtree.",
+        "body": "Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, diff) is set in JetBrains Mono. Everything a person wrote for the learner, including the task above the code, is Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Label Rule",
+        "body": "A label that names a block (the task's \"Task\") is sentence case at the text's own size, set apart by weight 600 only. No small uppercase kicker above a heading.",
         "section": "typography"
       },
       {
@@ -1022,7 +1085,7 @@
       },
       {
         "name": "The Hairline Splitter Rule",
-        "body": "Panes inside the panel are separated by a 1px hairline, and that hairline is the splitter: a `role=\"separator\"` window splitter with `aria-valuenow`, `aria-controls` and a label, a 24px hit area, a quiet dotted grip at rest, orange on hover, focus and drag. Arrow keys move it 2%, Home and End jump to the limits. No gutters, no gaps between panes.",
+        "body": "Panes inside the panel are separated by a 1px hairline, and that hairline is the splitter: a `role=\"separator\"` window splitter with `aria-valuenow`, `aria-controls` and a label. Its hit area is an 8px strip beside the line (16px for coarse pointers). At rest only the hairline shows; on hover, focus and drag the line turns orange and 2px, and the grip appears. Arrow keys move it 2%, Home and End jump to the limits. No gutters, no gaps between panes.",
         "section": "layout"
       },
       {
@@ -1032,15 +1095,17 @@
       }
     ],
     "dos": [
-      "**Do** use graphite for headings, primary and pressed buttons, the rail and the guide bar, and the 3px focus ring.",
-      "**Do** keep orange for the current stop and part, the spoken phrase, the guide's cursor and the active splitter only.",
-      "**Do** say \"Not yet\" with a Hint for failing checks, in muted ink with an empty ring.",
-      "**Do** set code, the task comment, the transcript and the accessibility tree in JetBrains Mono.",
-      "**Do** open every pane with the shared 44px pane head and a real `h2`, and use `aria-pressed` buttons for toggles.",
+      "**Do** build controls from the shadcn-vue components in `src/components/ui` and their variants, on the shared scale: 32px or 24px tall, 8px corners, 1px border, the 3px focus ring.",
+      "**Do** use the outline button for everyday actions and the filled graphite button only for the confirming action of a dialog.",
+      "**Do** keep orange for the current stop and tab, the spoken phrase, the guide's cursor, Step mode while on and the active splitter only.",
+      "**Do** show a failing check as an empty ring with a Hint, and a passed one as a green check.",
+      "**Do** set code, the transcript, the accessibility tree and the diff in JetBrains Mono.",
+      "**Do** open every pane with the shared 44px pane head and a real `h2`.",
       "**Do** divide panes with a hairline that is also a keyboard-operable splitter.",
-      "**Do** keep 12px corners for the panel and dialog, 8px for objects inside, square panes; 1px borders for containers, 1.5px for controls.",
+      "**Do** keep 12px corners for the panel, dialogs and the menu, 8px for objects, square panes; 1px borders everywhere, 3px only for the focus ring and the tab underline.",
+      "**Do** time motion with the 120ms and 180ms tokens on the shared easing, and let reduced motion turn it off.",
       "**Do** keep about 80 code columns at 1440×900 and at least 65 at 1280px when adding anything to the workspace.",
-      "**Do** define any new colour as a custom property in both the light and the dark block of `main.css`."
+      "**Do** define any new colour in both `:root` and `.dark` of `main.css` and expose it in `@theme inline`."
     ],
     "donts": [
       "**Don't** add box shadows; lift with tone and a hairline.",
@@ -1048,10 +1113,13 @@
       "**Don't** colour a failing check red or use red for anything but thrown errors and removed diff lines.",
       "**Don't** put white text on stop orange; it carries ink text.",
       "**Don't** use orange as decoration or as a warning colour; notices use the warm yellow banner tokens.",
-      "**Don't** add uppercase labels or letter-spaced text.",
+      "**Don't** mark the current item with a bar on one side; use the disc, the fill or the underline.",
+      "**Don't** add uppercase labels, letter-spaced text, or a small kicker label above a heading.",
+      "**Don't** use glyphs or emoji as icons; use Lucide icons with an accessible name.",
+      "**Don't** fade a disabled control with opacity; use the inset surface and muted text.",
       "**Don't** add a fourth column or let a new pane take the editor's width.",
       "**Don't** round or border a pane as a separate card inside the panel; panes are cut by hairlines.",
-      "**Don't** theme the preview iframe dark; it shows the learner's page in the light scheme."
+      "**Don't** theme the preview frame dark; it shows the learner's page in the light scheme."
     ]
   }
 }
