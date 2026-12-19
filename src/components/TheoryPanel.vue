@@ -25,7 +25,10 @@ async function focusSlide(): Promise<void> {
   const heading = slideBody.value?.querySelector<HTMLElement>('h1, h2, h3, h4, h5, h6')
   const target = heading ?? slideElement.value
   if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
-  target?.focus()
+  // A plain focus() let the phone layout jump to the page top; scroll only as
+  // far as needed to show the new slide's start.
+  target?.focus({ preventScroll: true })
+  target?.scrollIntoView({ block: 'nearest' })
 }
 
 function next(): void {

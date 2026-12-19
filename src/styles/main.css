@@ -1180,9 +1180,13 @@ button.primary:hover {
   flex: 1 0 auto;
 }
 
+/* Clip: when no line is plain enough to measure, CodeMirror briefly adds a
+   99999px-wide test line. Unclipped, it widens the page and a phone browser
+   resets the scroll position to the top. */
 .editor-host .cm-editor {
   flex: 1;
   min-width: 0;
+  overflow: clip;
   font-size: var(--fs-mono);
 }
 
