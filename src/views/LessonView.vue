@@ -113,7 +113,7 @@ watch(
     <div class="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card">
       <!-- One height for every lesson: the part tabs share the title row (F4). On a phone the count sits under the title and the tabs scroll sideways (F5). -->
       <header
-        class="flex flex-none flex-wrap items-center gap-x-4 border-b border-border px-4 min-[1100px]:h-13 min-[1100px]:flex-nowrap max-[1099px]:pt-2"
+        class="flex flex-none flex-wrap items-center gap-x-4 border-b border-border px-4 min-[1100px]:h-11 min-[1100px]:flex-nowrap max-[1099px]:pt-2"
         :class="{ 'max-[1099px]:pb-2': found.lesson.exercises.length < 2 }"
       >
         <h1

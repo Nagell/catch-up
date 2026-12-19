@@ -50,7 +50,7 @@
 - [x] 8.7 F7: There is no shared inner padding: first content under each header starts at a different offset. Verify: the fix described under F7 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.8 F8: The preview content is inset 8 px while every other pane uses 16 px. Verify: the fix described under F8 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.9 F9: Control heights run through five sizes. Verify: the fix described under F9 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.10 F10: Bars and headers do not share one height and border. Verify: the fix described under F10 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.10 F10: Bars and headers do not share one height and border. Verify: the fix described under F10 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.11 F11: The dialog and its diff use their own padding. Verify: the fix described under F11 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.12 F12: Six radius values and two corner idioms in one screen. Verify: the fix described under F12 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.13 F13: Four border weights and two line colours. Verify: the fix described under F13 in `critique.md`, shown in a screenshot at the width and scheme where it was found.

@@ -412,6 +412,47 @@ describe('step mode', () => {
   })
 })
 
+describe('headers share one height and line', () => {
+  afterEach(() => page.viewport(414, 896))
+
+  async function headerHeights(path: string): Promise<void> {
+    await page.viewport(1440, 900)
+    mounted = await mountApp({ path })
+    await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await document.fonts.ready
+    const heading = (name: string) => page.getByRole('heading', { level: 2, name }).element()
+    const titleBar = page.getByRole('heading', { level: 1 }).element().closest('header')!
+    const heads: Record<string, Element> = {
+      'lesson title bar': titleBar,
+      Theory: heading('Theory'),
+      Checks: heading('Checks'),
+      'Code editor': heading('Code editor').parentElement!,
+      'Live preview': heading('Live preview'),
+      'Screen reader guide': heading('Screen reader guide').parentElement!,
+      'Accessibility tree': heading('Accessibility tree'),
+    }
+    for (const [name, el] of Object.entries(heads)) {
+      expect(el.getBoundingClientRect().height, name).toBe(44)
+    }
+    // The same 1 px line in the same colour under the title bar and the plain pane headers.
+    const line = getComputedStyle(titleBar)
+    for (const name of ['Theory', 'Checks', 'Live preview']) {
+      const own = getComputedStyle(heads[name]!)
+      expect(own.borderBottomWidth, name).toBe('1px')
+      expect(own.borderBottomColor, name).toBe(line.borderBottomColor)
+    }
+    expect(line.borderBottomWidth).toBe('1px')
+  }
+
+  test('a lesson with one exercise', async () => {
+    await headerHeights('/demo/buttons')
+  })
+
+  test('a lesson with part tabs, the title bar keeps the same height', async () => {
+    await headerHeights('/demo/parts/menu-disclosure')
+  })
+})
+
 describe('step controls in the guide bar', () => {
   afterEach(() => page.viewport(414, 896))
 
