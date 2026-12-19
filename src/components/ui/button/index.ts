@@ -21,6 +21,7 @@ export const buttonVariants = cva(
           'border-input bg-card text-heading enabled:hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_12%)] enabled:active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_22%)]',
         secondary:
           'border-transparent bg-secondary text-secondary-foreground enabled:hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] enabled:active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_22%)]',
+        bar: 'border-bar-button bg-bar-button text-bar-button-text enabled:hover:border-orange-tint enabled:hover:bg-orange-tint enabled:hover:text-orange-tint-text enabled:active:bg-[color-mix(in_oklab,var(--orange-tint),black_12%)]',
         ghost:
           'border-transparent bg-transparent text-foreground enabled:hover:bg-foreground/12 enabled:active:bg-foreground/22 disabled:border-transparent disabled:bg-transparent',
       },

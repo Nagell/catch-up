@@ -88,7 +88,7 @@ const theme = EditorView.theme(
       outline: '1px solid var(--code-gutter)',
     },
     // The exercise task, shown above line 1 and set apart from the code: plain 14 px text with a
-    // "Task" label. No margin: CodeMirror measures block widgets without it, and the gutter numbers
+    // "Task" label in the same size. No margin: CodeMirror measures block widgets without it, and the gutter numbers
     // would sit that far above their lines. The gap below is a border in the code background, the
     // rule above it an inset shadow.
     '.cm-task': {
@@ -104,13 +104,10 @@ const theme = EditorView.theme(
     },
     '.cm-task p': { margin: '0' },
     '.cm-task p + p': { marginTop: '8px' },
+    // Sentence case, the same size as the text and weight 600: no eyebrow label.
     '.cm-task .cm-task-label': {
-      fontSize: '0.75rem',
-      fontWeight: '700',
-      letterSpacing: '0.04em',
-      textTransform: 'uppercase',
-      color: 'var(--muted-foreground)',
-      marginBottom: '4px',
+      fontWeight: '600',
+      marginBottom: '2px',
     },
   },
   { dark: false },

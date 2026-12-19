@@ -4,6 +4,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { StepAction } from './useExerciseSession'
 
 const props = defineProps<{
@@ -50,22 +51,40 @@ watch(
       <h2 id="transcript-heading" class="m-0 mr-auto text-[0.9375rem] leading-[1.4] font-bold">
         Screen reader guide
       </h2>
+      <!-- Previous and Next item exist only in step mode; there is no reserved space for them. -->
+      <TooltipProvider v-if="stepMode">
+        <div role="group" aria-label="Move the reader" class="flex gap-2">
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button
+                variant="bar"
+                size="icon"
+                aria-label="Previous item"
+                @click="emit('step', 'previous')"
+              >
+                <SkipBack aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Previous item</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button
+                variant="bar"
+                size="icon"
+                aria-label="Next item"
+                @click="emit('step', 'next')"
+              >
+                <SkipForward aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Next item</TooltipContent>
+          </Tooltip>
+        </div>
+      </TooltipProvider>
       <Toggle variant="bar" :model-value="stepMode" @update:model-value="emit('toggle')">
         Step mode
       </Toggle>
-    </div>
-    <!-- The row is reserved on desktop while step mode is off, so the guide below does not jump. -->
-    <div class="flex-none px-4 pt-3 empty:hidden min-[1100px]:h-11 min-[1100px]:empty:block">
-      <div v-if="stepMode" role="group" aria-label="Move the reader" class="flex gap-2">
-        <Button variant="outline" @click="emit('step', 'previous')">
-          <SkipBack aria-hidden="true" />
-          Previous item
-        </Button>
-        <Button variant="outline" @click="emit('step', 'next')">
-          Next item
-          <SkipForward aria-hidden="true" />
-        </Button>
-      </div>
     </div>
     <p
       v-if="!stepMode"

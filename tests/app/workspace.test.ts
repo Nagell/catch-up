@@ -116,6 +116,13 @@ describe('editor', () => {
     // The task reads as plain text with a label (critique F6), not as an italic code comment.
     expect(getComputedStyle(task).fontStyle).toBe('normal')
     expect(task.textContent).toContain('Task')
+    // The label is a plain "Task": sentence case, the text's own size, weight 600 (no uppercase eyebrow).
+    const label = page.getByText('Task', { exact: true }).element()
+    const labelStyle = getComputedStyle(label)
+    expect(labelStyle.textTransform).toBe('none')
+    expect(labelStyle.fontWeight).toBe('600')
+    expect(labelStyle.fontSize).toBe(getComputedStyle(task).fontSize)
+    expect(labelStyle.letterSpacing).toBe('normal')
   })
 
   test('a wrapped line continues under its own indentation', async () => {
@@ -402,6 +409,96 @@ describe('step mode', () => {
     await expect.poll(() => spoken.textContent, LONG).toMatch(/Other/)
     await page.getByRole('button', { name: 'Step mode' }).click()
     await expect.element(page.getByRole('button', { name: 'Next item' })).not.toBeInTheDocument()
+  })
+})
+
+describe('step controls in the guide bar', () => {
+  afterEach(() => page.viewport(414, 896))
+
+  const stepMode = () => page.getByRole('button', { name: 'Step mode' })
+  const previousItem = () => page.getByRole('button', { name: 'Previous item' })
+  const nextItem = () => page.getByRole('button', { name: 'Next item' })
+
+  /** Turn step mode on and let the reader start (a toggle that is undone at once would leave it starting). */
+  async function enterStepMode(): Promise<void> {
+    await stepMode().click()
+    await expect.element(nextItem()).toBeVisible()
+    await nextItem().click()
+    await expect.poll(() => spokenText().textContent, LONG).not.toBe('')
+  }
+
+  test('Previous and Next item exist only in step mode, as icon buttons in the bar with Step mode', async () => {
+    await page.viewport(1440, 900)
+    await openButtons()
+    await expect.element(previousItem()).not.toBeInTheDocument()
+    await expect.element(nextItem()).not.toBeInTheDocument()
+    await expect
+      .element(page.getByRole('group', { name: 'Move the reader' }))
+      .not.toBeInTheDocument()
+    await enterStepMode()
+    await expect.element(previousItem()).toBeVisible()
+    // Icon buttons: the name is the aria-label, the visible text is empty.
+    expect(previousItem().element().textContent?.trim()).toBe('')
+    expect(nextItem().element().textContent?.trim()).toBe('')
+    // In the same bar as the heading and Step mode: one row, the controls vertically aligned.
+    const heading = page.getByRole('heading', { name: 'Screen reader guide' }).element()
+    const rows = [
+      heading,
+      previousItem().element(),
+      nextItem().element(),
+      stepMode().element(),
+    ].map((el) => {
+      const box = el.getBoundingClientRect()
+      return box.top + box.height / 2
+    })
+    expect(Math.max(...rows) - Math.min(...rows)).toBeLessThan(2)
+    await stepMode().click()
+    await expect.element(nextItem()).not.toBeInTheDocument()
+  })
+
+  test('toggling step mode does not move the list: there is no reserved band above it', async () => {
+    await page.viewport(1440, 900)
+    await openButtons()
+    await expect.element(transcript()).toBeVisible()
+    const top = () => transcript().element().getBoundingClientRect().top
+    const before = top()
+    await enterStepMode()
+    expect(Math.abs(top() - before)).toBeLessThan(1)
+    await stepMode().click()
+    await expect.element(nextItem()).not.toBeInTheDocument()
+    expect(Math.abs(top() - before)).toBeLessThan(1)
+    // The note is directly under the bar: nothing blank in between.
+    const bar = stepMode().element().parentElement!
+    const note = page.getByText('What a screen reader would say', { exact: false }).element()
+    expect(
+      note.getBoundingClientRect().top - bar.getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(13)
+  })
+
+  test('the bar still fits on one 44 px row at 412 px in step mode', async () => {
+    await page.viewport(412, 900)
+    await openButtons()
+    await enterStepMode()
+    const bar = stepMode().element().parentElement!
+    expect(bar.getBoundingClientRect().height).toBe(44)
+    const right = bar.getBoundingClientRect().right
+    for (const el of [previousItem().element(), nextItem().element(), stepMode().element()]) {
+      expect(el.getBoundingClientRect().right).toBeLessThanOrEqual(right)
+    }
+  })
+
+  test('the icon buttons have tooltips and still step the reader', async () => {
+    await openButtons()
+    await enterStepMode()
+    // The pointer is on Next item after the click: move away and back so the tooltip opens.
+    await previousItem().hover()
+    await expect.element(page.getByRole('tooltip')).toHaveTextContent('Previous item')
+    await page.getByRole('heading', { name: 'Screen reader guide' }).hover()
+    await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument()
+    await nextItem().hover()
+    await expect.element(page.getByRole('tooltip')).toHaveTextContent('Next item')
+    await nextItem().click()
+    await expect.poll(() => spokenText().textContent, LONG).not.toBe('')
   })
 })
 
