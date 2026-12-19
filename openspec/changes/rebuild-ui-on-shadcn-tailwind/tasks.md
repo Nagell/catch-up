@@ -33,7 +33,7 @@
 ## 6. Theme switch
 
 - [x] 6.1 Add the theme menu (icon button "Theme: <current>", DropdownMenu with System, Light, Dark radio items) to the rail header with `useColorMode` reading and writing the app's injected storage and one shared storage-key constant; tests reset the `<html>` scheme class after each run. Verify: tests for the spec scenarios Default follows the system, Choosing light on a dark system, Choice remembered and Back to system pass.
-- [ ] 6.2 Add the inline script to `index.html` that applies the saved scheme before the bundle loads; keep the preview iframe free of the app scheme. Verify: tests for No flash of the wrong scheme (class present before the app mounts) and Preview unaffected pass.
+- [x] 6.2 Add the inline script to `index.html` that applies the saved scheme before the bundle loads; keep the preview iframe free of the app scheme. Verify: tests for No flash of the wrong scheme (class present before the app mounts) and Preview unaffected pass.
 
 ## 7. Motion
 

@@ -15,7 +15,15 @@ import { THEME_STORAGE_KEY } from '@/theme'
 const { storage } = useAppContext()
 
 // `store` is the learner's choice ('auto' follows the system); the `<html>` class (light or dark) is set from it.
-const { store } = useColorMode({ storage, storageKey: THEME_STORAGE_KEY })
+// The inline script in index.html also sets `color-scheme` on <html> before the first paint, so keep it in step.
+const { store } = useColorMode({
+  storage,
+  storageKey: THEME_STORAGE_KEY,
+  onChanged(mode, defaultHandler) {
+    defaultHandler(mode)
+    document.documentElement.style.colorScheme = mode
+  },
+})
 
 const CHOICES = [
   { value: 'auto', label: 'System', icon: Monitor },
