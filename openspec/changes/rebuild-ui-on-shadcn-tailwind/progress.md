@@ -134,3 +134,28 @@ Decided before 3.2, from findings F7, F9, F10, F12, F13, F16–F19. Utility name
 - Check, 412 px with touch: line numbers align (318/318) on the Tabs lesson and the page does not widen.
 - Closed: F8, F22, F24 (Step mode, Hint, editor tabs and tree toggle are all the shared Button/Toggle/Tabs/Collapsible now), F27.
 - Gates: lint, typecheck, test (204 passed), build pass.
+
+## 4.5 ExerciseWorkspace, LessonView, App, SplitHandle
+
+- All layout is utilities now. The phone stacking (`max-[1099px]:`) is on the same elements as before: shell `block`, workspace and columns `block`, columns `flex-none` and `min-w-0`, the 1 px top lines between stacked panes (`[&>*+*]:border-t` on the columns, `border-t` on the editor and preview columns), slide/checks/stage/guide `flex-none`, the open tree pane `overflow-visible`, splitters `hidden`. Safe-mode banner and skip link are utilities too (skip link: `top-[-4rem]` until focused).
+- `SplitHandle`: styling in the template, state as `data-dragging` (was a `dragging` class; the splitter test reads the attribute, same assertions). The global `html.is-resizing` rules (cursor, iframe `pointer-events: none`) moved to `@layer base`.
+- F1: the hit area is an 8 px strip beside the line (vertical: right of the line, over the next pane's padding; horizontal: above the line), not 24 px centred on it. Measured at 1440: pager buttons end at y=484, handle 484–492; Step mode starts 383, handle 369–377; the tree toggle starts 723, handle 715–723. The vertical strip still overlaps the tree toggle's left 8 px, so the tree header is `relative z-3` and wins there (`elementFromPoint` at the toggle's left edge returns the button). Coarse pointers (`pointer-coarse:`) get 16 px.
+- F15: the grip is drawn only on hover, keyboard focus and drag (orange while dragging, orange line on all three), never takes the pointer. Keyboard use unchanged (APG separator, arrow keys, Home/End, saved sizes; all splitter tests pass).
+- F18 (rest): the grip's focus ring is the shared 3 px / 2 px offset; the programmatically focused title has no ring (`outline-none` on the h1; focus still moves).
+- F4: the header is 52 px on desktop for every lesson (title, part tabs and the count share one row); the workspace top is y=65 in lesson 1 and lesson 11 (was 62 and 94). F5: on phones the count sits under the title at the pane text's left edge and the part tabs are one sideways-scrolling row.
+- Part links use `tabClass`, so part tabs and HTML/JavaScript are one component look (F14, F20); radii and heights follow the scale (F9, F12).
+- F2: `DEFAULT_LAYOUT` was changed in 4.4 (stage 38 %, tree 20 %, `LAYOUT_VERSION` 3); the preview pane is 38 % of its column at 1440x900, the iframe 30 %.
+- F6 (missed in 4.3, done here with it): the task block is plain 14 px sans text in the code colour with a small "Task" label instead of an italic comment with `<!-- -->` marks. It still has no margin, so the gutter stays aligned (1440: 305/305; 412 touch: 309/309). The test that asserted `fontStyle === 'italic'` now asserts `normal` and that the block contains "Task".
+- Closed in this task: F1, F2, F4, F5, F6, F7, F9, F12, F14, F15, F16, F17, F18, F20. Not closed: F10 (title bar is 52 px, panes 44 px), F11, F13 (the solution dialog still uses its own border and padding), F21, F23 (task 7), F3/F19/F25/F26 were closed earlier.
+- Tests: no other assertion changed. The classes `columns`, `col-editor`, `transcript`, `tree`, `spoken-text`, `phrase`, `slide-controls`, `lesson-nav`, `course`, `lesson-number`, `lesson-title`, `summary`, `checks`, `status` stay only as test hooks until 4.6.
+- Gates: lint, typecheck, test (204 passed), build pass.
+
+### What is left in the legacy layer after 4.5
+
+For tasks 5–7 and 9.1:
+- Browser-defaults block (`revert` for headings, lists, `dialog`, tables, links) — needed by the solution dialog and slide Markdown; the slide block uses it too.
+- `:root` legacy variables: `--font`, `--font-mono`, type ramp `--fs-*`, spacing `--s-*`, `--radius-sm`, `--ease`, and the old colour aliases (`--bg`, `--text`, `--surface`, `--surface-2`, `--tint`, `--line`, `--control-border`, `--focus`). `CodeEditor.vue` reads `--font`, `--font-mono`; the slide block and the dialog read the rest.
+- Base element rules: `*` box-sizing and scrollbar colours, `::selection`, `html`, `body`, `h1-h3` balance, `a` colour and underline, `code`, `pre`, global `:focus-visible`, `.visually-hidden` (used by `parse.ts` and the diff).
+- The global `button {}` rule, `button.primary`, `button[aria-pressed]` — only the dialog's Close button still needs them; the tab and tree triggers carry `border-0 rounded-none bg-transparent min-h-0` to escape it (remove those when it goes).
+- `.solution-dialog` (+ backdrop, h2, h3), `html:has(dialog[open])` scroll lock, `.diff*` — task 5.1.
+- `.slide` Markdown block stays in `@layer components` (kept by design).

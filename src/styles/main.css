@@ -348,6 +348,28 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   /* Code and the accessibility tree: 13 px. CodeEditor reads it from TypeScript. */
   --text-code: 0.8125rem;
+
+  /* The one authored moment, a lesson's disc filling and its check drawing itself (LessonView). */
+  --animate-disc-fill: disc-fill 260ms var(--ease-standard) both;
+  --animate-check-draw: check-draw 300ms var(--ease-standard) 80ms both;
+
+  @keyframes disc-fill {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 }
 
 /*
@@ -380,6 +402,16 @@
 }
 
 @layer base {
+  /* While a splitter is dragged (SplitHandle sets the class), the preview frame must not swallow the pointer. */
+  html.is-resizing iframe {
+    pointer-events: none;
+  }
+
+  html.is-resizing {
+    cursor: col-resize;
+    user-select: none;
+  }
+
   /* One rule for reduced motion: state changes stay, movement over time goes. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -507,16 +539,6 @@
     caret-color: var(--text);
   }
 
-  /* While a splitter is dragged, the preview frame must not swallow the pointer. */
-  html.is-resizing iframe {
-    pointer-events: none;
-  }
-
-  html.is-resizing {
-    cursor: col-resize;
-    user-select: none;
-  }
-
   body {
     margin: 0;
     font-family: var(--font);
@@ -543,8 +565,7 @@
   }
 
   code,
-  pre,
-  .mono {
+  pre {
     font-family: var(--font-mono);
   }
 
@@ -568,16 +589,6 @@
     outline-offset: 2px;
   }
 
-  .muted {
-    color: var(--muted-foreground);
-  }
-
-  .note {
-    margin: 0;
-    color: var(--muted-foreground);
-    font-size: var(--fs-sm);
-  }
-
   /* Global because v-html content cannot be reached by scoped styles. */
   .visually-hidden {
     position: absolute;
@@ -589,21 +600,6 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
-  }
-
-  .skip-link {
-    position: absolute;
-    left: var(--s-2);
-    top: -4rem;
-    z-index: 10;
-    padding: var(--s-2) var(--s-3);
-    color: var(--primary-foreground);
-    background: var(--primary);
-    border-radius: var(--radius-sm);
-  }
-
-  .skip-link:focus {
-    top: var(--s-2);
   }
 
   /* Controls */
@@ -642,419 +638,6 @@
   button[aria-pressed='true']:hover,
   button.primary:hover {
     background: var(--primary-hover);
-  }
-
-  /* Shell: rail, then the lesson screen. */
-  .shell {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    height: 100dvh;
-  }
-
-  .banner {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    padding: var(--s-2) var(--s-4);
-    color: var(--banner-text);
-    background: var(--banner-bg);
-    border-bottom: 1px solid var(--banner-line);
-  }
-
-  .banner p {
-    margin: 0;
-    font-size: var(--fs-sm);
-  }
-
-  .banner a {
-    color: inherit;
-    font-weight: 600;
-  }
-
-  .shell > main {
-    grid-row: 2;
-    grid-column: 2;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .empty {
-    padding: var(--s-6);
-  }
-
-  /* Lesson screen: a header, then three columns with splitters between them. */
-  .lesson {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: var(--s-3);
-  }
-
-  /* One workspace panel: its panes are divided by hairlines, which are also the splitters. */
-  .panel {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-
-  .stop-head {
-    flex: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--s-4);
-    padding: var(--s-2) var(--s-4) 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .stop-head:not(:has(.parts)) {
-    padding-bottom: var(--s-2);
-  }
-
-  .stop-head h1 {
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-    margin: 0;
-    font-size: var(--fs-xl);
-    font-weight: 800;
-    line-height: var(--lh-head);
-    color: var(--heading);
-    white-space: nowrap;
-  }
-
-  .stop-disc {
-    position: relative;
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    font-size: var(--fs-md);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--on-orange);
-    background: var(--orange);
-    border-radius: 50%;
-  }
-
-  .stop-disc.complete {
-    color: var(--on-done-disc);
-    background: var(--done-disc);
-  }
-
-  /* The one authored moment: the disc fills and the check draws itself. */
-  .stop-disc.celebrate::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--done-disc);
-    border-radius: 50%;
-    animation: disc-fill 260ms var(--ease) both;
-  }
-
-  .stop-disc.celebrate svg {
-    position: relative;
-  }
-
-  .stop-disc.celebrate svg path {
-    stroke-dasharray: 24;
-    animation: check-draw 300ms var(--ease) 80ms both;
-  }
-
-  @keyframes disc-fill {
-    from {
-      transform: scale(0);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes check-draw {
-    from {
-      stroke-dashoffset: 24;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  /* Part tabs sit on their own row so the title and the check count never wrap. */
-  .parts {
-    display: flex;
-    flex-basis: 100%;
-    flex-wrap: wrap;
-    order: 3;
-    align-self: stretch;
-    gap: var(--s-1);
-    margin: var(--s-1) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .parts li {
-    display: flex;
-  }
-
-  .parts a {
-    display: flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding: 0 var(--s-3);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--muted-foreground);
-    text-decoration: none;
-    border-bottom: 3px solid transparent;
-    transition:
-      color 150ms var(--ease),
-      background-color 150ms var(--ease);
-  }
-
-  .parts a:hover {
-    color: var(--heading);
-    background: var(--tint);
-  }
-
-  .parts a[aria-current='true'] {
-    color: var(--heading);
-    border-bottom-color: var(--orange);
-  }
-
-  .progress {
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-    margin: 0 0 0 auto;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--heading);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .segments {
-    display: flex;
-    gap: var(--s-1);
-  }
-
-  .segments i {
-    width: 0.875rem;
-    height: 0.5rem;
-    background: var(--surface);
-    border: 1.5px solid var(--control-border);
-    border-radius: var(--s-1);
-    transition:
-      background-color 200ms var(--ease),
-      border-color 200ms var(--ease);
-  }
-
-  .segments i.passed {
-    background: var(--pass);
-    border-color: var(--pass);
-  }
-
-  /* Workspace: theory | editor | preview. The widths of the outer two come from the stored layout. */
-  .workspace {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .columns {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-  }
-
-  .col {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .col-theory {
-    flex: 0 0 var(--theory);
-    min-width: 16.25rem;
-  }
-
-  .col-editor {
-    flex: 1 1 0;
-    min-width: 21.25rem;
-    gap: var(--s-3);
-  }
-
-  .col-preview {
-    flex: 0 0 var(--preview);
-    min-width: 17.5rem;
-  }
-
-  /* Splitter: a hairline between panes, 24 px to grab. A quiet grip marks it as movable; it turns orange on hover, focus and drag. */
-  .split-handle {
-    position: relative;
-    z-index: 2;
-    flex: none;
-    display: grid;
-    place-items: center;
-    touch-action: none;
-    outline: none;
-  }
-
-  .split-handle[data-orientation='vertical'] {
-    align-self: stretch;
-    width: 1.5rem;
-    margin-inline: -0.75rem;
-    cursor: col-resize;
-  }
-
-  .split-handle[data-orientation='horizontal'] {
-    height: 1.5rem;
-    margin-block: -0.75rem;
-    cursor: row-resize;
-  }
-
-  .split-handle::before {
-    content: '';
-    position: absolute;
-    background: var(--line);
-    transition:
-      background-color 150ms var(--ease),
-      inset 150ms var(--ease);
-  }
-
-  .split-handle[data-orientation='vertical']::before {
-    inset-block: 0;
-    inset-inline: calc(50% - 0.5px);
-  }
-
-  .split-handle[data-orientation='horizontal']::before {
-    inset-inline: 0;
-    inset-block: calc(50% - 0.5px);
-  }
-
-  .grip {
-    position: relative;
-    background-color: var(--surface);
-    background-image: radial-gradient(circle, var(--scroll-thumb) 1.25px, transparent 1.75px);
-    background-size: 6px 6px;
-    background-position: center;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    transition:
-      background-color 150ms var(--ease),
-      border-color 150ms var(--ease);
-  }
-
-  .split-handle[data-orientation='vertical'] .grip {
-    width: 0.625rem;
-    height: 1.75rem;
-  }
-
-  .split-handle[data-orientation='horizontal'] .grip {
-    width: 1.75rem;
-    height: 0.625rem;
-  }
-
-  .split-handle:hover::before,
-  .split-handle:focus-visible::before,
-  .split-handle.dragging::before {
-    background: var(--orange);
-  }
-
-  .split-handle[data-orientation='vertical']:hover::before,
-  .split-handle[data-orientation='vertical']:focus-visible::before,
-  .split-handle[data-orientation='vertical'].dragging::before {
-    inset-inline: calc(50% - 1px);
-  }
-
-  .split-handle[data-orientation='horizontal']:hover::before,
-  .split-handle[data-orientation='horizontal']:focus-visible::before,
-  .split-handle[data-orientation='horizontal'].dragging::before {
-    inset-block: calc(50% - 1px);
-  }
-
-  .split-handle:hover .grip,
-  .split-handle:focus-visible .grip,
-  .split-handle.dragging .grip {
-    border-color: var(--orange);
-  }
-
-  .split-handle.dragging .grip {
-    background-color: var(--orange);
-  }
-
-  .split-handle:focus-visible .grip {
-    outline: 3px solid var(--focus);
-    outline-offset: 1px;
-  }
-
-  /* Theory column: the slide and its pager, the checks under them. */
-  .pane-slide {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .pane-checks {
-    display: flex;
-    flex: 0 0 var(--checks);
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* Editor: toolbar, task header, code, then the actions, on one grey code surface. */
-  .notice {
-    display: flex;
-    flex: none;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-2) var(--s-4);
-    padding: var(--s-2) var(--s-3);
-    color: var(--banner-text);
-    background: var(--banner-bg);
-    border: 1px solid var(--banner-line);
-    border-radius: var(--radius-sm);
-  }
-
-  .notice p {
-    margin: 0;
-    font-size: var(--fs-sm);
-  }
-
-  /* Preview column: the live preview, the guide, the accessibility tree. */
-  .pane-stage {
-    display: flex;
-    flex: 0 0 var(--stage);
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* Screen reader guide */
-  .pane-guide {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .pane-tree {
-    flex: none;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .pane-tree.open {
-    flex: 0 0 var(--tree);
   }
 
   /* Solution dialog */
@@ -1121,59 +704,6 @@
   .diff-removed {
     background: var(--removed-bg);
     color: var(--removed-text);
-  }
-
-  /* Narrow screens: one column, the lesson list on top, no splitters. */
-  @media (max-width: 1099px) {
-    .shell {
-      display: block;
-      height: auto;
-    }
-
-    .shell > main {
-      overflow: visible;
-    }
-
-    .lesson {
-      height: auto;
-    }
-
-    .workspace,
-    .columns {
-      display: block;
-    }
-
-    .col {
-      display: flex;
-    }
-
-    .col-theory,
-    .col-editor,
-    .col-preview {
-      flex: none;
-      min-width: 0;
-    }
-
-    .split-handle {
-      display: none;
-    }
-
-    .col > * + *,
-    .col + .col {
-      border-top: 1px solid var(--line);
-    }
-
-    .pane-slide,
-    .pane-checks,
-    .pane-stage,
-    .pane-tree.open {
-      flex: none;
-      overflow: visible;
-    }
-
-    .pane-guide {
-      flex: none;
-    }
   }
 }
 

@@ -9,6 +9,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ExerciseWorkspace from '@/components/ExerciseWorkspace.vue'
 import TheoryPanel from '@/components/TheoryPanel.vue'
+import { tabClass } from '@/components/ui/tabs'
 import { useAppContext } from '@/keys'
 import { findLesson, lessonLocation } from '@/lookup'
 import type { CheckProgress } from './progress-types'
@@ -108,13 +109,25 @@ watch(
 </script>
 
 <template>
-  <div v-if="found" class="lesson">
-    <div class="panel">
-      <header class="stop-head">
-        <h1 ref="heading" tabindex="-1">
+  <div v-if="found" class="flex h-full flex-col p-3 max-[1099px]:h-auto">
+    <div class="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card">
+      <!-- One height for every lesson: the part tabs share the title row (F4). On a phone the count sits under the title and the tabs scroll sideways (F5). -->
+      <header
+        class="flex flex-none flex-wrap items-center gap-x-4 border-b border-border px-4 min-[1100px]:h-13 min-[1100px]:flex-nowrap max-[1099px]:pt-2"
+        :class="{ 'max-[1099px]:pb-2': found.lesson.exercises.length < 2 }"
+      >
+        <h1
+          ref="heading"
+          class="m-0 flex items-center gap-3 text-[1.375rem] outline-none leading-tight font-extrabold whitespace-nowrap text-heading"
+          tabindex="-1"
+        >
           <span
-            class="stop-disc"
-            :class="{ complete: checkProgress?.complete, celebrate }"
+            class="relative inline-grid size-8 flex-none place-items-center rounded-full bg-orange text-[0.9375rem] font-extrabold text-on-orange tabular-nums"
+            :class="{
+              'bg-done-disc text-on-done-disc': checkProgress?.complete,
+              'before:absolute before:inset-0 before:animate-disc-fill before:rounded-full before:bg-done-disc before:content-[\'\'] [&_svg]:relative [&_svg_path]:animate-check-draw [&_svg_path]:[stroke-dasharray:24]':
+                celebrate,
+            }"
             aria-hidden="true"
           >
             <Check v-if="checkProgress?.complete" :size="18" :stroke-width="3" />
@@ -122,14 +135,19 @@ watch(
           </span>
           {{ found.lesson.title }}
         </h1>
-        <ul v-if="found.lesson.exercises.length > 1" class="parts" aria-label="Exercise parts">
-          <li v-for="(part, index) in found.lesson.exercises" :key="part.id">
+        <ul
+          v-if="found.lesson.exercises.length > 1"
+          class="m-0 flex list-none gap-1 self-stretch p-0 max-[1099px]:order-3 max-[1099px]:-mx-4 max-[1099px]:h-9 max-[1099px]:basis-full max-[1099px]:self-auto max-[1099px]:overflow-x-auto max-[1099px]:px-4 min-[1100px]:ml-2"
+          aria-label="Exercise parts"
+        >
+          <li v-for="(part, index) in found.lesson.exercises" :key="part.id" class="flex shrink-0">
             <RouterLink
               v-slot="{ href, navigate }"
               custom
               :to="lessonLocation(found.course.id, found.lesson.id, part.id)"
             >
               <a
+                :class="tabClass"
                 :href="href"
                 :aria-current="isCurrentExercise(part.id) ? 'true' : undefined"
                 @click="navigate"
@@ -139,12 +157,15 @@ watch(
             </RouterLink>
           </li>
         </ul>
-        <p class="progress">
-          <span v-if="checkProgress" class="segments" aria-hidden="true">
+        <p
+          class="m-0 flex items-center gap-3 text-sm font-bold whitespace-nowrap text-heading tabular-nums max-[1099px]:order-2 max-[1099px]:basis-full max-[1099px]:pt-1 max-[1099px]:pb-2 min-[1100px]:ml-auto"
+        >
+          <span v-if="checkProgress" class="flex gap-1" aria-hidden="true">
             <i
               v-for="n in checkProgress.total"
               :key="n"
-              :class="{ passed: n <= checkProgress.passed }"
+              class="h-2 w-3.5 rounded-[4px] border border-input bg-card transition-[background-color,border-color] duration-(--duration) ease-standard"
+              :class="{ 'border-pass bg-pass': n <= checkProgress.passed }"
             />
           </span>
           <span class="progress-text">{{ progressText }}</span>
@@ -169,7 +190,7 @@ watch(
       </ExerciseWorkspace>
     </div>
   </div>
-  <div v-else class="empty">
+  <div v-else class="p-6">
     <h1>No lessons yet</h1>
     <p>
       Add a course under <code>content/</code>, or run <code>pnpm new-lesson</code>, to get started.

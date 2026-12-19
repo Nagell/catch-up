@@ -81,7 +81,7 @@ describe('editor', () => {
     await expect.element(page.getByRole('button', { name: 'Show solution' })).toHaveFocus()
   })
 
-  test('shows the task as a comment header that is not part of the code', async () => {
+  test('shows the task as a labelled header that is not part of the code', async () => {
     const app = await openButtons()
     const task = app.host.querySelector<HTMLElement>('.cm-task')!
     expect(task.textContent).toContain('Make it a real button named "Save".')
@@ -99,8 +99,9 @@ describe('editor', () => {
     await expect
       .poll(() => announcement(app.host), LONG)
       .toBe('All checks pass — exercise complete')
-    // The comment look must not leave the colour scheme: muted, italic, wrapped.
-    expect(getComputedStyle(task).fontStyle).toBe('italic')
+    // The task reads as plain text with a label (critique F6), not as an italic code comment.
+    expect(getComputedStyle(task).fontStyle).toBe('normal')
+    expect(task.textContent).toContain('Task')
   })
 
   test('a wrapped line continues under its own indentation', async () => {

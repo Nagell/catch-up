@@ -23,7 +23,7 @@
 - [x] 4.2 `TheoryPanel` and `ChecklistPanel` in Tailwind; check status uses Badge; the icon-only pager below 300 px moves to Tailwind `@container` variants. Verify: theory and checklist tests pass and a 300 px wide theory column shows the icon-only pager.
 - [x] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
 - [x] 4.4 `PreviewPanel`, `TranscriptPanel` (Step mode uses Toggle, Speaking uses Badge) and `TreePanel` (Collapsible). Verify: preview, step mode and tree tests pass; the pressed Step mode stays readable on touch emulation.
-- [ ] 4.5 `ExerciseWorkspace`, `LessonView`, `App` and `SplitHandle` styling in Tailwind, including the phone stacking rules as responsive utilities. Verify: layout and splitter tests pass; the 1440 px layout test still sees all five panels.
+- [x] 4.5 `ExerciseWorkspace`, `LessonView`, `App` and `SplitHandle` styling in Tailwind, including the phone stacking rules as responsive utilities. Verify: layout and splitter tests pass; the 1440 px layout test still sees all five panels.
 - [ ] 4.6 Move the 24 class-based test selectors to roles, names or `data-testid`. Verify: `rg "querySelector\\(['\"]\\." tests/app` finds none and the suite passes.
 
 ## 5. Confirmation dialogs
@@ -41,26 +41,26 @@
 
 ## 8. Critique findings
 
-- [ ] 8.1 F1: The splitters sit on top of real controls and steal their clicks. Verify: the fix described under F1 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.2 F2: The live preview gets the smallest slice of the right column. Verify: the fix described under F2 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.1 F1: The splitters sit on top of real controls and steal their clicks. Verify: the fix described under F1 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.2 F2: The live preview gets the smallest slice of the right column. Verify: the fix described under F2 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.3 F3: The slide is cut off mid-line with no sign that it scrolls. Verify: the fix described under F3 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.4 F4: The header changes height between lessons and parts, so every pane top jumps. Verify: the fix described under F4 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.5 F5: The phone header wraps into a misaligned stack (owner decided: apply). Verify: the fix described under F5 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.6 F6: The task comes last in the hierarchy: the most important instruction is the quietest text. Verify: the fix described under F6 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.7 F7: There is no shared inner padding: first content under each header starts at a different offset. Verify: the fix described under F7 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.4 F4: The header changes height between lessons and parts, so every pane top jumps. Verify: the fix described under F4 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.5 F5: The phone header wraps into a misaligned stack (owner decided: apply). Verify: the fix described under F5 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.6 F6: The task comes last in the hierarchy: the most important instruction is the quietest text. Verify: the fix described under F6 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.7 F7: There is no shared inner padding: first content under each header starts at a different offset. Verify: the fix described under F7 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.8 F8: The preview content is inset 8 px while every other pane uses 16 px. Verify: the fix described under F8 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.9 F9: Control heights run through five sizes. Verify: the fix described under F9 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.9 F9: Control heights run through five sizes. Verify: the fix described under F9 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.10 F10: Bars and headers do not share one height and border. Verify: the fix described under F10 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.11 F11: The dialog and its diff use their own padding. Verify: the fix described under F11 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.12 F12: Six radius values and two corner idioms in one screen. Verify: the fix described under F12 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.12 F12: Six radius values and two corner idioms in one screen. Verify: the fix described under F12 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.13 F13: Four border weights and two line colours. Verify: the fix described under F13 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.14 F14: Three idioms for "which one is selected". Verify: the fix described under F14 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.15 F15: Splitter grips are drawn as white pills on every hairline (owner decided: apply). Verify: the fix described under F15 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.16 F16: There is no pressed (`:active`) state anywhere. Verify: the fix described under F16 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.17 F17: Hover is a one-step tint that barely shows, and it is defined four different ways. Verify: the fix described under F17 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.18 F18: Focus rings come in five different shapes. Verify: the fix described under F18 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.14 F14: Three idioms for "which one is selected". Verify: the fix described under F14 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.15 F15: Splitter grips are drawn as white pills on every hairline (owner decided: apply). Verify: the fix described under F15 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.16 F16: There is no pressed (`:active`) state anywhere. Verify: the fix described under F16 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.17 F17: Hover is a one-step tint that barely shows, and it is defined four different ways. Verify: the fix described under F17 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.18 F18: Focus rings come in five different shapes. Verify: the fix described under F18 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.19 F19: Disabled is only `opacity: 0.55` and a cursor. Verify: the fix described under F19 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.20 F20: Current/selected states are not shown the same way across the rail, tabs and checks. Verify: the fix described under F20 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.20 F20: Current/selected states are not shown the same way across the rail, tabs and checks. Verify: the fix described under F20 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.21 F21: Every structural change snaps in one frame. Verify: the fix described under F21 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.22 F22: Step mode shifts the guide's content down with no reserved space. Verify: the fix described under F22 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.23 F23: Two duration tiers and no shared motion tokens. Verify: the fix described under F23 in `critique.md`, shown in a screenshot at the width and scheme where it was found.

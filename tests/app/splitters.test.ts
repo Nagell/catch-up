@@ -76,17 +76,17 @@ describe('splitters', () => {
     const box = separator.getBoundingClientRect()
     const x = box.left + box.width / 2
     pointer(separator, 'pointerdown', x)
-    await expect.poll(() => separator.classList.contains('dragging')).toBe(true)
+    await expect.poll(() => separator.getAttribute('data-dragging') === 'true').toBe(true)
     expect(document.documentElement.classList.contains('is-resizing')).toBe(true)
     pointer(window.document.body, 'pointermove', x - 100)
     await expect.poll(() => widthOf(app.host, '#pane-preview')).toBeGreaterThan(before + 60)
     expect(widthOf(app.host, '.col-editor')).toBeLessThan(editorBefore - 60)
-    expect(separator.classList.contains('dragging')).toBe(true)
+    expect(separator.getAttribute('data-dragging') === 'true').toBe(true)
     await expect
       .poll(() => getComputedStyle(separator, '::before').backgroundColor)
       .toBe('rgb(242, 140, 40)')
     pointer(window.document.body, 'pointerup', x - 100)
-    await expect.poll(() => separator.classList.contains('dragging')).toBe(false)
+    await expect.poll(() => separator.getAttribute('data-dragging') === 'true').toBe(false)
     expect(document.documentElement.classList.contains('is-resizing')).toBe(false)
   })
 

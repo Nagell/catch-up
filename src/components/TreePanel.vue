@@ -18,7 +18,7 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
     <!-- Same header open and closed: 44 px, a line below it while open (the splitter line sits above), a line above it while closed. -->
     <h2
       id="tree-heading"
-      class="pane-head p-0 group-data-[state=closed]/tree:border-t group-data-[state=closed]/tree:border-b-0"
+      class="pane-head relative z-3 p-0 group-data-[state=closed]/tree:border-t group-data-[state=closed]/tree:border-b-0"
     >
       <CollapsibleTrigger
         class="focus-ring-inset flex min-h-10.5 rounded-none border-0 bg-transparent flex-1 self-stretch cursor-pointer items-center gap-2 px-4 text-start text-[0.9375rem] font-bold text-heading transition-colors duration-(--duration-fast) ease-standard hover:bg-foreground/12 active:bg-foreground/22"

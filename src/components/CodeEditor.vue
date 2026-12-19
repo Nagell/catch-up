@@ -87,24 +87,31 @@ const theme = EditorView.theme(
       backgroundColor: 'var(--code-selection)',
       outline: '1px solid var(--code-gutter)',
     },
-    // The exercise task, shown as a comment above line 1. No margin: CodeMirror measures block
-    // widgets without it, and the gutter numbers would sit that far above their lines. The gap
-    // below is a border in the code background, the rule above it an inset shadow.
+    // The exercise task, shown above line 1 and set apart from the code: plain 14 px text with a
+    // "Task" label. No margin: CodeMirror measures block widgets without it, and the gutter numbers
+    // would sit that far above their lines. The gap below is a border in the code background, the
+    // rule above it an inset shadow.
     '.cm-task': {
       margin: '0',
       padding: '12px 16px',
       boxShadow: 'inset 0 -1px var(--code-rule)',
-      fontFamily: 'var(--font-mono)',
-      fontSize: 'var(--text-code)',
-      fontStyle: 'italic',
-      fontVariantLigatures: 'none',
-      lineHeight: '1.6',
-      color: 'var(--syn-punct)',
+      fontFamily: 'var(--font)',
+      fontSize: '0.875rem',
+      lineHeight: '1.5',
+      color: 'var(--code-text)',
       backgroundColor: 'var(--code-head)',
       borderBottom: '8px solid var(--code-bg)',
     },
     '.cm-task p': { margin: '0' },
     '.cm-task p + p': { marginTop: '8px' },
+    '.cm-task .cm-task-label': {
+      fontSize: '0.75rem',
+      fontWeight: '700',
+      letterSpacing: '0.04em',
+      textTransform: 'uppercase',
+      color: 'var(--muted-foreground)',
+      marginBottom: '4px',
+    },
   },
   { dark: false },
 )
@@ -132,17 +139,12 @@ const highlight = syntaxHighlighting(
 
 /** The task as a comment block before line 1: it scrolls with the code and is not part of the document. */
 class TaskWidget extends WidgetType {
-  constructor(
-    private readonly paragraphs: string[],
-    private readonly marks: [string, string],
-  ) {
+  constructor(private readonly paragraphs: string[]) {
     super()
   }
 
   eq(other: TaskWidget): boolean {
-    return (
-      this.marks[0] === other.marks[0] && this.paragraphs.join('\n') === other.paragraphs.join('\n')
-    )
+    return this.paragraphs.join('\n') === other.paragraphs.join('\n')
   }
 
   toDOM(): HTMLElement {
@@ -152,19 +154,15 @@ class TaskWidget extends WidgetType {
     // The text reaches screen readers as the editor's description, not as part of its value.
     dom.setAttribute('aria-hidden', 'true')
     dom.contentEditable = 'false'
-    const mark = (text: string): HTMLElement => {
-      const span = document.createElement('span')
-      span.className = 'cm-task-mark'
-      span.textContent = text
-      return span
-    }
-    this.paragraphs.forEach((text, index) => {
+    const label = document.createElement('div')
+    label.className = 'cm-task-label'
+    label.textContent = 'Task'
+    dom.append(label)
+    for (const text of this.paragraphs) {
       const line = document.createElement('p')
-      if (index === 0) line.append(mark(`${this.marks[0]} `))
-      line.append(text)
-      if (index === this.paragraphs.length - 1) line.append(mark(` ${this.marks[1]}`))
+      line.textContent = text
       dom.append(line)
-    })
+    }
     return dom
   }
 
@@ -173,14 +171,11 @@ class TaskWidget extends WidgetType {
   }
 }
 
-function taskBlock(tab: Tab): Extension {
+function taskBlock(): Extension {
   const paragraphs = props.task ?? []
   if (paragraphs.length === 0) return []
-  const marks: [string, string] = tab === 'html' ? ['<!--', '-->'] : ['/*', '*/']
   const decorations = Decoration.set([
-    Decoration.widget({ widget: new TaskWidget(paragraphs, marks), block: true, side: -1 }).range(
-      0,
-    ),
+    Decoration.widget({ widget: new TaskWidget(paragraphs), block: true, side: -1 }).range(0),
   ])
   return StateField.define<DecorationSet>({
     create: () => decorations,
@@ -244,7 +239,7 @@ function extensionsFor(tab: Tab): Extension[] {
       'aria-describedby': props.task?.length ? `${TASK_ID} ${HINT_ID}` : HINT_ID,
       'aria-keyshortcuts': 'Escape Tab',
     }),
-    taskBlock(tab),
+    taskBlock(),
     hangingIndent,
     theme,
     highlight,

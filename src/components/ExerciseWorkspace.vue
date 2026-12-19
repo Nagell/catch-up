@@ -163,10 +163,18 @@ async function reset(): Promise<void> {
 </script>
 
 <template>
-  <div class="workspace">
-    <div ref="columns" class="columns" :style="vars">
-      <div id="pane-theory" ref="theoryCol" class="col col-theory">
-        <div class="pane-slide"><slot name="theory" /></div>
+  <div class="flex min-h-0 flex-1 flex-col max-[1099px]:block">
+    <div ref="columns" class="columns flex min-h-0 flex-1 max-[1099px]:block" :style="vars">
+      <div
+        id="pane-theory"
+        ref="theoryCol"
+        class="flex min-h-0 min-w-65 flex-[0_0_var(--theory)] flex-col max-[1099px]:flex-none max-[1099px]:min-w-0 max-[1099px]:[&>*+*]:border-t max-[1099px]:[&>*+*]:border-border"
+      >
+        <div
+          class="flex min-h-0 flex-1 basis-0 flex-col overflow-hidden max-[1099px]:flex-none max-[1099px]:overflow-visible"
+        >
+          <slot name="theory" />
+        </div>
         <SplitHandle
           orientation="horizontal"
           edge="end"
@@ -177,7 +185,10 @@ async function reset(): Promise<void> {
           :max="checksMax"
           @update:model-value="set('checks', $event)"
         />
-        <div id="pane-checks" class="pane-checks">
+        <div
+          id="pane-checks"
+          class="flex min-h-0 flex-[0_0_var(--checks)] flex-col max-[1099px]:flex-none"
+        >
           <ChecklistPanel
             :result="result"
             :summary="summary"
@@ -195,9 +206,16 @@ async function reset(): Promise<void> {
         :max="theoryMax"
         @update:model-value="set('theory', $event)"
       />
-      <div class="col col-editor">
-        <div v-if="stale" class="notice" role="group" aria-label="Lesson updated">
-          <p>
+      <div
+        class="col-editor flex min-h-0 min-w-85 flex-[1_1_0] flex-col gap-3 max-[1099px]:flex-none max-[1099px]:min-w-0 max-[1099px]:border-t max-[1099px]:border-border max-[1099px]:[&>*+*]:border-t max-[1099px]:[&>*+*]:border-border"
+      >
+        <div
+          v-if="stale"
+          class="flex flex-none flex-wrap items-center gap-x-4 gap-y-2 rounded-sm border border-banner-line bg-banner-bg px-4 py-2 text-banner-text"
+          role="group"
+          aria-label="Lesson updated"
+        >
+          <p class="m-0 text-sm">
             This exercise changed after you saved your code. Your saved code is shown. To start from
             the new starter, reset it.
           </p>
@@ -226,8 +244,15 @@ async function reset(): Promise<void> {
         :max="previewMax"
         @update:model-value="set('preview', $event)"
       />
-      <div id="pane-preview" ref="previewCol" class="col col-preview">
-        <div id="pane-stage" class="pane-stage">
+      <div
+        id="pane-preview"
+        ref="previewCol"
+        class="flex min-h-0 min-w-70 flex-[0_0_var(--preview)] flex-col max-[1099px]:flex-none max-[1099px]:min-w-0 max-[1099px]:border-t max-[1099px]:border-border max-[1099px]:[&>*+*]:border-t max-[1099px]:[&>*+*]:border-border"
+      >
+        <div
+          id="pane-stage"
+          class="flex min-h-0 flex-[0_0_var(--stage)] flex-col max-[1099px]:flex-none"
+        >
           <PreviewPanel ref="previewPanel" :errors="errors" />
         </div>
         <SplitHandle
@@ -239,7 +264,7 @@ async function reset(): Promise<void> {
           :max="stageMax"
           @update:model-value="set('stage', $event)"
         />
-        <div class="pane-guide">
+        <div class="flex min-h-0 flex-1 basis-0 flex-col max-[1099px]:flex-none">
           <TranscriptPanel
             :phrases="result?.transcript ?? []"
             :heard="heard"
@@ -261,7 +286,11 @@ async function reset(): Promise<void> {
           :max="treeMax"
           @update:model-value="set('tree', $event)"
         />
-        <div id="pane-tree" class="pane-tree" :class="{ open: layout.treeOpen }">
+        <div
+          id="pane-tree"
+          class="min-h-0 flex-none overflow-hidden data-[open=true]:flex-[0_0_var(--tree)] max-[1099px]:data-[open=true]:flex-none max-[1099px]:data-[open=true]:overflow-visible"
+          :data-open="layout.treeOpen"
+        >
           <TreePanel
             :nodes="(stepMode ? liveTree : null) ?? result?.tree ?? []"
             :pending="result === null"
@@ -272,7 +301,7 @@ async function reset(): Promise<void> {
       </div>
     </div>
     <div
-      class="visually-hidden"
+      class="sr-only"
       role="status"
       aria-live="polite"
       aria-atomic="true"
