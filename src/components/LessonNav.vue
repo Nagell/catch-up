@@ -120,7 +120,7 @@ function toggle(): void {
           {{ course.title }}
         </h2>
         <p
-          class="mx-2 mb-2 text-sm text-rail-muted tabular-nums group-data-[collapsed]/rail:mx-0 group-data-[collapsed]/rail:mb-1 group-data-[collapsed]/rail:text-center max-[1099px]:group-data-[collapsed]/rail:ps-2 max-[1099px]:group-data-[collapsed]/rail:text-start"
+          class="mx-2 mt-3.5 mb-2 text-sm text-rail-muted tabular-nums group-data-[collapsed]/rail:mx-0 group-data-[collapsed]/rail:mb-1 group-data-[collapsed]/rail:text-center max-[1099px]:group-data-[collapsed]/rail:ps-2 max-[1099px]:group-data-[collapsed]/rail:text-start"
         >
           <span class="group-data-[collapsed]/rail:sr-only"
             >{{ stopsDone(course) }} of {{ course.lessons.length }} stops done</span

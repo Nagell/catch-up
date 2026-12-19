@@ -1,5 +1,5 @@
-/* Layer order: Tailwind's theme and base, then the old CSS (shrinks as components move), then components and utilities. */
-@layer theme, base, legacy, components, utilities;
+/* Layer order: Tailwind's theme and base, then components (the slide Markdown) and utilities. */
+@layer theme, base, components, utilities;
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -199,9 +199,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font);
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -276,6 +273,9 @@
 
 /* Motion: two durations and one easing. Static, so the variables exist even before something uses them. */
 @theme static {
+  /* Fonts. CodeEditor reads --font-sans and --font-mono from TypeScript. */
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --duration-fast: 120ms;
   --duration: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -347,6 +347,91 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+
+  ::selection {
+    color: var(--foreground);
+    background: var(--selection);
+  }
+
+  html {
+    accent-color: var(--orange);
+    caret-color: var(--foreground);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  code {
+    font-size: 0.875em;
+  }
+
+  pre {
+    overflow-x: auto;
+    margin: 0 0 0.75rem;
+    padding: 0.75rem;
+    font-size: var(--text-code);
+    line-height: 1.6;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Global because v-html content cannot be reached by scoped styles. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   /* While a splitter is dragged (SplitHandle sets the class), the preview frame must not swallow the pointer. */
   html.is-resizing iframe {
     pointer-events: none;
@@ -368,177 +453,6 @@
   }
 }
 
-@layer legacy {
-  /*
-   * Tailwind's preflight strips browser defaults that the rules below relied on.
-   * `revert` hands them back; later rules in this layer still win. Delete this block
-   * once the components that need these defaults are rebuilt.
-   */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  ul,
-  ol,
-  menu,
-  dl,
-  pre,
-  blockquote,
-  figure,
-  hr {
-    margin: revert;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-size: revert;
-    font-weight: revert;
-  }
-
-  ul,
-  ol,
-  menu {
-    padding-inline-start: revert;
-    list-style: revert;
-  }
-
-  a {
-    text-decoration: revert;
-  }
-
-  table {
-    border-collapse: revert;
-    text-indent: revert;
-  }
-
-  td,
-  th {
-    padding: 1px;
-  }
-
-  :root {
-    --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-    /* Type ramp: badges 12, UI 14, prose and pane titles 15, headings 18 and 22, code 13. */
-    --fs-md: 0.9375rem;
-    --fs-lg: 1.125rem;
-    --fs-xl: 1.375rem;
-    --fs-mono: 0.8125rem;
-    --lh-ui: 1.4;
-    --lh-prose: 1.6;
-    --lh-head: 1.25;
-
-    /* One spacing scale on a 4 px base. */
-    --s-1: 0.25rem;
-    --s-2: 0.5rem;
-    --s-3: 0.75rem;
-    --s-4: 1rem;
-    --s-5: 1.25rem;
-
-    --radius-sm: 0.5rem;
-
-    /* Old colour names, aliases of the tokens above; each goes when the last rule using it does. */
-    --bg: var(--background);
-    --text: var(--foreground);
-    --surface-2: var(--muted);
-    --tint: var(--accent);
-    --line: var(--border);
-    --focus: var(--ring);
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) transparent;
-  }
-
-  ::selection {
-    color: var(--text);
-    background: var(--selection);
-  }
-
-  html {
-    accent-color: var(--orange);
-    caret-color: var(--text);
-  }
-
-  body {
-    margin: 0;
-    font-family: var(--font);
-    font-size: var(--fs-md);
-    line-height: var(--lh-ui);
-    background: var(--bg);
-    color: var(--text);
-  }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  a {
-    color: var(--link);
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
-  }
-
-  a:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  code,
-  pre {
-    font-family: var(--font-mono);
-  }
-
-  code {
-    font-size: 0.875em;
-  }
-
-  pre {
-    overflow-x: auto;
-    margin: 0 0 var(--s-3);
-    padding: var(--s-3);
-    font-size: var(--fs-mono);
-    line-height: 1.6;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-  /* Global because v-html content cannot be reached by scoped styles. */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-}
-
 /*
  * Slide Markdown. The slide HTML comes from Markdown through v-html, so it cannot take utility classes.
  * Code chips stay on one line (nowrap), and glueChips() in TheoryPanel.vue wraps a chip with the
@@ -546,8 +460,8 @@
  */
 @layer components {
   .slide {
-    font-size: var(--fs-md);
-    line-height: var(--lh-prose);
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .slide pre {
@@ -556,39 +470,39 @@
   }
 
   .slide h2 {
-    margin: 0 0 var(--s-3);
-    font-size: var(--fs-xl);
+    margin: 0 0 0.75rem;
+    font-size: 1.375rem;
     font-weight: 800;
-    line-height: var(--lh-head);
+    line-height: 1.25;
     color: var(--heading);
   }
 
   .slide h3 {
-    margin: var(--s-5) 0 var(--s-2);
-    font-size: var(--fs-lg);
-    line-height: var(--lh-head);
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.25;
     color: var(--heading);
   }
 
   .slide h4 {
-    margin: var(--s-4) 0 var(--s-1);
-    font-size: var(--fs-md);
+    margin: 1rem 0 0.25rem;
+    font-size: 0.9375rem;
     color: var(--heading);
   }
 
   .slide p,
   .slide ul,
   .slide ol {
-    margin: 0 0 var(--s-3);
+    margin: 0 0 0.75rem;
   }
 
   .slide ul,
   .slide ol {
-    padding-inline-start: var(--s-5);
+    padding-inline-start: 1.25rem;
   }
 
   .slide li {
-    margin-bottom: var(--s-1);
+    margin-bottom: 0.25rem;
   }
 
   .slide li::marker {
@@ -600,12 +514,12 @@
     white-space: nowrap;
     font-weight: 500;
     color: var(--heading);
-    background: var(--tint);
-    border-radius: var(--s-1);
+    background: var(--accent);
+    border-radius: 0.25rem;
   }
 
   .slide pre code {
-    font-size: var(--fs-mono);
+    font-size: var(--text-code);
   }
 
   .chip {

@@ -95,7 +95,7 @@ const theme = EditorView.theme(
       margin: '0',
       padding: '12px 16px',
       boxShadow: 'inset 0 -1px var(--code-rule)',
-      fontFamily: 'var(--font)',
+      fontFamily: 'var(--font-sans)',
       fontSize: '0.875rem',
       lineHeight: '1.5',
       color: 'var(--code-text)',

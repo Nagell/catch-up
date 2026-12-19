@@ -71,7 +71,7 @@
 
 ## 9. Finish
 
-- [ ] 9.1 Delete the empty legacy layer; `main.css` holds only tokens, fonts, base rules, the Markdown block and the reduced-motion rule. Verify: `main.css` has no component selectors and the full gate passes (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`).
+- [x] 9.1 Delete the empty legacy layer; `main.css` holds only tokens, fonts, base rules, the Markdown block and the reduced-motion rule. Verify: `main.css` has no component selectors and the full gate passes (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`).
 - [ ] 9.2 Run the impeccable finish reviewer against `critique.md` and the screenshots at the three widths in both schemes; fix what it returns. Verify: verdict "ship".
 - [ ] 9.3 Refresh DESIGN.md, `.impeccable/design.json` and the README (theme switch, Tailwind/shadcn setup, `shadcn-vue add` for new components). Verify: the documented commands run as written.
 
