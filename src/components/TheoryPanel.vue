@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Button } from '@/components/ui/button'
 import type { Source } from '@/content/types'
 
 const props = defineProps<{
@@ -120,27 +121,29 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       </div>
     </div>
     <div class="slide-controls">
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        class="@max-[300px]:w-8 @max-[300px]:px-0"
         aria-keyshortcuts="Alt+ArrowLeft"
         title="Previous slide (Alt+Left arrow)"
         :disabled="slide === 0"
         @click="previous"
       >
-        <ChevronLeft :size="16" aria-hidden="true" />
-        <span class="pager-label">Previous</span>
-      </button>
+        <ChevronLeft aria-hidden="true" />
+        <span class="@max-[300px]:sr-only">Previous</span>
+      </Button>
       <p class="position">{{ slide + 1 }} of {{ slides.length }}</p>
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        class="@max-[300px]:w-8 @max-[300px]:px-0"
         aria-keyshortcuts="Alt+ArrowRight"
         title="Next slide (Alt+Right arrow)"
         :disabled="slide >= slides.length - 1"
         @click="next"
       >
-        <span class="pager-label">Next</span>
-        <ChevronRight :size="16" aria-hidden="true" />
-      </button>
+        <span class="@max-[300px]:sr-only">Next</span>
+        <ChevronRight aria-hidden="true" />
+      </Button>
     </div>
   </section>
 </template>

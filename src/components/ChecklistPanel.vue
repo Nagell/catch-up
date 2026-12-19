@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, Circle } from '@lucide/vue'
 import { ref } from 'vue'
+import { Button } from '@/components/ui/button'
 import type { CheckOutcome, RunResult } from '@/engine/run'
 
 defineProps<{
@@ -44,16 +45,16 @@ function hintId(check: CheckOutcome): string {
             <span class="check-label">{{ check.label }}</span>
             <span class="check-side">
               <span class="status">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
-              <button
+              <Button
                 v-if="!check.passed"
-                type="button"
-                class="hint-button"
+                variant="outline"
+                size="sm"
                 :aria-expanded="openHints.has(check.id)"
                 :aria-controls="hintId(check)"
                 @click="toggleHint(check.id)"
               >
                 Hint<span class="visually-hidden"> for: {{ check.label }}</span>
-              </button>
+              </Button>
             </span>
             <div
               v-if="!check.passed"

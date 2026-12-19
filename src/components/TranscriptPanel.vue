@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { SkipBack, SkipForward } from '@lucide/vue'
 import { computed, nextTick, ref, watch } from 'vue'
+import { Button } from '@/components/ui/button'
 import type { StepAction } from './useExerciseSession'
 
 const props = defineProps<{
@@ -44,14 +45,14 @@ watch(
       </button>
     </div>
     <div v-if="stepMode" role="group" aria-label="Move the reader" class="guide-moves">
-      <button type="button" @click="emit('step', 'previous')">
-        <SkipBack :size="16" aria-hidden="true" />
+      <Button variant="outline" @click="emit('step', 'previous')">
+        <SkipBack aria-hidden="true" />
         Previous item
-      </button>
-      <button type="button" @click="emit('step', 'next')">
+      </Button>
+      <Button variant="outline" @click="emit('step', 'next')">
         Next item
-        <SkipForward :size="16" aria-hidden="true" />
-      </button>
+        <SkipForward aria-hidden="true" />
+      </Button>
     </div>
     <p v-if="!stepMode" class="note">
       What a screen reader would say, reading the preview top to bottom. Real screen readers differ

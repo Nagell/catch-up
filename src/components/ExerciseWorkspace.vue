@@ -2,6 +2,7 @@
 import { Eye, RotateCcw } from '@lucide/vue'
 import { useElementSize } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
+import { Button } from '@/components/ui/button'
 import type { Exercise } from '@/content/types'
 import { useAppContext } from '@/keys'
 import { exerciseKey } from '@/progress'
@@ -140,7 +141,7 @@ const vars = computed(() => ({
 }))
 
 const solutionOpen = ref(false)
-const solutionButton = ref<HTMLButtonElement | null>(null)
+const solutionButton = ref<InstanceType<typeof Button> | null>(null)
 
 function showSolution(): void {
   if (window.confirm('Show the solution? Your own code stays as it is.')) solutionOpen.value = true
@@ -148,7 +149,8 @@ function showSolution(): void {
 
 function closeSolution(): void {
   solutionOpen.value = false
-  solutionButton.value?.focus()
+  const opener = solutionButton.value?.$el as HTMLElement | undefined
+  opener?.focus()
 }
 
 async function reset(): Promise<void> {
@@ -199,19 +201,19 @@ async function reset(): Promise<void> {
             This exercise changed after you saved your code. Your saved code is shown. To start from
             the new starter, reset it.
           </p>
-          <button type="button" @click="reset">Reset to the new starter</button>
+          <Button variant="outline" @click="reset">Reset to the new starter</Button>
         </div>
         <section class="pane-editor" aria-labelledby="editor-heading">
           <CodeEditor v-model="code" :has-js="hasJs" :task="task">
-            <div class="button-row">
-              <button ref="solutionButton" type="button" @click="showSolution">
-                <Eye :size="16" aria-hidden="true" />
+            <div class="flex flex-wrap gap-2">
+              <Button ref="solutionButton" variant="outline" @click="showSolution">
+                <Eye aria-hidden="true" />
                 Show solution
-              </button>
-              <button type="button" @click="reset">
-                <RotateCcw :size="16" aria-hidden="true" />
+              </Button>
+              <Button variant="outline" @click="reset">
+                <RotateCcw aria-hidden="true" />
                 Reset
-              </button>
+              </Button>
             </div>
           </CodeEditor>
         </section>

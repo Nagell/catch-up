@@ -2,6 +2,7 @@
 import { Check, PanelLeftClose, PanelLeftOpen } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { Button } from '@/components/ui/button'
 import type { Course, Lesson } from '@/content/types'
 import { lessonLocation } from '@/lookup'
 import { useAppContext } from '@/keys'
@@ -77,17 +78,18 @@ function toggle(): void {
   <div class="rail" :class="{ collapsed }">
     <header class="rail-head">
       <p class="app-title">ARIA training</p>
-      <button
-        type="button"
-        class="rail-toggle"
+      <Button
+        variant="ghost"
+        size="icon"
+        class="text-rail-text focus-visible:outline-white enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
         aria-controls="lesson-list"
         :aria-expanded="!collapsed"
         aria-label="Lesson titles"
         @click="toggle"
       >
-        <PanelLeftOpen v-if="collapsed" :size="20" aria-hidden="true" />
-        <PanelLeftClose v-else :size="20" aria-hidden="true" />
-      </button>
+        <PanelLeftOpen v-if="collapsed" class="size-5" aria-hidden="true" />
+        <PanelLeftClose v-else class="size-5" aria-hidden="true" />
+      </Button>
     </header>
     <nav id="lesson-list" class="lesson-nav" aria-label="Lessons">
       <div v-for="course in courses" :key="course.id" class="course">

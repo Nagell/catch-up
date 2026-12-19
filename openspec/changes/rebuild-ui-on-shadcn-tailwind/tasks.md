@@ -15,7 +15,7 @@
 ## 3. Shared components
 
 - [x] 3.1 Add the shadcn-vue components Button, Toggle, Tabs, Dialog, AlertDialog, Collapsible, Badge, DropdownMenu and Tooltip to `src/components/ui`, with icon imports from `@lucide/vue`; fix any lint findings in the copied files instead of ignoring them. Verify: `pnpm typecheck` and `pnpm lint` pass.
-- [ ] 3.2 Replace the hand-made buttons (pager, Show solution, Reset, Previous/Next item, rail toggle) with Button variants, and remove their legacy rules. Verify: the affected `tests/app` tests pass; hover, pressed, focus and disabled states are visible in a screenshot set.
+- [x] 3.2 Replace the hand-made buttons (pager, Show solution, Reset, Previous/Next item, rail toggle) with Button variants, and remove their legacy rules. Verify: the affected `tests/app` tests pass; hover, pressed, focus and disabled states are visible in a screenshot set.
 
 ## 4. Component migration (one component per step, legacy rules deleted as each one moves)
 
@@ -59,7 +59,7 @@
 - [ ] 8.16 F16: There is no pressed (`:active`) state anywhere. Verify: the fix described under F16 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.17 F17: Hover is a one-step tint that barely shows, and it is defined four different ways. Verify: the fix described under F17 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.18 F18: Focus rings come in five different shapes. Verify: the fix described under F18 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.19 F19: Disabled is only `opacity: 0.55` and a cursor. Verify: the fix described under F19 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.19 F19: Disabled is only `opacity: 0.55` and a cursor. Verify: the fix described under F19 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.20 F20: Current/selected states are not shown the same way across the rail, tabs and checks. Verify: the fix described under F20 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.21 F21: Every structural change snaps in one frame. Verify: the fix described under F21 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.22 F22: Step mode shifts the guide's content down with no reserved space. Verify: the fix described under F22 in `critique.md`, shown in a screenshot at the width and scheme where it was found.

@@ -3,29 +3,32 @@ import { cva } from 'class-variance-authority'
 
 export { default as Button } from './Button.vue'
 
+/*
+ * The app's one control scale (see progress.md, "Shared scale"):
+ * heights 32 px (default) and 24 px (sm), radius 8 px (rounded-sm), 1 px border,
+ * 3 px focus ring with a 2 px offset, hover and pressed as 12 % and 22 % steps toward
+ * the foreground, disabled as the muted surface with muted text (not a fade).
+ * Hover sits behind `enabled:`, and Tailwind only applies it where a pointer can hover.
+ */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm border text-sm leading-[1.4] font-semibold whitespace-nowrap transition-[color,background-color,border-color,translate] duration-(--duration-fast) ease-standard outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring enabled:active:translate-y-px disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        destructive:
-          'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40',
+        default:
+          'border-primary bg-primary text-primary-foreground enabled:hover:bg-primary-hover enabled:active:bg-[color-mix(in_oklab,var(--primary),black_25%)]',
         outline:
-          'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'border-input bg-card text-heading enabled:hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_12%)] enabled:active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_22%)]',
+        secondary:
+          'border-transparent bg-secondary text-secondary-foreground enabled:hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] enabled:active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_22%)]',
+        ghost:
+          'border-transparent bg-transparent text-foreground enabled:hover:bg-foreground/12 enabled:active:bg-foreground/22 disabled:border-transparent disabled:bg-transparent',
       },
       size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: 'h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5',
-        lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
-        icon: 'size-9',
-        'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
-        'icon-sm': 'size-8',
-        'icon-lg': 'size-10',
+        default: 'h-8 px-3',
+        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*="size-"])]:size-3',
+        icon: 'size-8 p-0',
+        'icon-sm': 'size-6 p-0 [&_svg:not([class*="size-"])]:size-3',
       },
     },
     defaultVariants: {
