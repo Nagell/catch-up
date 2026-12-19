@@ -1800,8 +1800,23 @@ html:has(dialog[open]) {
     flex: none;
   }
 
-  .guide {
-    max-height: 26rem;
+  /* Desktop panes share the column height (flex basis 0); stacked, they
+     would shrink to nothing, so each list takes its content height. */
+  .checks-panel,
+  .pane-checks .pane-body {
+    flex: none;
+    overflow: visible;
+  }
+
+  .transcript {
+    flex: none;
+    max-height: 22rem;
+  }
+
+  /* Step mode starts with one row and grows a row per step: keep room for
+     several, so the list does not open as a single line. */
+  .guide.stepping .transcript {
+    min-height: 14rem;
   }
 
   .tree-body {

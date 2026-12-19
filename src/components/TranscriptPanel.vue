@@ -36,7 +36,7 @@ watch(
 </script>
 
 <template>
-  <section class="guide" aria-labelledby="transcript-heading">
+  <section class="guide" :class="{ stepping: stepMode }" aria-labelledby="transcript-heading">
     <div class="guide-bar">
       <h2 id="transcript-heading">Screen reader guide</h2>
       <button type="button" class="toggle" :aria-pressed="stepMode" @click="emit('toggle')">
