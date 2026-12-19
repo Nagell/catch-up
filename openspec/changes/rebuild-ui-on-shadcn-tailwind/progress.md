@@ -209,3 +209,15 @@ For tasks 5–7 and 9.1:
 
 - A: the screen reader guide no longer reserves a blank 44 px row. In step mode Previous item and Next item are icon `Button`s (new variant `bar`, white on the dark bar like the Step mode toggle; lucide `SkipBack`/`SkipForward`, `aria-label`, `Tooltip`) in the guide bar between the heading and Step mode, inside the `group` "Move the reader". Outside step mode they do not exist (test). The step-mode note keeps its two-line minimum height on desktop, so the list top is the same with step mode on and off (tested at 1440 px: within 1 px); the note sits directly under the bar. At 412 px the bar stays one 44 px row (test). This replaces the reserved row noted under F22 in 4.4; F22 stays closed because the list still does not move.
 - B: the task block's label reads "Task" in sentence case, the text's own size (14 px) and weight 600, no uppercase or letter spacing (no eyebrow, per DESIGN.md). Block look otherwise unchanged. The test now asserts the label's computed style.
+
+## F10 and what is left in the legacy layer
+
+- F10 closed: the lesson title bar is 44 px on desktop (`min-[1100px]:h-11`, was 52 px) with the same 1 px `border-border` line under it and 16 px side padding as the pane headers. The 32 px disc, the 22 px title, the part tabs (full bar height, 3 px underline) and the progress count fit; checked on all 14 lessons at 1100 and 1280 px (height 44, no horizontal overflow) and shown at 1440 px with and without part tabs. Test: title bar, Theory, Checks, Code editor, Live preview, guide bar and tree header are all 44 px tall, and the title bar's line equals the pane headers' line (width and colour). Workspace top is now y=57 (was 65). The editor head keeps `code-rule` for its line because it sits on the code-head fill.
+- Dead legacy items removed: `dialog` from the browser-defaults revert list (no `<dialog>` any more) and the variables `--ease`, `--surface`, `--control-border`, `--fs-xs`, `--fs-sm`, `--s-6`, `--s-8` (nothing read them).
+
+### What is left in `@layer legacy` (for 9.1)
+
+- Browser-defaults block (`revert` for headings, `p`, lists, `pre`, `blockquote`, `figure`, `hr`, links, tables): the slide Markdown block and its tables/lists rely on it.
+- `:root` variables: `--font`, `--font-mono` (`CodeEditor.vue` reads both), type ramp `--fs-md/lg/xl/mono`, `--lh-*`, spacing `--s-1..5` and `--radius-sm` (read by the slide block and the base `pre`), and the old colour aliases `--bg`, `--text`, `--surface-2`, `--tint`, `--line`, `--focus` (read by the base rules and the slide block).
+- Base element rules: `*` box-sizing and scrollbar colours, `::selection`, `html` (accent and caret colour), `body`, `h1-h3` balance, `a` colour and underline, `code`, `pre`, the global `:focus-visible` ring, `.visually-hidden` (used by `parse.ts` for the external-link note).
+- No component selector is left: the global `button`, dialog and diff rules are gone (5.1). The `.slide` Markdown block is already in `@layer components`.
