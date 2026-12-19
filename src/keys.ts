@@ -9,6 +9,8 @@ export interface AppContext {
   progress: Progress
   /** `?safe` mode: the learner's JavaScript is never run. */
   safe: boolean
+  /** Where the app keeps what it remembers (progress, colour scheme); tests pass an in-memory one. */
+  storage: Storage
 }
 
 export const appContextKey: InjectionKey<AppContext> = Symbol('app-context')

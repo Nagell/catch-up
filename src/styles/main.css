@@ -53,10 +53,11 @@
 
 /*
  * Colour tokens. shadcn names first, then our own. Light in :root, dark in .dark.
- * The app has no theme switch yet, so dark also follows the OS through the media query below.
- * Task 6.1 deletes that media block when the switch lands.
+ * The class on <html> is the only source of the scheme: the theme menu (ThemeMenu.vue) sets it from the
+ * choice and the system preference, and the inline script in index.html sets it before the first paint.
  */
 :root {
+  color-scheme: light;
   --background: #f2f2f0;
   --foreground: #1f2124;
   --card: #ffffff;
@@ -128,6 +129,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0e0f11;
   --foreground: #e8e9eb;
   --card: #151619;
@@ -192,75 +194,6 @@
   --syn-string: #c4a7f0;
   --syn-punct: #9aa0a9;
   --syn-invalid: #ff9b9b;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --background: #0e0f11;
-    --foreground: #e8e9eb;
-    --card: #151619;
-    --card-foreground: #e8e9eb;
-    --popover: #151619;
-    --popover-foreground: #e8e9eb;
-    --primary: #e8e9eb;
-    --primary-foreground: #16171a;
-    --primary-hover: #ffffff;
-    --secondary: #2a2d33;
-    --secondary-foreground: #e8e9eb;
-    --muted: #1b1d21;
-    --muted-foreground: #a3a8b0;
-    --accent: #2a2d33;
-    --accent-foreground: #e8e9eb;
-    --destructive: #ff9b9b;
-    --border: #31343a;
-    --input: #7d838c;
-    --ring: #ffffff;
-
-    --heading: #f3f4f5;
-    --link: #e8e9eb;
-    --on-orange: #16171a;
-    --orange-tint: #4a3212;
-    --orange-tint-text: #ffe9cc;
-    --pass: #6fd078;
-    --pass-tint: #14402a;
-    --pass-text: #8fe09a;
-    --done-disc: #e8e9eb;
-    --on-done-disc: #16171a;
-    --banner-bg: #3a2d08;
-    --banner-text: #ffe8a8;
-    --banner-line: #6b5414;
-    --added-bg: #12361f;
-    --added-text: #c8f5d3;
-    --removed-bg: #4a1a1a;
-    --removed-text: #ffd7d5;
-    --selection: #5a4020;
-    --scroll-thumb: #4a4e55;
-    --rail-bg: #0a0b0c;
-    --rail-hover: #1d1f23;
-    --rail-current: #1b1d21;
-    --rail-text: #dcdee1;
-    --rail-muted: #a3a8b0;
-    --rail-line: #7d838c;
-    --rail-rule: #25272b;
-    --bar-bg: #2a2d33;
-    --bar-text: #f3f4f5;
-    --bar-button: #e8e9eb;
-    --bar-button-text: #16171a;
-    --code-bg: #1c1d22;
-    --code-head: #25272c;
-    --code-rule: #33363c;
-    --code-line: #24262b;
-    --code-gutter-bg: #18191d;
-    --code-text: #e8e9eb;
-    --code-gutter: #9096a0;
-    --code-caret: #f28c28;
-    --code-selection: #4a3a22;
-    --syn-tag: #7fb8e8;
-    --syn-attr: #f2b56b;
-    --syn-string: #c4a7f0;
-    --syn-punct: #9aa0a9;
-    --syn-invalid: #ff9b9b;
-  }
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -480,7 +413,6 @@
   }
 
   :root {
-    color-scheme: light dark;
     --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 

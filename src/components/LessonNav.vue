@@ -7,6 +7,7 @@ import type { Course, Lesson } from '@/content/types'
 import { lessonLocation } from '@/lookup'
 import { useAppContext } from '@/keys'
 import { exerciseKey } from '@/progress'
+import ThemeMenu from './ThemeMenu.vue'
 
 const { courses, progress } = useAppContext()
 const route = useRoute()
@@ -95,18 +96,23 @@ function toggle(): void {
       >
         ARIA training
       </p>
-      <Button
-        variant="ghost"
-        size="icon"
-        class="text-rail-text enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
-        aria-controls="lesson-list"
-        :aria-expanded="!collapsed"
-        aria-label="Lesson titles"
-        @click="toggle"
+      <div
+        class="flex gap-1 group-data-[collapsed]/rail:flex-col max-[1099px]:group-data-[collapsed]/rail:flex-row"
       >
-        <PanelLeftOpen v-if="collapsed" class="size-5" aria-hidden="true" />
-        <PanelLeftClose v-else class="size-5" aria-hidden="true" />
-      </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          class="text-rail-text enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
+          aria-controls="lesson-list"
+          :aria-expanded="!collapsed"
+          aria-label="Lesson titles"
+          @click="toggle"
+        >
+          <PanelLeftOpen v-if="collapsed" class="size-5" aria-hidden="true" />
+          <PanelLeftClose v-else class="size-5" aria-hidden="true" />
+        </Button>
+        <ThemeMenu />
+      </div>
     </header>
     <nav id="lesson-list" class="w-full" aria-label="Lessons">
       <div v-for="course in courses" :key="course.id">

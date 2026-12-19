@@ -1,7 +1,7 @@
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { cdp, page } from 'vitest/browser'
-import { editorView, LONG, mountApp, settled, typeCode } from './harness'
+import { page } from 'vitest/browser'
+import { editorView, emulateScheme, LONG, mountApp, settled, typeCode } from './harness'
 import type { MountedApp } from './harness'
 
 let mounted: MountedApp | undefined
@@ -13,11 +13,7 @@ afterEach(async () => {
   await setScheme('light')
 })
 
-async function setScheme(scheme: 'light' | 'dark'): Promise<void> {
-  await cdp().send('Emulation.setEmulatedMedia', {
-    features: [{ name: 'prefers-color-scheme', value: scheme }],
-  })
-}
+const setScheme = emulateScheme
 
 /** Audit the app (not the learner's preview, nor the hidden runner frames) and describe each violation. */
 async function violationsIn(host: HTMLElement): Promise<string[]> {
@@ -79,6 +75,21 @@ describe.each(['light', 'dark'] as const)('app accessibility, %s scheme', (schem
     await expect.element(page.getByRole('dialog')).toBeVisible()
     await settled()
     expect(await violationsIn(document.body)).toEqual([])
+  })
+
+  test('the open theme menu has no axe violations', async () => {
+    await setScheme(scheme)
+    mounted = await mountApp({ path: '/demo/buttons' })
+    await page.getByRole('button', { name: /^Theme:/ }).click()
+    await expect.element(page.getByRole('menuitemradio', { name: 'Dark' })).toBeVisible()
+    await settled()
+    // Only the menu: the page behind an open menu is aria-hidden by design, and the menu itself
+    // sits outside the page landmarks, which the `region` rule would flag.
+    const results = await axe.run(
+      { include: [page.getByRole('menu').element()] },
+      { rules: { region: { enabled: false } } },
+    )
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
   })
 
   test('safe mode and the stale notice have no axe violations', async () => {

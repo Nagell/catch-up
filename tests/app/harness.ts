@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view'
-import { page } from 'vitest/browser'
+import { cdp, page } from 'vitest/browser'
 import { nextTick } from 'vue'
 import { createMemoryHistory } from 'vue-router'
 import { createTrainingApp } from '@/app'
@@ -84,8 +84,22 @@ export async function mountApp(options: MountOptions = {}): Promise<MountedApp> 
       created.progress.dispose()
       created.app.unmount()
       host.remove()
+      resetScheme()
     },
   }
+}
+
+/** Take the colour scheme off `<html>`: the app sets it there, and it would leak into the next test. */
+export function resetScheme(): void {
+  document.documentElement.classList.remove('light', 'dark')
+  document.documentElement.style.removeProperty('color-scheme')
+}
+
+/** Emulate the operating system's colour scheme. */
+export async function emulateScheme(scheme: 'light' | 'dark'): Promise<void> {
+  await cdp().send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-color-scheme', value: scheme }],
+  })
 }
 
 export { page }

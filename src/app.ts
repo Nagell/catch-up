@@ -25,10 +25,16 @@ export interface TrainingApp {
 
 /** Build the app (not mounted): router, progress store and shared context. */
 export function createTrainingApp(options: TrainingAppOptions): TrainingApp {
-  const progress = createProgress({ storage: options.storage })
+  const storage = options.storage ?? window.localStorage
+  const progress = createProgress({ storage })
   const router = createAppRouter(options.courses, progress, options.history)
   const app = createApp(App)
   app.use(router)
-  app.provide(appContextKey, { courses: options.courses, progress, safe: options.safe ?? false })
+  app.provide(appContextKey, {
+    courses: options.courses,
+    progress,
+    safe: options.safe ?? false,
+    storage,
+  })
   return { app, router, progress }
 }
