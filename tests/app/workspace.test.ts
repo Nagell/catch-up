@@ -124,7 +124,7 @@ describe('editor', () => {
     onTestFinished(() => page.viewport(414, 896))
     const app = await openButtons()
     app.host.querySelector<HTMLElement>('.cm-content')!.focus()
-    const pane = app.host.querySelector<HTMLElement>('.pane-editor')!
+    const pane = page.getByRole('region', { name: 'Code editor' }).element() as HTMLElement
     await expect.poll(() => getComputedStyle(pane).outlineStyle).toBe('solid')
     const ring = getComputedStyle(pane)
     const box = pane.getBoundingClientRect()
@@ -142,10 +142,10 @@ describe('editor', () => {
 
   test('shows a JavaScript tab only when the exercise has JavaScript', async () => {
     mounted = await mountApp({ path: '/demo/buttons' })
-    await expect.element(page.getByRole('button', { name: 'JavaScript' })).not.toBeInTheDocument()
+    await expect.element(page.getByRole('tab', { name: 'JavaScript' })).not.toBeInTheDocument()
     mounted.unmount()
     mounted = await mountApp({ path: '/demo/parts/menu-disclosure' })
-    await page.getByRole('button', { name: 'JavaScript' }).click()
+    await page.getByRole('tab', { name: 'JavaScript' }).click()
     expect(editorView(mounted.host).state.doc.toString()).toContain(
       "document.querySelector('button')",
     )

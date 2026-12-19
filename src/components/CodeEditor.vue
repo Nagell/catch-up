@@ -16,6 +16,7 @@ import type { DecorationSet, ViewUpdate } from '@codemirror/view'
 import { tags } from '@lezer/highlight'
 import { basicSetup } from 'codemirror'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ExerciseCode } from '@/content/types'
 
 type Tab = 'html' | 'js'
@@ -39,13 +40,25 @@ const external = Annotation.define<boolean>()
 
 const host = ref<HTMLElement | null>(null)
 const active = ref<Tab>('html')
+/** True while the editor has focus: the pane draws the ring, the hint shows. */
+const focused = ref(false)
 const states: Partial<Record<Tab, EditorState>> = {}
 let view: EditorView | undefined
 
-// Colours come from CSS variables, so the editor follows the colour scheme.
+// Every editor rule lives here, reading CSS variables, so the editor follows the colour scheme
+// without being re-created. The surrounding pane (focus ring, hint) is styled in the template.
 const theme = EditorView.theme(
   {
-    '&': { backgroundColor: 'var(--code-bg)', color: 'var(--code-text)' },
+    '&': {
+      flex: '1',
+      minWidth: '0',
+      // Clip: when no line is plain enough to measure, CodeMirror briefly adds a 99999px-wide test
+      // line. Unclipped, it widens the page and a phone browser resets the scroll position.
+      overflow: 'clip',
+      fontSize: 'var(--text-code)',
+      backgroundColor: 'var(--code-bg)',
+      color: 'var(--code-text)',
+    },
     '&.cm-focused': { outline: 'none' },
     '.cm-scroller': {
       fontFamily: 'var(--font-mono)',
@@ -65,12 +78,33 @@ const theme = EditorView.theme(
       color: 'var(--code-gutter)',
       border: 'none',
       borderRight: '1px solid var(--code-rule)',
+      fontVariantNumeric: 'tabular-nums',
     },
     '.cm-lineNumbers .cm-gutterElement': { padding: '0 8px 0 12px' },
+    // Code room: folding stays available from the keyboard, its gutter column goes.
+    '.cm-foldGutter': { display: 'none !important' },
     '.cm-matchingBracket': {
       backgroundColor: 'var(--code-selection)',
       outline: '1px solid var(--code-gutter)',
     },
+    // The exercise task, shown as a comment above line 1. No margin: CodeMirror measures block
+    // widgets without it, and the gutter numbers would sit that far above their lines. The gap
+    // below is a border in the code background, the rule above it an inset shadow.
+    '.cm-task': {
+      margin: '0',
+      padding: '12px 16px',
+      boxShadow: 'inset 0 -1px var(--code-rule)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--text-code)',
+      fontStyle: 'italic',
+      fontVariantLigatures: 'none',
+      lineHeight: '1.6',
+      color: 'var(--syn-punct)',
+      backgroundColor: 'var(--code-head)',
+      borderBottom: '8px solid var(--code-bg)',
+    },
+    '.cm-task p': { margin: '0' },
+    '.cm-task p + p': { marginTop: '8px' },
   },
   { dark: false },
 )
@@ -215,6 +249,7 @@ function extensionsFor(tab: Tab): Extension[] {
     theme,
     highlight,
     EditorView.updateListener.of((update) => {
+      if (update.focusChanged) focused.value = update.view.hasFocus
       if (!update.docChanged || update.transactions.some((t) => t.annotation(external))) return
       emit('update:modelValue', { ...props.modelValue, [tab]: update.state.doc.toString() })
     }),
@@ -265,22 +300,42 @@ watch(
 </script>
 
 <template>
-  <div class="editor">
-    <div class="pane-head editor-head">
-      <h2 id="editor-heading">Code editor</h2>
-      <div v-if="hasJs" class="editor-tabs" role="group" aria-label="Code language">
-        <button type="button" :aria-pressed="active === 'html'" @click="select('html')">
-          HTML
-        </button>
-        <button type="button" :aria-pressed="active === 'js'" @click="select('js')">
-          JavaScript
-        </button>
+  <section
+    class="flex min-h-0 flex-1 basis-0 flex-col overflow-auto bg-code-bg data-[focused=true]:-outline-offset-3 data-[focused=true]:outline-3 data-[focused=true]:outline-ring max-[1099px]:min-h-96 max-[1099px]:flex-none max-[1099px]:overflow-visible"
+    aria-labelledby="editor-heading"
+    :data-focused="focused"
+  >
+    <Tabs
+      class="flex flex-[1_0_auto] flex-col gap-0 max-[1099px]:flex-none"
+      :model-value="active"
+      @update:model-value="select($event as Tab)"
+    >
+      <div
+        class="pane-head sticky top-0 z-[3] border-b-code-rule bg-code-head max-[1099px]:static"
+      >
+        <h2 id="editor-heading">Code editor</h2>
+        <TabsList v-if="hasJs" aria-label="Code language">
+          <TabsTrigger value="html">HTML</TabsTrigger>
+          <TabsTrigger value="js">JavaScript</TabsTrigger>
+        </TabsList>
       </div>
-    </div>
-    <div ref="host" class="editor-host" />
-    <div class="editor-foot">
-      <p :id="HINT_ID" class="hint">Press Escape, then Tab, to leave the editor.</p>
-      <slot />
-    </div>
-  </div>
+      <!-- One editor view serves both languages, so one panel follows the selected tab. -->
+      <TabsContent v-if="hasJs" :value="active" force-mount class="flex flex-[1_0_auto]">
+        <div ref="host" class="flex flex-[1_0_auto]" />
+      </TabsContent>
+      <div v-else ref="host" class="flex flex-[1_0_auto]" />
+      <div
+        class="sticky bottom-0 z-[3] flex flex-none flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-code-rule bg-code-head px-4 py-2 max-[1099px]:static"
+      >
+        <p
+          :id="HINT_ID"
+          class="m-0 text-sm text-muted-foreground"
+          :class="{ invisible: !focused }"
+        >
+          Press Escape, then Tab, to leave the editor.
+        </p>
+        <slot />
+      </div>
+    </Tabs>
+  </section>
 </template>

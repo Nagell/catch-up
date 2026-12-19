@@ -37,7 +37,7 @@ async function openBusyLesson(): Promise<MountedApp> {
   await expect.element(page.getByText('0 of 1 checks pass').first(), LONG).toBeVisible()
   await page.getByRole('button', { name: /^Hint for/ }).click()
   await page.getByRole('button', { name: 'Step mode' }).click()
-  await page.getByRole('button', { name: 'JavaScript' }).click()
+  await page.getByRole('tab', { name: 'JavaScript' }).click()
   return app
 }
 

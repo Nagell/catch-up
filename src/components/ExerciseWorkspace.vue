@@ -203,20 +203,18 @@ async function reset(): Promise<void> {
           </p>
           <Button variant="outline" @click="reset">Reset to the new starter</Button>
         </div>
-        <section class="pane-editor" aria-labelledby="editor-heading">
-          <CodeEditor v-model="code" :has-js="hasJs" :task="task">
-            <div class="flex flex-wrap gap-2">
-              <Button ref="solutionButton" variant="outline" @click="showSolution">
-                <Eye aria-hidden="true" />
-                Show solution
-              </Button>
-              <Button variant="outline" @click="reset">
-                <RotateCcw aria-hidden="true" />
-                Reset
-              </Button>
-            </div>
-          </CodeEditor>
-        </section>
+        <CodeEditor v-model="code" :has-js="hasJs" :task="task">
+          <div class="flex flex-wrap gap-2">
+            <Button ref="solutionButton" variant="outline" @click="showSolution">
+              <Eye aria-hidden="true" />
+              Show solution
+            </Button>
+            <Button variant="outline" @click="reset">
+              <RotateCcw aria-hidden="true" />
+              Reset
+            </Button>
+          </div>
+        </CodeEditor>
       </div>
       <SplitHandle
         orientation="vertical"

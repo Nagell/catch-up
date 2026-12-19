@@ -346,6 +346,8 @@
   --duration-fast: 120ms;
   --duration: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Code and the accessibility tree: 13 px. CodeEditor reads it from TypeScript. */
+  --text-code: 0.8125rem;
 }
 
 /*
@@ -1033,122 +1035,6 @@
     font-size: var(--fs-sm);
   }
 
-  .pane-editor {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    min-height: 0;
-    overflow: auto;
-    background: var(--code-bg);
-  }
-
-  /* The focus ring is drawn outside the pane, so nothing clips it. */
-  .pane-editor:has(.cm-editor.cm-focused) {
-    outline: 3px solid var(--focus);
-    outline-offset: -3px;
-  }
-
-  /* The pane scrolls as a whole (it holds the buttons, so the scroll area has keyboard access); the code grows. */
-  .editor {
-    display: flex;
-    flex: 1 0 auto;
-    flex-direction: column;
-  }
-
-  .editor-head {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: var(--code-head);
-    border-bottom-color: var(--code-rule);
-  }
-
-  .editor-tabs {
-    display: flex;
-    gap: var(--s-1);
-  }
-
-  .editor-tabs button {
-    min-height: 1.5rem;
-    padding: 0 var(--s-3);
-  }
-
-  .editor-host {
-    display: flex;
-    flex: 1 0 auto;
-  }
-
-  /* Clip: when no line is plain enough to measure, CodeMirror briefly adds a
-     99999px-wide test line. Unclipped, it widens the page and a phone browser
-     resets the scroll position to the top. */
-  .editor-host .cm-editor {
-    flex: 1;
-    min-width: 0;
-    overflow: clip;
-    font-size: var(--fs-mono);
-  }
-
-  /* Code room: folding stays available from the keyboard, its gutter column goes. */
-  .editor-host .cm-foldGutter {
-    display: none !important;
-  }
-
-  .editor-host .cm-gutters {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* The exercise task, shown as a comment above line 1. */
-  /* No margin: CodeMirror measures block widgets without it, and the gutter
-     numbers would sit that far above their lines. The gap below is a border
-     in the code background, the rule above it an inset shadow. */
-  .cm-task {
-    margin: 0;
-    padding: var(--s-3) var(--s-4);
-    box-shadow: inset 0 -1px var(--code-rule);
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    font-style: italic;
-    font-variant-ligatures: none;
-    line-height: 1.6;
-    color: var(--syn-punct);
-    background: var(--code-head);
-    border-bottom: var(--s-2) solid var(--code-bg);
-  }
-
-  .cm-task p {
-    margin: 0;
-  }
-
-  .cm-task p + p {
-    margin-top: var(--s-2);
-  }
-
-  .editor-foot {
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
-    display: flex;
-    flex: none;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2) var(--s-3);
-    padding: var(--s-2) var(--s-4);
-    background: var(--code-head);
-    border-top: 1px solid var(--code-rule);
-  }
-
-  .hint {
-    margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--muted-foreground);
-  }
-
-  /* Shown only while the editor has focus; it stays in the editor's description either way. */
-  .pane-editor:not(:has(.cm-editor.cm-focused)) .hint {
-    visibility: hidden;
-  }
-
   /* Preview column: the live preview, the guide, the accessibility tree. */
   .pane-stage {
     display: flex;
@@ -1499,21 +1385,6 @@
     .pane-tree.open {
       flex: none;
       overflow: visible;
-    }
-
-    .pane-editor {
-      flex: none;
-      min-height: 24rem;
-      overflow: visible;
-    }
-
-    .editor {
-      flex: none;
-    }
-
-    .editor-head,
-    .editor-foot {
-      position: static;
     }
 
     .preview-frame {

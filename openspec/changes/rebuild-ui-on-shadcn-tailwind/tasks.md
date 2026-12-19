@@ -21,7 +21,7 @@
 
 - [x] 4.1 `LessonNav` (rail, stops, sections, collapse) in Tailwind, phone rail rows kept. Verify: navigation tests pass; 412 px screenshot shows aligned rows.
 - [x] 4.2 `TheoryPanel` and `ChecklistPanel` in Tailwind; check status uses Badge; the icon-only pager below 300 px moves to Tailwind `@container` variants. Verify: theory and checklist tests pass and a 300 px wide theory column shows the icon-only pager.
-- [ ] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
+- [x] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
 - [ ] 4.4 `PreviewPanel`, `TranscriptPanel` (Step mode uses Toggle, Speaking uses Badge) and `TreePanel` (Collapsible). Verify: preview, step mode and tree tests pass; the pressed Step mode stays readable on touch emulation.
 - [ ] 4.5 `ExerciseWorkspace`, `LessonView`, `App` and `SplitHandle` styling in Tailwind, including the phone stacking rules as responsive utilities. Verify: layout and splitter tests pass; the 1440 px layout test still sees all five panels.
 - [ ] 4.6 Move the 24 class-based test selectors to roles, names or `data-testid`. Verify: `rg "querySelector\\(['\"]\\." tests/app` finds none and the suite passes.

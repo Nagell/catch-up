@@ -221,7 +221,7 @@ describe('safe mode', () => {
       },
     })
     mounted = await mountApp({ path: `/${key}`, storage, safe: true })
-    await page.getByRole('button', { name: 'JavaScript' }).click()
+    await page.getByRole('tab', { name: 'JavaScript' }).click()
     expect(editorView(mounted.host).state.doc.toString()).toBe('while (true) {}')
     await typeCode(mounted.host, 'console.log("fixed")')
     mounted.progress.flush()
