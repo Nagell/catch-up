@@ -1344,9 +1344,14 @@ button.primary:hover {
   border-color: var(--bar-button);
 }
 
-.guide-bar button:hover:not(:disabled) {
-  background: var(--orange-tint);
-  border-color: var(--orange-tint);
+/* Hover only where a pointer really hovers: on touch screens :hover sticks
+   after a tap and would hide the pressed state. */
+@media (hover: hover) {
+  .guide-bar button:hover:not(:disabled, [aria-pressed='true']) {
+    color: var(--orange-tint-text);
+    background: var(--orange-tint);
+    border-color: var(--orange-tint);
+  }
 }
 
 .guide-bar button[aria-pressed='true'] {
