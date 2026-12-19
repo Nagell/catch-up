@@ -53,12 +53,15 @@ describe('reduced motion', () => {
     await open()
     const reset = page.getByRole('button', { name: 'Reset', exact: true })
     const button = reset.element()
+    // The phone-sized test viewport cuts the button at the fold; a mouse event at an off-screen point reaches nothing.
+    button.scrollIntoView({ block: 'center' })
     const rest = getComputedStyle(button).backgroundColor
     await reset.hover()
     expect(getComputedStyle(button).backgroundColor).not.toBe(rest)
     const hovered = getComputedStyle(button).backgroundColor
     const box = button.getBoundingClientRect()
     const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    expect(document.elementFromPoint(point.x, point.y)).toBe(button)
     await cdp().send('Input.dispatchMouseEvent', {
       type: 'mousePressed',
       ...point,
