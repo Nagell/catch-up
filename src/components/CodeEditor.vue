@@ -310,9 +310,7 @@ watch(
       :model-value="active"
       @update:model-value="select($event as Tab)"
     >
-      <div
-        class="pane-head sticky top-0 z-[3] border-b-code-rule bg-code-head max-[1099px]:static"
-      >
+      <div class="pane-head sticky top-0 z-[3] border-b-code-rule bg-code-head max-[1099px]:static">
         <h2 id="editor-heading">Code editor</h2>
         <TabsList v-if="hasJs" aria-label="Code language">
           <TabsTrigger value="html">HTML</TabsTrigger>
@@ -320,18 +318,14 @@ watch(
         </TabsList>
       </div>
       <!-- One editor view serves both languages, so one panel follows the selected tab. -->
-      <TabsContent v-if="hasJs" :value="active" force-mount class="flex flex-[1_0_auto]">
+      <TabsContent v-if="hasJs" :value="active" force-mount class="flex flex-[1_0_auto] flex-col">
         <div ref="host" class="flex flex-[1_0_auto]" />
       </TabsContent>
       <div v-else ref="host" class="flex flex-[1_0_auto]" />
       <div
         class="sticky bottom-0 z-[3] flex flex-none flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-code-rule bg-code-head px-4 py-2 max-[1099px]:static"
       >
-        <p
-          :id="HINT_ID"
-          class="m-0 text-sm text-muted-foreground"
-          :class="{ invisible: !focused }"
-        >
+        <p :id="HINT_ID" class="m-0 text-sm text-muted-foreground" :class="{ invisible: !focused }">
           Press Escape, then Tab, to leave the editor.
         </p>
         <slot />

@@ -3,23 +3,28 @@ import { cva } from 'class-variance-authority'
 
 export { default as Toggle } from './Toggle.vue'
 
+/*
+ * Same scale as Button (see button/index.ts): heights 32 px and 24 px, 8 px radius, 1 px border,
+ * the shared focus ring, hover and pressed steps behind `enabled:` (so touch never sticks on hover).
+ * `outline` is the plain toggle; `bar` is for the dark guide bar: white at rest, orange while on.
+ * The on state keeps its own hover colours, so a pressed Step mode stays readable.
+ */
 export const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium hover:bg-muted hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 outline-none transition-[color,box-shadow] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm border text-sm leading-[1.4] font-semibold whitespace-nowrap transition-[color,background-color,border-color,translate] duration-(--duration-fast) ease-standard focus-ring enabled:active:translate-y-px disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
         outline:
-          'border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground',
+          'border-input bg-card text-heading enabled:hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_12%)] enabled:active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_22%)] data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:enabled:hover:bg-primary-hover data-[state=on]:enabled:active:bg-[color-mix(in_oklab,var(--primary),black_25%)]',
+        bar: 'border-bar-button bg-bar-button text-bar-button-text enabled:hover:border-orange-tint enabled:hover:bg-orange-tint enabled:hover:text-orange-tint-text enabled:active:bg-[color-mix(in_oklab,var(--orange-tint),black_12%)] data-[state=on]:border-bar-button-on data-[state=on]:bg-bar-button-on data-[state=on]:text-on-orange data-[state=on]:enabled:hover:border-bar-button-on data-[state=on]:enabled:hover:bg-[color-mix(in_oklab,var(--bar-button-on),black_8%)] data-[state=on]:enabled:hover:text-on-orange data-[state=on]:enabled:active:bg-[color-mix(in_oklab,var(--bar-button-on),black_18%)]',
       },
       size: {
-        default: 'h-9 px-2 min-w-9',
-        sm: 'h-8 px-1.5 min-w-8',
-        lg: 'h-10 px-2.5 min-w-10',
+        default: 'h-8 px-3',
+        sm: 'h-6 gap-1 px-2 text-xs',
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant: 'outline',
       size: 'default',
     },
   },

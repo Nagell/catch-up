@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { SkipBack, SkipForward } from '@lucide/vue'
 import { computed, nextTick, ref, watch } from 'vue'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Toggle } from '@/components/ui/toggle'
 import type { StepAction } from './useExerciseSession'
 
 const props = defineProps<{
@@ -37,44 +39,72 @@ watch(
 </script>
 
 <template>
-  <section class="guide" :class="{ stepping: stepMode }" aria-labelledby="transcript-heading">
-    <div class="guide-bar">
-      <h2 id="transcript-heading">Screen reader guide</h2>
-      <button type="button" class="toggle" :aria-pressed="stepMode" @click="emit('toggle')">
+  <section
+    class="group/guide flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+    :data-stepping="stepMode"
+    aria-labelledby="transcript-heading"
+  >
+    <div
+      class="flex min-h-11 flex-none flex-wrap items-center gap-2 bg-bar-bg px-4 py-1 text-bar-text [--focus-ring:white]"
+    >
+      <h2 id="transcript-heading" class="m-0 mr-auto text-[0.9375rem] leading-[1.4] font-bold">
+        Screen reader guide
+      </h2>
+      <Toggle variant="bar" :model-value="stepMode" @update:model-value="emit('toggle')">
         Step mode
-      </button>
+      </Toggle>
     </div>
-    <div v-if="stepMode" role="group" aria-label="Move the reader" class="guide-moves">
-      <Button variant="outline" @click="emit('step', 'previous')">
-        <SkipBack aria-hidden="true" />
-        Previous item
-      </Button>
-      <Button variant="outline" @click="emit('step', 'next')">
-        Next item
-        <SkipForward aria-hidden="true" />
-      </Button>
+    <!-- The row is reserved on desktop while step mode is off, so the guide below does not jump. -->
+    <div class="flex-none px-4 pt-3 empty:hidden min-[1100px]:h-11 min-[1100px]:empty:block">
+      <div v-if="stepMode" role="group" aria-label="Move the reader" class="flex gap-2">
+        <Button variant="outline" @click="emit('step', 'previous')">
+          <SkipBack aria-hidden="true" />
+          Previous item
+        </Button>
+        <Button variant="outline" @click="emit('step', 'next')">
+          Next item
+          <SkipForward aria-hidden="true" />
+        </Button>
+      </div>
     </div>
-    <p v-if="!stepMode" class="note">
+    <p
+      v-if="!stepMode"
+      class="m-0 flex-none px-4 pt-3 text-sm text-muted-foreground min-[1100px]:min-h-[3.2rem]"
+    >
       What a screen reader would say, reading the preview top to bottom. Real screen readers differ
       in wording.
     </p>
-    <p v-else class="note">
-      Click or Tab into the preview and use it with your keyboard. Next and Previous item read text
-      you cannot focus.
+    <p
+      v-else
+      class="m-0 flex-none px-4 pt-3 text-sm text-muted-foreground min-[1100px]:min-h-[3.2rem]"
+    >
+      Click or Tab into the preview and use your keyboard. Next and Previous item read text you
+      cannot focus.
     </p>
-    <p v-if="stepMode" class="visually-hidden" aria-live="polite">
+    <p v-if="stepMode" class="sr-only" aria-live="polite">
       <span class="spoken-text">{{ spoken }}</span>
     </p>
-    <p v-if="pending" class="note">Reading the preview…</p>
-    <ol v-else ref="list" class="transcript" tabindex="0" aria-label="Transcript">
+    <p v-if="pending" class="m-0 flex-none px-4 pt-3 text-sm text-muted-foreground">
+      Reading the preview…
+    </p>
+    <!-- Desktop panes share the column height; stacked on a phone the list takes its content height, with room for several steps. -->
+    <ol
+      v-else
+      ref="list"
+      class="transcript focus-ring-inset m-0 flex min-h-12 flex-1 basis-0 list-none flex-col gap-0.5 overflow-y-auto p-2 [counter-reset:line] max-[1099px]:max-h-88 max-[1099px]:flex-none group-data-[stepping=true]/guide:max-[1099px]:min-h-56"
+      tabindex="0"
+      aria-label="Transcript"
+    >
       <li
         v-for="(phrase, index) in rows"
         :key="index"
-        :class="{ speaking: isSpeaking(index) }"
+        class="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-1 font-mono text-code leading-normal outline-[1.5px] -outline-offset-[1.5px] outline-transparent transition-[background-color,outline-color,color] duration-(--duration) ease-standard [counter-increment:line] before:font-sans before:text-muted-foreground before:tabular-nums before:content-[counter(line)] aria-[current=true]:bg-orange-tint aria-[current=true]:font-medium aria-[current=true]:text-orange-tint-text aria-[current=true]:outline-orange aria-[current=true]:before:text-orange-tint-text"
         :aria-current="isSpeaking(index) ? 'true' : undefined"
       >
         <span class="phrase">{{ phrase }}</span>
-        <span v-if="isSpeaking(index)" class="speaking-label">Speaking</span>
+        <Badge v-if="isSpeaking(index)" variant="orange" class="font-sans font-bold"
+          >Speaking</Badge
+        >
       </li>
     </ol>
   </section>

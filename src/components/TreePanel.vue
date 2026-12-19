@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown, ChevronRight } from '@lucide/vue'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import type { AccessibleNode } from '@/engine/contract'
 
 defineProps<{ nodes: readonly AccessibleNode[]; pending: boolean; open: boolean }>()
@@ -7,40 +8,60 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
 </script>
 
 <template>
-  <section class="side-panel tree-panel" aria-labelledby="tree-heading">
-    <h2 id="tree-heading" class="pane-head">
-      <button
-        type="button"
-        class="disclosure"
-        :aria-expanded="open"
-        aria-controls="tree-body"
-        @click="emit('update:open', !open)"
+  <Collapsible
+    as="section"
+    class="group/tree flex h-full flex-col"
+    :open="open"
+    aria-labelledby="tree-heading"
+    @update:open="emit('update:open', $event)"
+  >
+    <!-- Same header open and closed: 44 px, a line below it while open (the splitter line sits above), a line above it while closed. -->
+    <h2
+      id="tree-heading"
+      class="pane-head p-0 group-data-[state=closed]/tree:border-t group-data-[state=closed]/tree:border-b-0"
+    >
+      <CollapsibleTrigger
+        class="focus-ring-inset flex min-h-10.5 rounded-none border-0 bg-transparent flex-1 self-stretch cursor-pointer items-center gap-2 px-4 text-start text-[0.9375rem] font-bold text-heading transition-colors duration-(--duration-fast) ease-standard hover:bg-foreground/12 active:bg-foreground/22"
       >
         <component :is="open ? ChevronDown : ChevronRight" :size="16" aria-hidden="true" />
         Accessibility tree
-      </button>
+      </CollapsibleTrigger>
     </h2>
-    <div v-show="open" id="tree-body" class="tree-body">
-      <p class="note">Role, name, description and states the browser exposes for the preview.</p>
-      <p v-if="pending" class="note">Reading the preview…</p>
-      <p v-else-if="nodes.length === 0" class="note">No accessible elements.</p>
-      <ul v-else class="tree" aria-label="Accessible elements">
+    <CollapsibleContent
+      class="min-h-0 flex-1 overflow-auto p-4 max-[1099px]:max-h-80 max-[1099px]:flex-none"
+    >
+      <p class="m-0 mb-2 text-sm text-muted-foreground">
+        Role, name, description and states the browser exposes for the preview.
+      </p>
+      <p v-if="pending" class="m-0 text-sm text-muted-foreground">Reading the preview…</p>
+      <p v-else-if="nodes.length === 0" class="m-0 text-sm text-muted-foreground">
+        No accessible elements.
+      </p>
+      <ul
+        v-else
+        class="tree m-0 list-none p-0 font-mono text-code leading-[1.6]"
+        aria-label="Accessible elements"
+      >
         <li
           v-for="(node, index) in nodes"
           :key="index"
+          class="wrap-anywhere"
           :style="{ paddingInlineStart: `${node.depth}rem` }"
         >
-          <strong class="role">{{ node.role }}</strong>
+          <strong class="me-1 text-heading">{{ node.role }}</strong>
           <span v-if="node.name" class="name">"{{ node.name }}"</span>
-          <span v-else class="muted">(no name)</span>
-          <span v-if="node.description" class="description"
+          <span v-else class="text-muted-foreground">(no name)</span>
+          <span v-if="node.description" class="ms-1 inline-block text-muted-foreground"
             >description: "{{ node.description }}"</span
           >
-          <span v-for="(value, state) in node.states" :key="state" class="state"
+          <span
+            v-for="(value, state) in node.states"
+            :key="state"
+            class="ms-1 inline-block text-muted-foreground"
             >{{ state }}: {{ value }}</span
           >
         </li>
       </ul>
-    </div>
-  </section>
+    </CollapsibleContent>
+  </Collapsible>
 </template>

@@ -192,7 +192,7 @@ describe('splitters', () => {
     const { userEvent } = await import('vitest/browser')
     await userEvent.keyboard('{ArrowLeft}')
     app.progress.flush()
-    expect(JSON.parse(storage.getItem('a11y-training:v1')!).layout.version).toBe(2)
+    expect(JSON.parse(storage.getItem('a11y-training:v1')!).layout.version).toBe(3)
   })
 
   test('the accessibility tree can be collapsed, and the choice is remembered', async () => {

@@ -127,7 +127,7 @@ function isProgressData(value: unknown): value is ProgressData {
 /** Smallest and largest saved pane size, in percent. */
 const SIZE_RANGE = [5, 90] as const
 /** Bumped when the default layout changes, so sizes saved for an older one are dropped once. */
-export const LAYOUT_VERSION = 2
+export const LAYOUT_VERSION = 3
 const SIZE_KEYS = ['theory', 'preview', 'checks', 'stage', 'tree'] as const
 
 function validLayout(raw: ProgressData['layout']): Partial<PaneLayout> {

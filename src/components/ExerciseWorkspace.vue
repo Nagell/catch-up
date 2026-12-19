@@ -99,7 +99,7 @@ const SLIDE_MIN = 200
 const STAGE_MIN = 140
 const GUIDE_MIN = 150
 const TREE_MIN = 96
-const TREE_HEAD = 48
+const TREE_HEAD = 44
 
 function percent(pixels: number, total: number): number {
   return total > 0 ? (pixels / total) * 100 : 0

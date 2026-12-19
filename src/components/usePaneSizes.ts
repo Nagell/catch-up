@@ -7,8 +7,8 @@ export const DEFAULT_LAYOUT: PaneLayout = {
   theory: 20,
   preview: 29,
   checks: 48,
-  stage: 22,
-  tree: 22,
+  stage: 38,
+  tree: 20,
   treeOpen: true,
 }
 
