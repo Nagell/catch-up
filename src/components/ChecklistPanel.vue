@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Circle } from '@lucide/vue'
+import { Check } from '@lucide/vue'
 import { ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import type { CheckOutcome, RunResult } from '@/engine/run'
@@ -25,52 +25,76 @@ function hintId(check: CheckOutcome): string {
 </script>
 
 <template>
-  <section class="side-panel checks-panel" aria-labelledby="checklist-heading">
+  <section
+    class="flex min-h-0 flex-1 flex-col max-[1099px]:flex-none"
+    aria-labelledby="checklist-heading"
+  >
     <h2 id="checklist-heading" class="pane-head">Checks</h2>
-    <div class="pane-body" role="group" tabindex="0" aria-label="Check results">
-      <p v-if="failure" class="note">Could not analyse the code: {{ failure }}</p>
-      <p v-if="!result" class="note">Running checks…</p>
+    <div
+      class="focus-ring-inset min-h-0 flex-1 basis-0 overflow-auto p-4 max-[1099px]:flex-none max-[1099px]:overflow-visible"
+      role="group"
+      tabindex="0"
+      aria-label="Check results"
+    >
+      <p v-if="failure" class="m-0 text-sm text-muted-foreground">
+        Could not analyse the code: {{ failure }}
+      </p>
+      <p v-if="!result" class="m-0 text-sm text-muted-foreground">Running checks…</p>
       <template v-else>
-        <p class="summary visually-hidden">{{ summary }}</p>
-        <ul class="checks">
+        <p class="summary sr-only">{{ summary }}</p>
+        <ul class="checks m-0 flex list-none flex-col p-0">
           <li
             v-for="check in result.checks"
             :key="check.id"
-            :class="check.passed ? 'passed' : 'failing'"
+            class="grid min-h-[3.125rem] grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-border py-2 text-sm leading-[1.4] last:border-b-0"
           >
-            <span class="icon" aria-hidden="true">
+            <!-- The status is the icon: a green tick when passed, an empty circle when not. The words stay for screen readers. -->
+            <span
+              class="grid size-5 place-items-center rounded-full"
+              :class="
+                check.passed
+                  ? 'bg-pass text-primary-foreground'
+                  : 'border-2 border-input text-muted-foreground'
+              "
+              aria-hidden="true"
+            >
               <Check v-if="check.passed" :size="14" :stroke-width="3" />
-              <Circle v-else :size="14" :stroke-width="3" />
             </span>
-            <span class="check-label">{{ check.label }}</span>
-            <span class="check-side">
-              <span class="status">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
-              <Button
-                v-if="!check.passed"
-                variant="outline"
-                size="sm"
-                :aria-expanded="openHints.has(check.id)"
-                :aria-controls="hintId(check)"
-                @click="toggleHint(check.id)"
-              >
-                Hint<span class="visually-hidden"> for: {{ check.label }}</span>
-              </Button>
+            <span :class="check.passed ? 'col-span-2' : ''">
+              <span>{{ check.label }}</span>
+              {{ ' ' }}
+              <span class="status sr-only">{{ check.passed ? 'Passed' : 'Not yet' }}</span>
             </span>
+            <Button
+              v-if="!check.passed"
+              variant="outline"
+              size="sm"
+              :aria-expanded="openHints.has(check.id)"
+              :aria-controls="hintId(check)"
+              @click="toggleHint(check.id)"
+            >
+              Hint<span class="sr-only"> for: {{ check.label }}</span>
+            </Button>
             <div
               v-if="!check.passed"
               v-show="openHints.has(check.id)"
               :id="hintId(check)"
-              class="hint-text"
+              class="col-span-2 col-start-2 rounded-sm bg-muted p-2"
             >
-              <p>{{ check.hint }}</p>
-              <p v-if="check.message" class="muted">{{ check.message }}</p>
+              <p class="m-0">{{ check.hint }}</p>
+              <p v-if="check.message" class="m-0 text-muted-foreground">{{ check.message }}</p>
             </div>
           </li>
         </ul>
-        <p v-if="complete" class="complete">Exercise complete. Every check passes.</p>
+        <p
+          v-if="complete"
+          class="m-0 mt-2 rounded-sm bg-pass-tint px-3 py-2 text-sm font-bold text-pass-text"
+        >
+          Exercise complete. Every check passes.
+        </p>
         <template v-if="result.tips.length">
-          <h3>Tips</h3>
-          <ul class="tips">
+          <h3 class="mt-4 mb-1 text-sm font-bold text-heading">Tips</h3>
+          <ul class="m-0 list-disc ps-5 text-sm">
             <li v-for="tip in result.tips" :key="tip.message">{{ tip.message }}</li>
           </ul>
         </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import { useResizeObserver } from '@vueuse/core'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import type { Source } from '@/content/types'
@@ -12,8 +13,23 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ 'update:slide': [index: number] }>()
 
+const scroller = ref<HTMLElement | null>(null)
 const slideElement = ref<HTMLElement | null>(null)
 const slideBody = ref<HTMLElement | null>(null)
+
+/** True while the slide has more text below the visible part: the fade at the bottom shows it. */
+const moreBelow = ref(false)
+function measure(): void {
+  const el = scroller.value
+  moreBelow.value = el !== null && el.scrollHeight - el.scrollTop - el.clientHeight > 4
+}
+useResizeObserver(scroller, measure)
+useResizeObserver(slideElement, measure)
+watch(
+  () => props.slide,
+  () => nextTick(measure),
+  { flush: 'post' },
+)
 
 function go(index: number): void {
   if (index < 0 || index >= props.slides.length) return
@@ -96,31 +112,50 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <section class="theory" aria-labelledby="theory-heading">
+  <section
+    class="@container flex min-h-0 flex-1 basis-0 flex-col max-[1099px]:flex-none"
+    aria-labelledby="theory-heading"
+  >
     <h2 id="theory-heading" class="pane-head">Theory</h2>
-    <!-- The slide text is the only scrolling part, so the pager below stays in view. -->
-    <div class="slide-scroll" role="group" tabindex="0" aria-label="Lesson text">
+    <!-- The slide text is the only scrolling part, so the pager below stays in view. The fade says there is more. -->
+    <div class="relative flex min-h-0 flex-1 basis-0 flex-col max-[1099px]:flex-none">
       <div
-        ref="slideElement"
+        ref="scroller"
+        class="focus-ring-inset min-h-0 flex-1 overflow-auto p-4 max-[1099px]:flex-none max-[1099px]:overflow-visible"
         role="group"
-        tabindex="-1"
-        :aria-label="`Slide ${slide + 1} of ${slides.length}`"
+        tabindex="0"
+        aria-label="Lesson text"
+        @scroll.passive="measure"
       >
-        <!-- eslint-disable-next-line vue/no-v-html -- lesson content is trusted repo code -->
-        <div ref="slideBody" class="slide" v-html="slides[slide]" />
+        <div
+          ref="slideElement"
+          role="group"
+          tabindex="-1"
+          :aria-label="`Slide ${slide + 1} of ${slides.length}`"
+        >
+          <!-- eslint-disable-next-line vue/no-v-html -- lesson content is trusted repo code -->
+          <div ref="slideBody" class="slide" v-html="slides[slide]" />
+        </div>
+        <div v-if="sources.length" class="mt-4 pb-2">
+          <h3 class="mb-1 text-sm font-bold text-heading">Sources</h3>
+          <ul class="m-0 list-disc ps-5 text-sm">
+            <li v-for="source in sources" :key="source.url">
+              <a :href="source.url" target="_blank" rel="noopener noreferrer"
+                >{{ source.title }}<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </li>
+          </ul>
+        </div>
       </div>
-      <div v-if="sources.length" class="sources">
-        <h3>Sources</h3>
-        <ul>
-          <li v-for="source in sources" :key="source.url">
-            <a :href="source.url" target="_blank" rel="noopener noreferrer"
-              >{{ source.title }}<span class="visually-hidden"> (opens in a new tab)</span></a
-            >
-          </li>
-        </ul>
-      </div>
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-card to-transparent opacity-0 transition-opacity duration-(--duration) ease-standard data-[visible]:opacity-100"
+        :data-visible="moreBelow || undefined"
+        aria-hidden="true"
+      />
     </div>
-    <div class="slide-controls">
+    <div
+      class="slide-controls flex flex-none items-center justify-between gap-3 border-t border-border px-4 py-2"
+    >
       <Button
         variant="outline"
         class="@max-[300px]:w-8 @max-[300px]:px-0"
@@ -132,7 +167,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         <ChevronLeft aria-hidden="true" />
         <span class="@max-[300px]:sr-only">Previous</span>
       </Button>
-      <p class="position">{{ slide + 1 }} of {{ slides.length }}</p>
+      <p class="m-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+        {{ slide + 1 }} of {{ slides.length }}
+      </p>
       <Button
         variant="outline"
         class="@max-[300px]:w-8 @max-[300px]:px-0"

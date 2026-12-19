@@ -20,7 +20,7 @@
 ## 4. Component migration (one component per step, legacy rules deleted as each one moves)
 
 - [x] 4.1 `LessonNav` (rail, stops, sections, collapse) in Tailwind, phone rail rows kept. Verify: navigation tests pass; 412 px screenshot shows aligned rows.
-- [ ] 4.2 `TheoryPanel` and `ChecklistPanel` in Tailwind; check status uses Badge; the icon-only pager below 300 px moves to Tailwind `@container` variants. Verify: theory and checklist tests pass and a 300 px wide theory column shows the icon-only pager.
+- [x] 4.2 `TheoryPanel` and `ChecklistPanel` in Tailwind; check status uses Badge; the icon-only pager below 300 px moves to Tailwind `@container` variants. Verify: theory and checklist tests pass and a 300 px wide theory column shows the icon-only pager.
 - [ ] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
 - [ ] 4.4 `PreviewPanel`, `TranscriptPanel` (Step mode uses Toggle, Speaking uses Badge) and `TreePanel` (Collapsible). Verify: preview, step mode and tree tests pass; the pressed Step mode stays readable on touch emulation.
 - [ ] 4.5 `ExerciseWorkspace`, `LessonView`, `App` and `SplitHandle` styling in Tailwind, including the phone stacking rules as responsive utilities. Verify: layout and splitter tests pass; the 1440 px layout test still sees all five panels.
@@ -43,7 +43,7 @@
 
 - [ ] 8.1 F1: The splitters sit on top of real controls and steal their clicks. Verify: the fix described under F1 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.2 F2: The live preview gets the smallest slice of the right column. Verify: the fix described under F2 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.3 F3: The slide is cut off mid-line with no sign that it scrolls. Verify: the fix described under F3 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.3 F3: The slide is cut off mid-line with no sign that it scrolls. Verify: the fix described under F3 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.4 F4: The header changes height between lessons and parts, so every pane top jumps. Verify: the fix described under F4 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.5 F5: The phone header wraps into a misaligned stack (owner decided: apply). Verify: the fix described under F5 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.6 F6: The task comes last in the hierarchy: the most important instruction is the quietest text. Verify: the fix described under F6 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
@@ -66,7 +66,7 @@
 - [ ] 8.23 F23: Two duration tiers and no shared motion tokens. Verify: the fix described under F23 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.24 F24: Three button looks in one pane group. Verify: the fix described under F24 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.25 F25: Rail rows and labels are small and low in the hierarchy. Verify: the fix described under F25 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.26 F26: Check rows repeat "Not yet" and a Hint button per row. Verify: the fix described under F26 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.26 F26: Check rows repeat "Not yet" and a Hint button per row. Verify: the fix described under F26 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.27 F27: The accessibility tree has no hairline when closed and a different head height when open. Verify: the fix described under F27 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 
 ## 9. Finish

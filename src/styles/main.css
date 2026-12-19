@@ -359,6 +359,24 @@
   }
 }
 
+/* The same ring drawn inside, for scroll regions that a parent clips (slide text, check list) and the editor. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 3px solid var(--focus-ring, var(--ring));
+    outline-offset: -3px;
+  }
+}
+
+/* One header for every pane: 44 px, a 1 px line below, 16 px at the sides. */
+@utility pane-head {
+  @apply m-0 flex min-h-11 flex-none items-center justify-between gap-3 border-b border-border px-4 text-[0.9375rem] leading-[1.4] font-bold text-heading;
+
+  & h2 {
+    @apply m-0;
+    font: inherit;
+  }
+}
+
 @layer base {
   /* One rule for reduced motion: state changes stay, movement over time goes. */
   @media (prefers-reduced-motion: reduce) {
@@ -989,113 +1007,12 @@
     overflow: hidden;
   }
 
-  .theory {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* One header pattern for every pane: same height, padding, size, weight. */
-  .pane-head {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    min-height: 2.75rem;
-    margin: 0;
-    padding: 0 var(--s-4);
-    font-size: var(--fs-md);
-    font-weight: 700;
-    line-height: var(--lh-ui);
-    color: var(--heading);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .pane-head h2 {
-    margin: 0;
-    font: inherit;
-  }
-
-  .pane-body {
-    flex: 1 1 0;
-    min-height: 0;
-    padding: var(--s-1) var(--s-4) var(--s-4);
-    overflow: auto;
-  }
-
-  .checks-panel {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* The slide text is the only scrolling part; the pager below stays in view. */
-  .slide-scroll {
-    flex: 1 1 0;
-    min-height: 0;
-    padding: var(--s-4) var(--s-4) var(--s-3);
-    overflow: auto;
-  }
-
-  .hint-text code {
-    padding: 1px 3px;
-    white-space: nowrap;
-    font-weight: 500;
-    color: var(--heading);
-    background: var(--tint);
-    border-radius: var(--s-1);
-  }
-
-  .theory {
-    container-type: inline-size;
-  }
-
-  .slide-controls {
-    gap: var(--s-3);
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--s-2) var(--s-4);
-    border-top: 1px solid var(--line);
-  }
-
-  .position {
-    margin: 0;
-    white-space: nowrap;
-    font-size: var(--fs-sm);
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sources {
-    margin-top: var(--s-4);
-    padding-bottom: var(--s-2);
-  }
-
-  .sources h3 {
-    margin: 0 0 var(--s-1);
-    font-size: var(--fs-sm);
-    color: var(--heading);
-  }
-
-  .sources ul {
-    margin: 0;
-    padding-inline-start: var(--s-5);
-    font-size: var(--fs-sm);
-  }
-
   .pane-checks {
     display: flex;
     flex: 0 0 var(--checks);
     flex-direction: column;
     min-height: 0;
   }
-
-  /* Pane titles */
 
   /* Editor: toolbar, task header, code, then the actions, on one grey code surface. */
   .notice {
@@ -1441,122 +1358,6 @@
     margin-bottom: var(--s-2);
   }
 
-  /* Checks */
-  .summary {
-    margin: 0 0 var(--s-2);
-    font-weight: 700;
-    color: var(--heading);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .checks {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .checks li {
-    display: grid;
-    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--s-1) var(--s-3);
-    min-height: 3.125rem;
-    padding: var(--s-2) 0;
-    font-size: var(--fs-sm);
-    line-height: 1.4;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .checks li:last-child {
-    border-bottom: 0;
-  }
-
-  .checks .icon {
-    display: grid;
-    grid-row: 1;
-    grid-column: 1;
-    place-items: center;
-    width: 1.25rem;
-    height: 1.25rem;
-    border-radius: 50%;
-  }
-
-  .checks .passed .icon {
-    color: var(--primary-foreground);
-    background: var(--pass);
-  }
-
-  .checks .failing .icon {
-    color: var(--muted-foreground);
-    border: 2px solid var(--control-border);
-  }
-
-  .checks .failing .icon svg {
-    display: none;
-  }
-
-  .checks .check-label {
-    grid-column: 2;
-  }
-
-  .check-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .checks .status {
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .checks .passed .status {
-    color: var(--pass-text);
-  }
-
-  .checks .failing .status {
-    color: var(--muted-foreground);
-  }
-
-  .hint-text {
-    grid-column: 2 / 4;
-    padding: var(--s-2);
-    background: var(--surface-2);
-    border-radius: var(--radius-sm);
-  }
-
-  .hint-text p {
-    margin: 0;
-  }
-
-  .complete {
-    margin: var(--s-2) 0 0;
-    padding: var(--s-2) var(--s-3);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--pass-text);
-    background: var(--pass-tint);
-    border-radius: var(--radius-sm);
-  }
-
-  .checks-panel h3 {
-    margin: var(--s-4) 0 var(--s-1);
-    font-size: var(--fs-sm);
-    color: var(--heading);
-  }
-
-  .tips {
-    margin: 0;
-    padding-inline-start: var(--s-5);
-    font-size: var(--fs-sm);
-  }
-
   .tree {
     margin: 0;
     padding: 0;
@@ -1700,12 +1501,6 @@
       overflow: visible;
     }
 
-    .theory,
-    .slide-scroll {
-      flex: none;
-      overflow: visible;
-    }
-
     .pane-editor {
       flex: none;
       min-height: 24rem;
@@ -1730,14 +1525,8 @@
       flex: none;
     }
 
-    /* Desktop panes share the column height (flex basis 0); stacked, they
-       would shrink to nothing, so each list takes its content height. */
-    .checks-panel,
-    .pane-checks .pane-body {
-      flex: none;
-      overflow: visible;
-    }
-
+    /* Desktop panes share the column height (flex basis 0); stacked, they would shrink to nothing,
+       so each list takes its content height (the slide and check panels do it with max-[1099px]: utilities). */
     .transcript {
       flex: none;
       max-height: 22rem;
