@@ -1620,6 +1620,12 @@ button.primary:hover {
 .solution-dialog::backdrop {
   background: rgb(10 11 13 / 0.65);
 }
+  overscroll-behavior: contain;
+}
+
+/* A modal dialog makes the page inert but not still: stop it scrolling too. */
+html:has(dialog[open]) {
+  overflow: hidden;
 
 .solution-dialog h2 {
   margin-top: 0;
