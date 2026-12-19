@@ -11,7 +11,7 @@ export { default as Button } from './Button.vue'
  * Hover sits behind `enabled:`, and Tailwind only applies it where a pointer can hover.
  */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm border text-sm leading-[1.4] font-semibold whitespace-nowrap transition-[color,background-color,border-color,translate] duration-(--duration-fast) ease-standard outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring enabled:active:translate-y-px disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm border text-sm leading-[1.4] font-semibold whitespace-nowrap transition-[color,background-color,border-color,translate] duration-(--duration-fast) ease-standard focus-ring enabled:active:translate-y-px disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

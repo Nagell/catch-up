@@ -19,7 +19,7 @@
 
 ## 4. Component migration (one component per step, legacy rules deleted as each one moves)
 
-- [ ] 4.1 `LessonNav` (rail, stops, sections, collapse) in Tailwind, phone rail rows kept. Verify: navigation tests pass; 412 px screenshot shows aligned rows.
+- [x] 4.1 `LessonNav` (rail, stops, sections, collapse) in Tailwind, phone rail rows kept. Verify: navigation tests pass; 412 px screenshot shows aligned rows.
 - [ ] 4.2 `TheoryPanel` and `ChecklistPanel` in Tailwind; check status uses Badge; the icon-only pager below 300 px moves to Tailwind `@container` variants. Verify: theory and checklist tests pass and a 300 px wide theory column shows the icon-only pager.
 - [ ] 4.3 `CodeEditor`: HTML/JS switch uses Tabs, all `.cm-*` rules move into `EditorView.theme()`, task block and the measuring-line clip kept. Verify: editor tests pass; line numbers align with code at 412 px and 1440 px.
 - [ ] 4.4 `PreviewPanel`, `TranscriptPanel` (Step mode uses Toggle, Speaking uses Badge) and `TreePanel` (Collapsible). Verify: preview, step mode and tree tests pass; the pressed Step mode stays readable on touch emulation.
@@ -65,7 +65,7 @@
 - [ ] 8.22 F22: Step mode shifts the guide's content down with no reserved space. Verify: the fix described under F22 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.23 F23: Two duration tiers and no shared motion tokens. Verify: the fix described under F23 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.24 F24: Three button looks in one pane group. Verify: the fix described under F24 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.25 F25: Rail rows and labels are small and low in the hierarchy. Verify: the fix described under F25 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.25 F25: Rail rows and labels are small and low in the hierarchy. Verify: the fix described under F25 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.26 F26: Check rows repeat "Not yet" and a Hint button per row. Verify: the fix described under F26 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.27 F27: The accessibility tree has no hairline when closed and a different head height when open. Verify: the fix described under F27 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 

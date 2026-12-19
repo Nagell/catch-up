@@ -54,6 +54,13 @@ function isCurrent(course: Course, lesson: Lesson): boolean {
   return route.params.course === course.id && route.params.lesson === lesson.id
 }
 
+/** Disc colours: orange where you are, white once done, outlined otherwise. */
+function discClass(course: Course, lesson: Lesson): string {
+  if (isCurrent(course, lesson)) return 'border-orange bg-orange text-on-orange'
+  if (isDone(course, lesson)) return 'border-white bg-white text-rail-bg'
+  return 'border-rail-line text-rail-text'
+}
+
 function stopsDone(course: Course): number {
   return course.lessons.filter((lesson) => isDone(course, lesson)).length
 }
@@ -75,13 +82,23 @@ function toggle(): void {
 </script>
 
 <template>
-  <div class="rail" :class="{ collapsed }">
-    <header class="rail-head">
-      <p class="app-title">ARIA training</p>
+  <!-- data-collapsed drives the variants below; the phone rules (under 1100 px) restack the collapsed rail into rows. -->
+  <div
+    class="group/rail row-start-2 col-start-1 flex min-h-0 w-58 flex-col overflow-y-auto bg-rail-bg px-2 py-3 text-rail-text [--focus-ring:white] data-[collapsed]:w-15 data-[collapsed]:items-center data-[collapsed]:px-1 max-[1099px]:w-auto max-[1099px]:items-stretch max-[1099px]:overflow-visible max-[1099px]:data-[collapsed]:w-auto"
+    :data-collapsed="collapsed || undefined"
+  >
+    <header
+      class="flex w-full items-center justify-between gap-2 pr-1 pb-3 pl-2 group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-0 group-data-[collapsed]/rail:pb-2 max-[1099px]:group-data-[collapsed]/rail:justify-between max-[1099px]:group-data-[collapsed]/rail:pr-1 max-[1099px]:group-data-[collapsed]/rail:pl-2"
+    >
+      <p
+        class="m-0 text-lg font-extrabold text-white group-data-[collapsed]/rail:sr-only max-[1099px]:group-data-[collapsed]/rail:not-sr-only"
+      >
+        ARIA training
+      </p>
       <Button
         variant="ghost"
         size="icon"
-        class="text-rail-text focus-visible:outline-white enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
+        class="text-rail-text enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
         aria-controls="lesson-list"
         :aria-expanded="!collapsed"
         aria-label="Lesson titles"
@@ -91,20 +108,38 @@ function toggle(): void {
         <PanelLeftClose v-else class="size-5" aria-hidden="true" />
       </Button>
     </header>
-    <nav id="lesson-list" class="lesson-nav" aria-label="Lessons">
+    <nav id="lesson-list" class="lesson-nav w-full" aria-label="Lessons">
       <div v-for="course in courses" :key="course.id" class="course">
-        <h2>{{ course.title }}</h2>
-        <p class="course-progress">
-          <span class="full"
+        <h2 class="mx-2 text-[0.9375rem] font-bold text-white group-data-[collapsed]/rail:sr-only">
+          {{ course.title }}
+        </h2>
+        <p
+          class="mx-2 mb-2 text-sm text-rail-muted tabular-nums group-data-[collapsed]/rail:mx-0 group-data-[collapsed]/rail:mb-1 group-data-[collapsed]/rail:text-center max-[1099px]:group-data-[collapsed]/rail:ps-2 max-[1099px]:group-data-[collapsed]/rail:text-start"
+        >
+          <span class="group-data-[collapsed]/rail:sr-only"
             >{{ stopsDone(course) }} of {{ course.lessons.length }} stops done</span
           >
-          <span class="compact" aria-hidden="true"
-            >{{ stopsDone(course) }}/{{ course.lessons.length }}</span
+          <span
+            class="hidden text-xs font-bold text-rail-text group-data-[collapsed]/rail:inline"
+            aria-hidden="true"
+            >{{ stopsDone(course) }}/{{ course.lessons.length }}
+            <span class="block font-medium text-rail-muted max-[1099px]:inline">done</span></span
           >
         </p>
-        <div v-for="(group, g) in groupsOf(course)" :key="g" class="group">
-          <h3 v-if="group.title" class="section">{{ group.title }}</h3>
-          <ol>
+        <div
+          v-for="(group, g) in groupsOf(course)"
+          :key="g"
+          class="group-data-[collapsed]/rail:not-first-of-type:mt-2 group-data-[collapsed]/rail:not-first-of-type:border-t group-data-[collapsed]/rail:not-first-of-type:border-rail-rule group-data-[collapsed]/rail:not-first-of-type:pt-2 max-[1099px]:group-data-[collapsed]/rail:grid max-[1099px]:group-data-[collapsed]/rail:grid-cols-[4.25rem_minmax(0,1fr)] max-[1099px]:group-data-[collapsed]/rail:items-center max-[1099px]:group-data-[collapsed]/rail:gap-x-2 max-[1099px]:group-data-[collapsed]/rail:gap-y-1 max-[1099px]:group-data-[collapsed]/rail:ps-2 max-[1099px]:group-data-[collapsed]/rail:not-first-of-type:mt-0 max-[1099px]:group-data-[collapsed]/rail:not-first-of-type:border-t-0 max-[1099px]:group-data-[collapsed]/rail:not-first-of-type:pt-0"
+        >
+          <h3
+            v-if="group.title"
+            class="mx-2 mt-3 mb-1 text-sm font-bold text-rail-muted group-data-[collapsed]/rail:m-0 group-data-[collapsed]/rail:mb-0.5 group-data-[collapsed]/rail:overflow-hidden group-data-[collapsed]/rail:text-center group-data-[collapsed]/rail:text-xs group-data-[collapsed]/rail:text-ellipsis group-data-[collapsed]/rail:whitespace-nowrap max-[1099px]:group-data-[collapsed]/rail:m-0 max-[1099px]:group-data-[collapsed]/rail:text-start"
+          >
+            {{ group.title }}
+          </h3>
+          <ol
+            class="m-0 flex list-none flex-col gap-px p-0 max-[1099px]:group-data-[collapsed]/rail:col-start-2 max-[1099px]:group-data-[collapsed]/rail:min-w-0 max-[1099px]:group-data-[collapsed]/rail:flex-row max-[1099px]:group-data-[collapsed]/rail:flex-nowrap max-[1099px]:group-data-[collapsed]/rail:overflow-x-auto max-[1099px]:group-data-[collapsed]/rail:p-[3px] max-[1099px]:group-data-[collapsed]/rail:[scrollbar-width:thin]"
+          >
             <li v-for="stop in group.stops" :key="stop.lesson.id">
               <RouterLink
                 v-slot="{ href, navigate }"
@@ -115,18 +150,25 @@ function toggle(): void {
                   :href="href"
                   :title="collapsed ? stop.lesson.title : undefined"
                   :aria-current="isCurrent(course, stop.lesson) ? 'page' : undefined"
-                  :class="{ done: isDone(course, stop.lesson) }"
+                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-black/35 aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-white aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-1.5 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-orange"
                   @click="navigate"
                 >
-                  <span class="disc" :data-number="stop.number" aria-hidden="true">
+                  <span
+                    class="inline-grid size-6 flex-none place-items-center rounded-full border-2 text-xs font-bold tabular-nums transition-colors duration-(--duration) ease-standard empty:before:content-[attr(data-number)]"
+                    :class="discClass(course, stop.lesson)"
+                    :data-number="stop.number"
+                    aria-hidden="true"
+                  >
                     <Check v-if="isDone(course, stop.lesson)" :size="14" :stroke-width="3" />
                   </span>
-                  <span class="lesson-number">{{ stop.number }}.</span>{{ ' ' }}
-                  <span class="lesson-title">{{ stop.lesson.title }}</span>{{ ' ' }}
+                  <span class="lesson-number sr-only">{{ stop.number }}.</span>{{ ' ' }}
+                  <span class="lesson-title group-data-[collapsed]/rail:sr-only">{{
+                    stop.lesson.title
+                  }}</span>{{ ' ' }}
                   <span
                     v-if="doneText(course, stop.lesson)"
-                    class="done-mark"
-                    :class="{ complete: isDone(course, stop.lesson) }"
+                    class="ms-auto text-xs font-medium whitespace-nowrap text-rail-muted tabular-nums group-data-[collapsed]/rail:sr-only"
+                    :class="{ 'sr-only': isDone(course, stop.lesson) }"
                   >
                     {{ doneText(course, stop.lesson) }}
                   </span>
