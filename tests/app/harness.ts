@@ -117,4 +117,9 @@ export function announcement(host: HTMLElement): string {
   return host.querySelector('[data-testid="check-announcement"]')?.textContent?.trim() ?? ''
 }
 
+/** Wait until every CSS transition and animation on the page has finished (e.g. a dialog fading in). */
+export async function settled(): Promise<void> {
+  await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined)))
+}
+
 export const LONG = { timeout: 10_000 }

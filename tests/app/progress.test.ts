@@ -182,8 +182,8 @@ describe('stale starter', () => {
     mounted = await mountApp({ path: '/demo/buttons', storage })
     expect(editorView(mounted.host).state.doc.toString()).toBe('<p>old work</p>')
     await expect.element(page.getByRole('group', { name: 'Lesson updated' })).toBeVisible()
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     await page.getByRole('button', { name: 'Reset to the new starter' }).click()
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Reset' }).click()
     expect(editorView(mounted.host).state.doc.toString()).toContain('class="b"')
     await expect
       .element(page.getByRole('group', { name: 'Lesson updated' }))

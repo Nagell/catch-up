@@ -1,7 +1,7 @@
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { cdp, page } from 'vitest/browser'
-import { editorView, LONG, mountApp, typeCode } from './harness'
+import { editorView, LONG, mountApp, settled, typeCode } from './harness'
 import type { MountedApp } from './harness'
 
 let mounted: MountedApp | undefined
@@ -71,10 +71,14 @@ describe.each(['light', 'dark'] as const)('app accessibility, %s scheme', (schem
   test('the solution dialog has no axe violations', async () => {
     await setScheme(scheme)
     mounted = await mountApp({ path: '/demo/buttons' })
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     await page.getByRole('button', { name: 'Show solution' }).click()
+    await expect.element(page.getByRole('alertdialog')).toBeVisible()
+    await settled()
+    expect(await violationsIn(document.body)).toEqual([])
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Show solution' }).click()
     await expect.element(page.getByRole('dialog')).toBeVisible()
-    expect(await violationsIn(mounted.host)).toEqual([])
+    await settled()
+    expect(await violationsIn(document.body)).toEqual([])
   })
 
   test('safe mode and the stale notice have no axe violations', async () => {

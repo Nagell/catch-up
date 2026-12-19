@@ -9,6 +9,7 @@ import { exerciseKey } from '@/progress'
 import type { CheckProgress } from '@/views/progress-types'
 import ChecklistPanel from './ChecklistPanel.vue'
 import CodeEditor from './CodeEditor.vue'
+import ConfirmDialog from './ConfirmDialog.vue'
 import PreviewPanel from './PreviewPanel.vue'
 import SolutionDialog from './SolutionDialog.vue'
 import TranscriptPanel from './TranscriptPanel.vue'
@@ -143,18 +144,13 @@ const vars = computed(() => ({
 const solutionOpen = ref(false)
 const solutionButton = ref<InstanceType<typeof Button> | null>(null)
 
-function showSolution(): void {
-  if (window.confirm('Show the solution? Your own code stays as it is.')) solutionOpen.value = true
-}
-
-function closeSolution(): void {
-  solutionOpen.value = false
+/** The solution dialog is not opened by a trigger, so it hands focus back to Show solution itself. */
+function focusSolutionButton(): void {
   const opener = solutionButton.value?.$el as HTMLElement | undefined
   opener?.focus()
 }
 
 async function reset(): Promise<void> {
-  if (!window.confirm('Reset to the starter code? Your changes to this exercise are lost.')) return
   code.value = { ...props.exercise.starter }
   progress.resetCode(key, code.value, starterHash)
   await nextTick()
@@ -224,18 +220,39 @@ async function reset(): Promise<void> {
             This exercise changed after you saved your code. Your saved code is shown. To start from
             the new starter, reset it.
           </p>
-          <Button variant="outline" @click="reset">Reset to the new starter</Button>
+          <ConfirmDialog
+            title="Reset to the new starter?"
+            description="Your saved code for this exercise is replaced with the new starter code."
+            confirm-label="Reset"
+            @confirm="reset"
+          >
+            <Button variant="outline">Reset to the new starter</Button>
+          </ConfirmDialog>
         </div>
         <CodeEditor v-model="code" :has-js="hasJs" :task="task">
           <div class="flex flex-wrap gap-2">
-            <Button ref="solutionButton" variant="outline" @click="showSolution">
-              <Eye aria-hidden="true" />
-              Show solution
-            </Button>
-            <Button variant="outline" @click="reset">
-              <RotateCcw aria-hidden="true" />
-              Reset
-            </Button>
+            <ConfirmDialog
+              title="Show the solution?"
+              description="You see it next to your code. Your own code stays as it is."
+              confirm-label="Show solution"
+              @confirm="solutionOpen = true"
+            >
+              <Button ref="solutionButton" variant="outline">
+                <Eye aria-hidden="true" />
+                Show solution
+              </Button>
+            </ConfirmDialog>
+            <ConfirmDialog
+              title="Reset to the starter code?"
+              description="Your changes to this exercise are lost."
+              confirm-label="Reset"
+              @confirm="reset"
+            >
+              <Button variant="outline">
+                <RotateCcw aria-hidden="true" />
+                Reset
+              </Button>
+            </ConfirmDialog>
           </div>
         </CodeEditor>
       </div>
@@ -319,7 +336,8 @@ async function reset(): Promise<void> {
       :learner="code"
       :solution="exercise.solution"
       :has-js="hasJs"
-      @close="closeSolution"
+      @close="solutionOpen = false"
+      @closed="focusSolutionButton"
     />
   </div>
 </template>

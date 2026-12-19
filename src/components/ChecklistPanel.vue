@@ -54,7 +54,7 @@ function hintId(check: CheckOutcome): string {
               :class="
                 check.passed
                   ? 'bg-pass text-primary-foreground'
-                  : 'border-2 border-input text-muted-foreground'
+                  : 'border border-input text-muted-foreground'
               "
               aria-hidden="true"
             >

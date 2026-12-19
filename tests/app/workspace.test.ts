@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from 'vitest'
-import { page } from 'vitest/browser'
+import { cdp, page } from 'vitest/browser'
 import {
   announcement,
   demoCourses,
@@ -408,14 +408,27 @@ describe('step mode', () => {
 describe('solution and reset', () => {
   const STARTER = demoCourses()[0]!.lessons[0]!.exercises[0]!.starter.html
 
-  test('Show solution confirms, shows a diff, and leaves the code unchanged', async () => {
+  /** The confirmation that a Show solution or Reset press opens. */
+  const confirmation = (name: string) => page.getByRole('alertdialog', { name })
+  const solutionDialog = () =>
+    page.getByRole('dialog', { name: 'Solution compared with your code' })
+  const showSolution = () => page.getByRole('button', { name: 'Show solution' })
+  const reset = () => page.getByRole('button', { name: 'Reset', exact: true })
+
+  async function pressEscape(): Promise<void> {
+    const { userEvent } = await import('vitest/browser')
+    await userEvent.keyboard('{Escape}')
+  }
+
+  test('Show solution asks first, then shows a diff and leaves the code unchanged', async () => {
     const app = await openButtons()
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     await typeCode(app.host, '<div>Mine</div>')
-    const opener = page.getByRole('button', { name: 'Show solution' })
-    await opener.click()
-    expect(confirm).toHaveBeenCalledOnce()
-    const dialog = page.getByRole('dialog', { name: 'Solution compared with your code' })
+    await showSolution().click()
+    const question = confirmation('Show the solution?')
+    await expect.element(question).toBeVisible()
+    await expect.element(solutionDialog()).not.toBeInTheDocument()
+    await question.getByRole('button', { name: 'Show solution' }).click()
+    const dialog = solutionDialog()
     await expect.element(dialog).toBeVisible()
     await expect.element(dialog.getByText('added: ', { exact: false }).first()).toBeInTheDocument()
     await expect
@@ -425,46 +438,135 @@ describe('solution and reset', () => {
     expect(editorView(app.host).state.doc.toString()).toBe('<div>Mine</div>')
     await dialog.getByRole('button', { name: 'Close' }).click()
     await expect.element(dialog).not.toBeInTheDocument()
-    await expect.element(opener).toHaveFocus()
+    await expect.element(showSolution()).toHaveFocus()
     expect(editorView(app.host).state.doc.toString()).toBe('<div>Mine</div>')
   })
 
-  test('cancelling the confirmation shows no solution', async () => {
+  test('the question has a title, one sentence and Cancel, and Cancel shows no solution', async () => {
     await openButtons()
-    vi.spyOn(window, 'confirm').mockReturnValue(false)
-    await page.getByRole('button', { name: 'Show solution' }).click()
+    await showSolution().click()
+    const question = confirmation('Show the solution?')
+    await expect.element(question).toBeVisible()
+    await expect.element(question.getByText(/Your own code stays as it is/)).toBeVisible()
+    await question.getByRole('button', { name: 'Cancel' }).click()
+    await expect.element(question).not.toBeInTheDocument()
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+    await expect.element(showSolution()).toHaveFocus()
   })
 
-  test('Escape closes the dialog and focus returns to Show solution', async () => {
+  test('Escape cancels the question and focus returns to Show solution', async () => {
     await openButtons()
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
-    await page.getByRole('button', { name: 'Show solution' }).click()
-    await expect.element(page.getByRole('dialog')).toBeVisible()
-    const { userEvent } = await import('vitest/browser')
-    await userEvent.keyboard('{Escape}')
+    await showSolution().click()
+    await expect.element(confirmation('Show the solution?')).toBeVisible()
+    await pressEscape()
+    await expect.element(confirmation('Show the solution?')).not.toBeInTheDocument()
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
-    await expect.element(page.getByRole('button', { name: 'Show solution' })).toHaveFocus()
+    await expect.element(showSolution()).toHaveFocus()
   })
 
-  test('Reset restores the starter after confirming and the panels update', async () => {
+  test('Escape closes the solution and focus returns to Show solution', async () => {
+    await openButtons()
+    await showSolution().click()
+    await confirmation('Show the solution?').getByRole('button', { name: 'Show solution' }).click()
+    await expect.element(solutionDialog()).toBeVisible()
+    await pressEscape()
+    await expect.element(solutionDialog()).not.toBeInTheDocument()
+    await expect.element(showSolution()).toHaveFocus()
+  })
+
+  test('Reset asks first, then restores the starter and the panels update', async () => {
     const app = await openButtons()
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     await typeCode(app.host, FIXED)
     await expect
       .poll(() => announcement(app.host), LONG)
       .toBe('All checks pass — exercise complete')
-    await page.getByRole('button', { name: 'Reset', exact: true }).click()
-    expect(confirm).toHaveBeenCalledOnce()
+    await reset().click()
+    const question = confirmation('Reset to the starter code?')
+    await expect.element(question).toBeVisible()
+    expect(editorView(app.host).state.doc.toString()).toBe(FIXED)
+    await question.getByRole('button', { name: 'Reset' }).click()
+    await expect.element(question).not.toBeInTheDocument()
     expect(editorView(app.host).state.doc.toString()).toBe(STARTER)
     await expect.poll(() => announcement(app.host), LONG).toBe('0 of 2 checks pass')
+    await expect.element(reset()).toHaveFocus()
   })
 
-  test('cancelling Reset keeps the code', async () => {
+  test('cancelling Reset keeps the code and focus returns to Reset', async () => {
     const app = await openButtons()
-    vi.spyOn(window, 'confirm').mockReturnValue(false)
     await typeCode(app.host, '<p>Mine</p>')
-    await page.getByRole('button', { name: 'Reset', exact: true }).click()
+    await reset().click()
+    const question = confirmation('Reset to the starter code?')
+    await question.getByRole('button', { name: 'Cancel' }).click()
+    await expect.element(question).not.toBeInTheDocument()
     expect(editorView(app.host).state.doc.toString()).toBe('<p>Mine</p>')
+    await expect.element(reset()).toHaveFocus()
+  })
+
+  test('Escape cancels Reset and focus returns to Reset', async () => {
+    const app = await openButtons()
+    await typeCode(app.host, '<p>Mine</p>')
+    await reset().click()
+    await expect.element(confirmation('Reset to the starter code?')).toBeVisible()
+    await pressEscape()
+    await expect.element(confirmation('Reset to the starter code?')).not.toBeInTheDocument()
+    expect(editorView(app.host).state.doc.toString()).toBe('<p>Mine</p>')
+    await expect.element(reset()).toHaveFocus()
+  })
+
+  test('no browser confirm() is used', async () => {
+    await openButtons()
+    const confirm = vi.spyOn(window, 'confirm')
+    await showSolution().click()
+    await confirmation('Show the solution?').getByRole('button', { name: 'Cancel' }).click()
+    await reset().click()
+    await confirmation('Reset to the starter code?').getByRole('button', { name: 'Cancel' }).click()
+    expect(confirm).not.toHaveBeenCalled()
+  })
+})
+
+describe('page behind an open dialog', () => {
+  afterEach(() => page.viewport(414, 896))
+
+  /** A real mouse-wheel event over the page, the way a learner scrolls (scrollTo() ignores overflow: hidden). */
+  async function wheelUp(): Promise<void> {
+    await cdp().send('Input.dispatchMouseEvent', {
+      type: 'mouseWheel',
+      x: 100,
+      y: 100,
+      deltaX: 0,
+      deltaY: -200,
+    })
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
+
+  test('the page does not scroll while a dialog is open and stays where it was after', async () => {
+    await page.viewport(412, 800)
+    await openButtons()
+    window.scrollTo(0, 300)
+    await expect.poll(() => window.scrollY).toBeGreaterThan(100)
+    // Control: without a dialog the same wheel event does scroll the page.
+    await wheelUp()
+    expect(window.scrollY).toBeLessThan(300)
+    window.scrollTo(0, 300)
+    await expect.poll(() => window.scrollY).toBe(300)
+    const before = window.scrollY
+    await page.getByRole('button', { name: 'Show solution' }).click()
+    const question = page.getByRole('alertdialog', { name: 'Show the solution?' })
+    await expect.element(question).toBeVisible()
+    expect(getComputedStyle(document.body).overflow).toBe('hidden')
+    await wheelUp()
+    expect(window.scrollY).toBe(before)
+    await question.getByRole('button', { name: 'Show solution' }).click()
+    await expect
+      .element(page.getByRole('dialog', { name: 'Solution compared with your code' }))
+      .toBeVisible()
+    await wheelUp()
+    expect(window.scrollY).toBe(before)
+    await page.getByRole('button', { name: 'Close' }).click()
+    await expect
+      .element(page.getByRole('dialog', { name: 'Solution compared with your code' }))
+      .not.toBeInTheDocument()
+    expect(getComputedStyle(document.body).overflow).not.toBe('hidden')
+    expect(window.scrollY).toBe(before)
   })
 })

@@ -28,7 +28,7 @@
 
 ## 5. Confirmation dialogs
 
-- [ ] 5.1 Replace `window.confirm` for Show solution and Reset with AlertDialog (Cancel, Escape and confirm; focus returns to the opener), and move the solution diff into the shadcn Dialog. Update the `window.confirm` stubs in `tests/app/workspace.test.ts` and `tests/app/app.a11y.test.ts`. Verify: the updated tests cover confirm and cancel for both actions, focus return, and the page staying still behind an open dialog.
+- [x] 5.1 Replace `window.confirm` for Show solution and Reset with AlertDialog (Cancel, Escape and confirm; focus returns to the opener), and move the solution diff into the shadcn Dialog. Update the `window.confirm` stubs in `tests/app/workspace.test.ts` and `tests/app/app.a11y.test.ts`. Verify: the updated tests cover confirm and cancel for both actions, focus return, and the page staying still behind an open dialog.
 
 ## 6. Theme switch
 
@@ -51,9 +51,9 @@
 - [x] 8.8 F8: The preview content is inset 8 px while every other pane uses 16 px. Verify: the fix described under F8 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.9 F9: Control heights run through five sizes. Verify: the fix described under F9 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [ ] 8.10 F10: Bars and headers do not share one height and border. Verify: the fix described under F10 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.11 F11: The dialog and its diff use their own padding. Verify: the fix described under F11 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.11 F11: The dialog and its diff use their own padding. Verify: the fix described under F11 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.12 F12: Six radius values and two corner idioms in one screen. Verify: the fix described under F12 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
-- [ ] 8.13 F13: Four border weights and two line colours. Verify: the fix described under F13 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
+- [x] 8.13 F13: Four border weights and two line colours. Verify: the fix described under F13 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.14 F14: Three idioms for "which one is selected". Verify: the fix described under F14 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.15 F15: Splitter grips are drawn as white pills on every hairline (owner decided: apply). Verify: the fix described under F15 in `critique.md`, shown in a screenshot at the width and scheme where it was found.
 - [x] 8.16 F16: There is no pressed (`:active`) state anywhere. Verify: the fix described under F16 in `critique.md`, shown in a screenshot at the width and scheme where it was found.

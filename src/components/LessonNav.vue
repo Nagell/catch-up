@@ -154,7 +154,7 @@ function toggle(): void {
                   @click="navigate"
                 >
                   <span
-                    class="inline-grid size-6 flex-none place-items-center rounded-full border-2 text-xs font-bold tabular-nums transition-colors duration-(--duration) ease-standard empty:before:content-[attr(data-number)]"
+                    class="inline-grid size-6 flex-none place-items-center rounded-full border text-xs font-bold tabular-nums transition-colors duration-(--duration) ease-standard empty:before:content-[attr(data-number)]"
                     :class="discClass(course, stop.lesson)"
                     :data-number="stop.number"
                     aria-hidden="true"

@@ -98,7 +98,7 @@ watch(
       <li
         v-for="(phrase, index) in rows"
         :key="index"
-        class="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-1 font-mono text-code leading-normal outline-[1.5px] -outline-offset-[1.5px] outline-transparent transition-[background-color,outline-color,color] duration-(--duration) ease-standard [counter-increment:line] before:font-sans before:text-muted-foreground before:tabular-nums before:content-[counter(line)] aria-[current=true]:bg-orange-tint aria-[current=true]:font-medium aria-[current=true]:text-orange-tint-text aria-[current=true]:outline-orange aria-[current=true]:before:text-orange-tint-text"
+        class="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-1 font-mono text-code leading-normal outline-1 -outline-offset-1 outline-transparent transition-[background-color,outline-color,color] duration-(--duration) ease-standard [counter-increment:line] before:font-sans before:text-muted-foreground before:tabular-nums before:content-[counter(line)] aria-[current=true]:bg-orange-tint aria-[current=true]:font-medium aria-[current=true]:text-orange-tint-text aria-[current=true]:outline-orange aria-[current=true]:before:text-orange-tint-text"
         :aria-current="isSpeaking(index) ? 'true' : undefined"
       >
         <span>{{ phrase }}</span>
