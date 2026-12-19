@@ -51,6 +51,315 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/*
+ * Colour tokens. shadcn names first, then our own. Light in :root, dark in .dark.
+ * The app has no theme switch yet, so dark also follows the OS through the media query below.
+ * Task 6.1 deletes that media block when the switch lands.
+ */
+:root {
+  --background: #f2f2f0;
+  --foreground: #1f2124;
+  --card: #ffffff;
+  --card-foreground: #1f2124;
+  --popover: #ffffff;
+  --popover-foreground: #1f2124;
+  --primary: #2b2e33;
+  --primary-foreground: #ffffff;
+  --primary-hover: #40444b;
+  --secondary: #ececea;
+  --secondary-foreground: #1f2124;
+  --muted: #f6f6f5;
+  --muted-foreground: #5a5e65;
+  --accent: #ececea;
+  --accent-foreground: #1f2124;
+  --destructive: #a01616;
+  --border: #dcdcd9;
+  --input: #6e7279;
+  --ring: #17181b;
+
+  --heading: #17181b;
+  --link: #1f2124;
+  --orange: #f28c28;
+  --on-orange: #1f2124;
+  --orange-tint: #fdebd3;
+  --orange-tint-text: #2a1a05;
+  --pass: #2e7d32;
+  --pass-tint: #e6f2e6;
+  --pass-text: #1f6a24;
+  --done-disc: #2b2e33;
+  --on-done-disc: #ffffff;
+  --banner-bg: #fff4d6;
+  --banner-text: #4a3200;
+  --banner-line: #e3c670;
+  --added-bg: #dafbe1;
+  --added-text: #0b3d1a;
+  --removed-bg: #ffebe9;
+  --removed-text: #6e1212;
+  --selection: #f8d9b0;
+  --scroll-thumb: #b0b3b8;
+  --rail-bg: #26282c;
+  --rail-hover: #34373c;
+  --rail-current: #17181b;
+  --rail-text: #e8e9eb;
+  --rail-muted: #b6bac0;
+  --rail-line: #8e939b;
+  --rail-rule: #3d4046;
+  --bar-bg: #2b2e33;
+  --bar-text: #ffffff;
+  --bar-button: #ffffff;
+  --bar-button-text: #1f2124;
+  --bar-button-on: var(--orange);
+  --code-bg: #f8f8f7;
+  --code-head: #efefed;
+  --code-rule: #dededa;
+  --code-line: #f0f0ed;
+  --code-gutter-bg: #f2f2f0;
+  --code-text: #1f2124;
+  --code-gutter: #666a71;
+  --code-caret: #17181b;
+  --code-selection: #f6d7ae;
+  --syn-tag: #1a5c8f;
+  --syn-attr: #8f4500;
+  --syn-string: #6b3fa0;
+  --syn-punct: #5f636a;
+  --syn-invalid: #a01616;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0e0f11;
+  --foreground: #e8e9eb;
+  --card: #151619;
+  --card-foreground: #e8e9eb;
+  --popover: #151619;
+  --popover-foreground: #e8e9eb;
+  --primary: #e8e9eb;
+  --primary-foreground: #16171a;
+  --primary-hover: #ffffff;
+  --secondary: #2a2d33;
+  --secondary-foreground: #e8e9eb;
+  --muted: #1b1d21;
+  --muted-foreground: #a3a8b0;
+  --accent: #2a2d33;
+  --accent-foreground: #e8e9eb;
+  --destructive: #ff9b9b;
+  --border: #31343a;
+  --input: #7d838c;
+  --ring: #ffffff;
+
+  --heading: #f3f4f5;
+  --link: #e8e9eb;
+  --on-orange: #16171a;
+  --orange-tint: #4a3212;
+  --orange-tint-text: #ffe9cc;
+  --pass: #6fd078;
+  --pass-tint: #14402a;
+  --pass-text: #8fe09a;
+  --done-disc: #e8e9eb;
+  --on-done-disc: #16171a;
+  --banner-bg: #3a2d08;
+  --banner-text: #ffe8a8;
+  --banner-line: #6b5414;
+  --added-bg: #12361f;
+  --added-text: #c8f5d3;
+  --removed-bg: #4a1a1a;
+  --removed-text: #ffd7d5;
+  --selection: #5a4020;
+  --scroll-thumb: #4a4e55;
+  --rail-bg: #0a0b0c;
+  --rail-hover: #1d1f23;
+  --rail-current: #1b1d21;
+  --rail-text: #dcdee1;
+  --rail-muted: #a3a8b0;
+  --rail-line: #7d838c;
+  --rail-rule: #25272b;
+  --bar-bg: #2a2d33;
+  --bar-text: #f3f4f5;
+  --bar-button: #e8e9eb;
+  --bar-button-text: #16171a;
+  --code-bg: #1c1d22;
+  --code-head: #25272c;
+  --code-rule: #33363c;
+  --code-line: #24262b;
+  --code-gutter-bg: #18191d;
+  --code-text: #e8e9eb;
+  --code-gutter: #9096a0;
+  --code-caret: #f28c28;
+  --code-selection: #4a3a22;
+  --syn-tag: #7fb8e8;
+  --syn-attr: #f2b56b;
+  --syn-string: #c4a7f0;
+  --syn-punct: #9aa0a9;
+  --syn-invalid: #ff9b9b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0e0f11;
+    --foreground: #e8e9eb;
+    --card: #151619;
+    --card-foreground: #e8e9eb;
+    --popover: #151619;
+    --popover-foreground: #e8e9eb;
+    --primary: #e8e9eb;
+    --primary-foreground: #16171a;
+    --primary-hover: #ffffff;
+    --secondary: #2a2d33;
+    --secondary-foreground: #e8e9eb;
+    --muted: #1b1d21;
+    --muted-foreground: #a3a8b0;
+    --accent: #2a2d33;
+    --accent-foreground: #e8e9eb;
+    --destructive: #ff9b9b;
+    --border: #31343a;
+    --input: #7d838c;
+    --ring: #ffffff;
+
+    --heading: #f3f4f5;
+    --link: #e8e9eb;
+    --on-orange: #16171a;
+    --orange-tint: #4a3212;
+    --orange-tint-text: #ffe9cc;
+    --pass: #6fd078;
+    --pass-tint: #14402a;
+    --pass-text: #8fe09a;
+    --done-disc: #e8e9eb;
+    --on-done-disc: #16171a;
+    --banner-bg: #3a2d08;
+    --banner-text: #ffe8a8;
+    --banner-line: #6b5414;
+    --added-bg: #12361f;
+    --added-text: #c8f5d3;
+    --removed-bg: #4a1a1a;
+    --removed-text: #ffd7d5;
+    --selection: #5a4020;
+    --scroll-thumb: #4a4e55;
+    --rail-bg: #0a0b0c;
+    --rail-hover: #1d1f23;
+    --rail-current: #1b1d21;
+    --rail-text: #dcdee1;
+    --rail-muted: #a3a8b0;
+    --rail-line: #7d838c;
+    --rail-rule: #25272b;
+    --bar-bg: #2a2d33;
+    --bar-text: #f3f4f5;
+    --bar-button: #e8e9eb;
+    --bar-button-text: #16171a;
+    --code-bg: #1c1d22;
+    --code-head: #25272c;
+    --code-rule: #33363c;
+    --code-line: #24262b;
+    --code-gutter-bg: #18191d;
+    --code-text: #e8e9eb;
+    --code-gutter: #9096a0;
+    --code-caret: #f28c28;
+    --code-selection: #4a3a22;
+    --syn-tag: #7fb8e8;
+    --syn-attr: #f2b56b;
+    --syn-string: #c4a7f0;
+    --syn-punct: #9aa0a9;
+    --syn-invalid: #ff9b9b;
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-heading: var(--heading);
+  --color-link: var(--link);
+  --color-orange: var(--orange);
+  --color-on-orange: var(--on-orange);
+  --color-orange-tint: var(--orange-tint);
+  --color-orange-tint-text: var(--orange-tint-text);
+  --color-pass: var(--pass);
+  --color-pass-tint: var(--pass-tint);
+  --color-pass-text: var(--pass-text);
+  --color-done-disc: var(--done-disc);
+  --color-on-done-disc: var(--on-done-disc);
+  --color-banner-bg: var(--banner-bg);
+  --color-banner-text: var(--banner-text);
+  --color-banner-line: var(--banner-line);
+  --color-added-bg: var(--added-bg);
+  --color-added-text: var(--added-text);
+  --color-removed-bg: var(--removed-bg);
+  --color-removed-text: var(--removed-text);
+  --color-selection: var(--selection);
+  --color-scroll-thumb: var(--scroll-thumb);
+  --color-rail-bg: var(--rail-bg);
+  --color-rail-hover: var(--rail-hover);
+  --color-rail-current: var(--rail-current);
+  --color-rail-text: var(--rail-text);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-line: var(--rail-line);
+  --color-rail-rule: var(--rail-rule);
+  --color-bar-bg: var(--bar-bg);
+  --color-bar-text: var(--bar-text);
+  --color-bar-button: var(--bar-button);
+  --color-bar-button-text: var(--bar-button-text);
+  --color-bar-button-on: var(--bar-button-on);
+  --color-code-bg: var(--code-bg);
+  --color-code-head: var(--code-head);
+  --color-code-rule: var(--code-rule);
+  --color-code-line: var(--code-line);
+  --color-code-gutter-bg: var(--code-gutter-bg);
+  --color-code-text: var(--code-text);
+  --color-code-gutter: var(--code-gutter);
+  --color-code-caret: var(--code-caret);
+  --color-code-selection: var(--code-selection);
+  --color-syn-tag: var(--syn-tag);
+  --color-syn-attr: var(--syn-attr);
+  --color-syn-string: var(--syn-string);
+  --color-syn-punct: var(--syn-punct);
+  --color-syn-invalid: var(--syn-invalid);
+}
+
+/* Motion: two durations and one easing. Static, so the variables exist even before something uses them. */
+@theme static {
+  --duration-fast: 120ms;
+  --duration: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  /* One rule for reduced motion: state changes stay, movement over time goes. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
 @layer legacy {
   /*
    * Tailwind's preflight strips browser defaults that the rules below relied on.
@@ -132,134 +441,18 @@
     --s-6: 1.5rem;
     --s-8: 2rem;
 
-    --radius: 0.75rem;
     --radius-sm: 0.5rem;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Neutral grey gallery: white panes on a warm grey ground, graphite chrome, orange the only accent, green only for passes. */
-    --bg: #f2f2f0;
-    --surface: #ffffff;
-    --surface-2: #f6f6f5;
-    --tint: #ececea;
-    --text: #1f2124;
-    --muted: #5a5e65;
-    --heading: #17181b;
-    --line: #dcdcd9;
-    --control-border: #6e7279;
-    --link: #1f2124;
-    --accent: #2b2e33;
-    --on-accent: #ffffff;
-    --accent-hover: #40444b;
-    --focus: #17181b;
-    --orange: #f28c28;
-    --on-orange: #1f2124;
-    --orange-tint: #fdebd3;
-    --orange-tint-text: #2a1a05;
-    --pass: #2e7d32;
-    --pass-tint: #e6f2e6;
-    --pass-text: #1f6a24;
-    --done-disc: #2b2e33;
-    --on-done-disc: #ffffff;
-    --banner-bg: #fff4d6;
-    --banner-text: #4a3200;
-    --banner-line: #e3c670;
-    --added-bg: #dafbe1;
-    --added-text: #0b3d1a;
-    --removed-bg: #ffebe9;
-    --removed-text: #6e1212;
-    --selection: #f8d9b0;
-    --scroll-thumb: #b0b3b8;
-
-    --rail-bg: #26282c;
-    --rail-hover: #34373c;
-    --rail-current: #17181b;
-    --rail-text: #e8e9eb;
-    --rail-muted: #b6bac0;
-    --rail-line: #8e939b;
-    --rail-rule: #3d4046;
-    --bar-bg: #2b2e33;
-    --bar-text: #ffffff;
-    --bar-button: #ffffff;
-    --bar-button-text: #1f2124;
-    --bar-button-on: var(--orange);
-
-    --code-bg: #f8f8f7;
-    --code-head: #efefed;
-    --code-rule: #dededa;
-    --code-line: #f0f0ed;
-    --code-gutter-bg: #f2f2f0;
-    --code-text: #1f2124;
-    --code-gutter: #666a71;
-    --code-caret: #17181b;
-    --code-selection: #f6d7ae;
-    --syn-tag: #1a5c8f;
-    --syn-attr: #8f4500;
-    --syn-string: #6b3fa0;
-    --syn-punct: #5f636a;
-    --syn-invalid: #a01616;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e0f11;
-      --surface: #151619;
-      --surface-2: #1b1d21;
-      --tint: #2a2d33;
-      --text: #e8e9eb;
-      --muted: #a3a8b0;
-      --heading: #f3f4f5;
-      --line: #31343a;
-      --control-border: #7d838c;
-      --link: #e8e9eb;
-      --accent: #e8e9eb;
-      --on-accent: #16171a;
-      --accent-hover: #ffffff;
-      --focus: #ffffff;
-      --on-orange: #16171a;
-      --orange-tint: #4a3212;
-      --orange-tint-text: #ffe9cc;
-      --pass: #6fd078;
-      --pass-tint: #14402a;
-      --pass-text: #8fe09a;
-      --done-disc: #e8e9eb;
-      --on-done-disc: #16171a;
-      --banner-bg: #3a2d08;
-      --banner-text: #ffe8a8;
-      --banner-line: #6b5414;
-      --added-bg: #12361f;
-      --added-text: #c8f5d3;
-      --removed-bg: #4a1a1a;
-      --removed-text: #ffd7d5;
-      --selection: #5a4020;
-      --scroll-thumb: #4a4e55;
-
-      --rail-bg: #0a0b0c;
-      --rail-hover: #1d1f23;
-      --rail-current: #1b1d21;
-      --rail-text: #dcdee1;
-      --rail-muted: #a3a8b0;
-      --rail-line: #7d838c;
-      --rail-rule: #25272b;
-      --bar-bg: #2a2d33;
-      --bar-text: #f3f4f5;
-      --bar-button: #e8e9eb;
-      --bar-button-text: #16171a;
-
-      --code-bg: #1c1d22;
-      --code-head: #25272c;
-      --code-rule: #33363c;
-      --code-line: #24262b;
-      --code-gutter-bg: #18191d;
-      --code-text: #e8e9eb;
-      --code-gutter: #9096a0;
-      --code-caret: #f28c28;
-      --code-selection: #4a3a22;
-      --syn-tag: #7fb8e8;
-      --syn-attr: #f2b56b;
-      --syn-string: #c4a7f0;
-      --syn-punct: #9aa0a9;
-      --syn-invalid: #ff9b9b;
-    }
+    /* Old colour names, aliases of the tokens above; each goes when the last rule using it does. */
+    --bg: var(--background);
+    --text: var(--foreground);
+    --surface: var(--card);
+    --surface-2: var(--muted);
+    --tint: var(--accent);
+    --line: var(--border);
+    --control-border: var(--input);
+    --focus: var(--ring);
   }
 
   *,
@@ -350,12 +543,12 @@
   }
 
   .muted {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .note {
     margin: 0;
-    color: var(--muted);
+    color: var(--muted-foreground);
     font-size: var(--fs-sm);
   }
 
@@ -385,8 +578,8 @@
     top: -4rem;
     z-index: 10;
     padding: var(--s-2) var(--s-3);
-    color: var(--on-accent);
-    background: var(--accent);
+    color: var(--primary-foreground);
+    background: var(--primary);
     border-radius: var(--radius-sm);
   }
 
@@ -427,14 +620,14 @@
 
   button[aria-pressed='true'],
   button.primary {
-    color: var(--on-accent);
-    background: var(--accent);
-    border-color: var(--accent);
+    color: var(--primary-foreground);
+    background: var(--primary);
+    border-color: var(--primary);
   }
 
   button[aria-pressed='true']:hover,
   button.primary:hover {
-    background: var(--accent-hover);
+    background: var(--primary-hover);
   }
 
   .button-row {
@@ -796,7 +989,7 @@
     padding: 0 var(--s-3);
     font-size: var(--fs-sm);
     font-weight: 600;
-    color: var(--muted);
+    color: var(--muted-foreground);
     text-decoration: none;
     border-bottom: 3px solid transparent;
     transition:
@@ -1090,7 +1283,7 @@
   }
 
   .slide li::marker {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .slide :not(pre) > code,
@@ -1148,7 +1341,7 @@
     margin: 0;
     white-space: nowrap;
     font-size: var(--fs-sm);
-    color: var(--muted);
+    color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1305,7 +1498,7 @@
   .hint {
     margin: 0;
     font-size: var(--fs-sm);
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   /* Shown only while the editor has focus; it stays in the editor's description either way. */
@@ -1458,7 +1651,7 @@
     content: counter(line);
     font-family: var(--font);
     font-variant-numeric: tabular-nums;
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .transcript li.speaking {
@@ -1565,12 +1758,12 @@
   }
 
   .checks .passed .icon {
-    color: var(--on-accent);
+    color: var(--primary-foreground);
     background: var(--pass);
   }
 
   .checks .failing .icon {
-    color: var(--muted);
+    color: var(--muted-foreground);
     border: 2px solid var(--control-border);
   }
 
@@ -1602,7 +1795,7 @@
   }
 
   .checks .failing .status {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .hint-button {
@@ -1666,11 +1859,11 @@
   .tree .description {
     display: inline-block;
     margin-inline-start: var(--s-1);
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .tree .muted {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   /* Solution dialog */
@@ -1892,15 +2085,6 @@
 
     .tree-body {
       max-height: 20rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
     }
   }
 }

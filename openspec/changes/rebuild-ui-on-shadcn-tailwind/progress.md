@@ -36,3 +36,16 @@ Result: after the fix, 0 geometry differences in all 152 states, no colour diffe
 One odd note: `padding: revert` on `td, th` does not give back the browser's 1 px in Chromium, so the block sets `padding: 1px` explicitly.
 
 Gates: lint, typecheck, test, build pass.
+
+## 2.3 Tokens
+
+- `main.css` now has, above the legacy layer: shadcn token names plus our extras with today's values (light in `:root`, dark in `.dark`), `@custom-variant dark (&:where(.dark, .dark *))`, `@theme inline` (all colours as `--color-*`, `--radius-sm..xl`, `--font-sans`, `--font-mono`), `@theme static` motion tokens (`--duration-fast: 120ms`, `--duration: 180ms`, `--ease-standard: cubic-bezier(0.2, 0, 0, 1)`), and the reduced-motion rule in `@layer base`.
+- Name mapping (shadcn name = old name): `--background` = `--bg`, `--foreground` = `--text`, `--card` = `--surface`, `--muted` = `--surface-2`, `--muted-foreground` = `--muted`, `--accent` = `--tint`, `--primary` = `--accent`, `--primary-foreground` = `--on-accent`, `--primary-hover` = `--accent-hover`, `--border` = `--line`, `--input` = `--control-border`, `--ring` = `--focus`. New: `--card-foreground`, `--popover(-foreground)`, `--secondary(-foreground)`, `--accent-foreground`, `--destructive` (`--syn-invalid` values). `--radius` unchanged (0.75rem). Our extras keep their names.
+- The names `--muted`, `--accent`, `--on-accent` and `--accent-hover` changed meaning or name, so their usages in the legacy rules were renamed (`--muted-foreground`, `--primary`, `--primary-foreground`, `--primary-hover`). The other old colour names stay in the legacy `:root` as aliases (`--bg`, `--text`, `--surface`, `--surface-2`, `--tint`, `--line`, `--control-border`, `--focus`); each alias goes with the last legacy rule using it.
+- Temporary duplication for task 6.1 to remove: the dark values exist twice, in `.dark` and in `@media (prefers-color-scheme: dark) { :root:not(.light) { ... } }`, because the app has no theme switch yet. I checked all six combinations of OS scheme and `<html>` class (`dark`, `light`, none): the classes win over the OS, and no class follows the OS. Task 6.1 deletes the media block (and the `color-scheme: light dark` line in the legacy `:root` gives way to per-scheme `color-scheme`).
+- The old reduced-motion block at the end of the legacy layer moved to `@layer base` (same rule).
+- Not added: shadcn's usual `@layer base { * { border-color: var(--border) } body { ... } }`. It would change the look of the legacy rules. Task 3.1 decides when the copied components need it.
+- `--font-mono` is still declared in the legacy `:root` as well as in `@theme inline`: Tailwind emits an unused theme variable only on demand, and `CodeEditor.vue` reads `var(--font-mono)` from TypeScript.
+- Gotcha during the work: my first alias lines were rewritten by my own rename pass (code chips went dark). Caught by the screenshot comparison.
+- Check: the same six screenshots and the 152-state computed-style dump match the pre-change ones (0 pixel differences, 0 geometry differences, 0 colour differences) in both schemes.
+- Gates: see below.
