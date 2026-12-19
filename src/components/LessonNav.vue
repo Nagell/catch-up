@@ -156,7 +156,7 @@ function toggle(): void {
                   :href="href"
                   :title="collapsed ? stop.lesson.title : undefined"
                   :aria-current="isCurrent(course, stop.lesson) ? 'page' : undefined"
-                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-black/35 aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-white aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-1.5 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-orange"
+                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-black/35 aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-white"
                   @click="navigate"
                 >
                   <span

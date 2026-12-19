@@ -111,7 +111,7 @@ watch(
 <template>
   <div v-if="found" class="flex h-full flex-col p-3 max-[1099px]:h-auto">
     <div class="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card">
-      <!-- One height for every lesson: the part tabs share the title row (F4). On a phone the count sits under the title and the tabs scroll sideways (F5). -->
+      <!-- One height for every lesson: the part tabs share the title row (F4). On a phone the count sits under the title and the tabs wrap onto further rows (F5). -->
       <header
         class="flex flex-none flex-wrap items-center gap-x-4 border-b border-border px-4 min-[1100px]:h-11 min-[1100px]:flex-nowrap max-[1099px]:pt-2"
         :class="{ 'max-[1099px]:pb-2': found.lesson.exercises.length < 2 }"
@@ -137,10 +137,14 @@ watch(
         </h1>
         <ul
           v-if="found.lesson.exercises.length > 1"
-          class="m-0 flex list-none gap-1 self-stretch p-0 max-[1099px]:order-3 max-[1099px]:-mx-4 max-[1099px]:h-9 max-[1099px]:basis-full max-[1099px]:self-auto max-[1099px]:overflow-x-auto max-[1099px]:px-4 min-[1100px]:ml-2"
+          class="m-0 flex list-none gap-1 self-stretch p-0 max-[1099px]:order-3 max-[1099px]:basis-full max-[1099px]:flex-wrap max-[1099px]:self-auto min-[1100px]:ml-2"
           aria-label="Exercise parts"
         >
-          <li v-for="(part, index) in found.lesson.exercises" :key="part.id" class="flex shrink-0">
+          <li
+            v-for="(part, index) in found.lesson.exercises"
+            :key="part.id"
+            class="flex shrink-0 max-[1099px]:h-9"
+          >
             <RouterLink
               v-slot="{ href, navigate }"
               custom

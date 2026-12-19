@@ -100,7 +100,7 @@
   --scroll-thumb: #b0b3b8;
   --rail-bg: #26282c;
   --rail-hover: #34373c;
-  --rail-current: #17181b;
+  --rail-current: #4a4e56;
   --rail-text: #e8e9eb;
   --rail-muted: #b6bac0;
   --rail-line: #8e939b;
@@ -171,7 +171,7 @@
   --scroll-thumb: #4a4e55;
   --rail-bg: #0a0b0c;
   --rail-hover: #1d1f23;
-  --rail-current: #1b1d21;
+  --rail-current: #353941;
   --rail-text: #dcdee1;
   --rail-muted: #a3a8b0;
   --rail-line: #7d838c;
@@ -333,6 +333,31 @@
   --tw-duration: var(--duration);
   &[data-state='closed'] {
     --tw-duration: var(--duration-fast);
+  }
+}
+
+/*
+ * The fade at the bottom of a scroll region, shown while more content is below (useScrollFade sets
+ * data-visible). Put it right after the scroller, inside a `relative` wrapper. While the scroller
+ * shows its focus ring the fade moves in by the ring's 3 px so the ring stays visible. It never
+ * takes pointer events.
+ */
+@utility scroll-fade {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3rem;
+  background-image: linear-gradient(to top, var(--card), transparent);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-standard);
+  &[data-visible] {
+    opacity: 1;
+  }
+  /* While the scroller before it shows its inset focus ring, keep the fade off the ring. */
+  :focus-visible + & {
+    inset-inline: 3px;
+    bottom: 3px;
   }
 }
 

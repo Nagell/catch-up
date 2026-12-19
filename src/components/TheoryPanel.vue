@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
-import { useResizeObserver } from '@vueuse/core'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import type { Source } from '@/content/types'
+import { useScrollFade } from './useScrollFade'
 
 const props = defineProps<{
   slides: string[]
@@ -18,18 +18,7 @@ const slideElement = ref<HTMLElement | null>(null)
 const slideBody = ref<HTMLElement | null>(null)
 
 /** True while the slide has more text below the visible part: the fade at the bottom shows it. */
-const moreBelow = ref(false)
-function measure(): void {
-  const el = scroller.value
-  moreBelow.value = el !== null && el.scrollHeight - el.scrollTop - el.clientHeight > 4
-}
-useResizeObserver(scroller, measure)
-useResizeObserver(slideElement, measure)
-watch(
-  () => props.slide,
-  () => nextTick(measure),
-  { flush: 'post' },
-)
+const { moreBelow } = useScrollFade(scroller)
 
 function go(index: number): void {
   if (index < 0 || index >= props.slides.length) return
@@ -132,7 +121,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         role="group"
         tabindex="0"
         aria-label="Lesson text"
-        @scroll.passive="measure"
       >
         <div
           ref="slideElement"
@@ -161,11 +149,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           </ul>
         </div>
       </div>
-      <div
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-card to-transparent opacity-0 transition-opacity duration-(--duration) ease-standard data-[visible]:opacity-100"
-        :data-visible="moreBelow || undefined"
-        aria-hidden="true"
-      />
+      <div class="scroll-fade" :data-visible="moreBelow || undefined" aria-hidden="true" />
     </div>
     <div class="flex flex-none items-center justify-between gap-3 border-t border-border px-4 py-2">
       <Button

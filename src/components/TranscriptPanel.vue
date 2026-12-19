@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { StepAction } from './useExerciseSession'
+import { useScrollFade } from './useScrollFade'
 
 const props = defineProps<{
   /** The read-through of the whole preview. */
@@ -28,6 +29,7 @@ function isSpeaking(index: number): boolean {
 }
 
 const list = ref<HTMLElement | null>(null)
+const { moreBelow } = useScrollFade(list)
 
 // Keep the newest phrase in view inside the scrolling list.
 watch(
@@ -107,24 +109,26 @@ watch(
       Reading the preview…
     </p>
     <!-- Desktop panes share the column height; stacked on a phone the list takes its content height, with room for several steps. -->
-    <ol
-      v-else
-      ref="list"
-      class="focus-ring-inset m-0 flex min-h-12 flex-1 basis-0 list-none flex-col gap-0.5 overflow-y-auto p-2 [counter-reset:line] max-[1099px]:max-h-88 max-[1099px]:flex-none group-data-[stepping=true]/guide:max-[1099px]:min-h-56"
-      tabindex="0"
-      aria-label="Transcript"
-    >
-      <li
-        v-for="(phrase, index) in rows"
-        :key="index"
-        class="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-1 font-mono text-code leading-normal outline-1 -outline-offset-1 outline-transparent transition-[background-color,outline-color,color] duration-(--duration) ease-standard [counter-increment:line] before:font-sans before:text-muted-foreground before:tabular-nums before:content-[counter(line)] aria-[current=true]:bg-orange-tint aria-[current=true]:font-medium aria-[current=true]:text-orange-tint-text aria-[current=true]:outline-orange aria-[current=true]:before:text-orange-tint-text"
-        :aria-current="isSpeaking(index) ? 'true' : undefined"
+    <div v-else class="relative flex min-h-0 flex-1 basis-0 flex-col max-[1099px]:flex-none">
+      <ol
+        ref="list"
+        class="focus-ring-inset m-0 flex min-h-12 flex-1 basis-0 list-none flex-col gap-0.5 overflow-y-auto p-2 [counter-reset:line] max-[1099px]:max-h-88 max-[1099px]:flex-none group-data-[stepping=true]/guide:max-[1099px]:min-h-56"
+        tabindex="0"
+        aria-label="Transcript"
       >
-        <span>{{ phrase }}</span>
-        <Badge v-if="isSpeaking(index)" variant="orange" class="font-sans font-bold"
-          >Speaking</Badge
+        <li
+          v-for="(phrase, index) in rows"
+          :key="index"
+          class="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded-sm px-2 py-1 font-mono text-code leading-normal outline-1 -outline-offset-1 outline-transparent transition-[background-color,outline-color,color] duration-(--duration) ease-standard [counter-increment:line] before:font-sans before:text-muted-foreground before:tabular-nums before:content-[counter(line)] aria-[current=true]:bg-orange-tint aria-[current=true]:font-medium aria-[current=true]:text-orange-tint-text aria-[current=true]:outline-orange aria-[current=true]:before:text-orange-tint-text"
+          :aria-current="isSpeaking(index) ? 'true' : undefined"
         >
-      </li>
-    </ol>
+          <span>{{ phrase }}</span>
+          <Badge v-if="isSpeaking(index)" variant="orange" class="font-sans font-bold"
+            >Speaking</Badge
+          >
+        </li>
+      </ol>
+      <div class="scroll-fade" :data-visible="moreBelow || undefined" aria-hidden="true" />
+    </div>
   </section>
 </template>

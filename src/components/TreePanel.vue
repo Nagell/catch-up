@@ -2,9 +2,14 @@
 import { ChevronDown, ChevronRight } from '@lucide/vue'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import type { AccessibleNode } from '@/engine/contract'
+import { ref } from 'vue'
+import { useScrollFade } from './useScrollFade'
 
 defineProps<{ nodes: readonly AccessibleNode[]; pending: boolean; open: boolean }>()
 const emit = defineEmits<{ 'update:open': [open: boolean] }>()
+
+const scroller = ref<HTMLElement | null>(null)
+const { moreBelow } = useScrollFade(scroller)
 </script>
 
 <template>
@@ -29,40 +34,43 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>()
     </h2>
     <!-- Desktop: the pane grows (ExerciseWorkspace) while the content fades. Phones: the content grows in height. -->
     <CollapsibleContent
-      class="min-h-0 flex-1 overflow-auto p-4 duration-(--duration) ease-standard data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 max-[1099px]:max-h-80 max-[1099px]:flex-none max-[1099px]:data-[state=closed]:animate-collapsible-up max-[1099px]:data-[state=open]:animate-collapsible-down"
+      class="relative flex min-h-0 flex-1 flex-col overflow-hidden duration-(--duration) ease-standard data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 max-[1099px]:max-h-80 max-[1099px]:flex-none max-[1099px]:data-[state=closed]:animate-collapsible-up max-[1099px]:data-[state=open]:animate-collapsible-down"
     >
-      <p class="m-0 mb-2 text-sm text-muted-foreground">
-        Role, name, description and states the browser exposes for the preview.
-      </p>
-      <p v-if="pending" class="m-0 text-sm text-muted-foreground">Reading the preview…</p>
-      <p v-else-if="nodes.length === 0" class="m-0 text-sm text-muted-foreground">
-        No accessible elements.
-      </p>
-      <ul
-        v-else
-        class="m-0 list-none p-0 font-mono text-code leading-[1.6]"
-        aria-label="Accessible elements"
-      >
-        <li
-          v-for="(node, index) in nodes"
-          :key="index"
-          class="wrap-anywhere"
-          :style="{ paddingInlineStart: `${node.depth}rem` }"
+      <div ref="scroller" class="min-h-0 flex-1 overflow-auto p-4">
+        <p class="m-0 mb-2 text-sm text-muted-foreground">
+          Role, name, description and states the browser exposes for the preview.
+        </p>
+        <p v-if="pending" class="m-0 text-sm text-muted-foreground">Reading the preview…</p>
+        <p v-else-if="nodes.length === 0" class="m-0 text-sm text-muted-foreground">
+          No accessible elements.
+        </p>
+        <ul
+          v-else
+          class="m-0 list-none p-0 font-mono text-code leading-[1.6]"
+          aria-label="Accessible elements"
         >
-          <strong class="me-1 text-heading">{{ node.role }}</strong>
-          <span v-if="node.name">"{{ node.name }}"</span>
-          <span v-else class="text-muted-foreground">(no name)</span>
-          <span v-if="node.description" class="ms-1 inline-block text-muted-foreground"
-            >description: "{{ node.description }}"</span
+          <li
+            v-for="(node, index) in nodes"
+            :key="index"
+            class="wrap-anywhere"
+            :style="{ paddingInlineStart: `${node.depth}rem` }"
           >
-          <span
-            v-for="(value, state) in node.states"
-            :key="state"
-            class="ms-1 inline-block text-muted-foreground"
-            >{{ state }}: {{ value }}</span
-          >
-        </li>
-      </ul>
+            <strong class="me-1 text-heading">{{ node.role }}</strong>
+            <span v-if="node.name">"{{ node.name }}"</span>
+            <span v-else class="text-muted-foreground">(no name)</span>
+            <span v-if="node.description" class="ms-1 inline-block text-muted-foreground"
+              >description: "{{ node.description }}"</span
+            >
+            <span
+              v-for="(value, state) in node.states"
+              :key="state"
+              class="ms-1 inline-block text-muted-foreground"
+              >{{ state }}: {{ value }}</span
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="scroll-fade" :data-visible="moreBelow || undefined" aria-hidden="true" />
     </CollapsibleContent>
   </Collapsible>
 </template>
