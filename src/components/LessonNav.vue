@@ -55,10 +55,10 @@ function isCurrent(course: Course, lesson: Lesson): boolean {
   return route.params.course === course.id && route.params.lesson === lesson.id
 }
 
-/** Disc colours: orange where you are, white once done, outlined otherwise. */
+/** Disc colours: orange where you are, filled once done, outlined otherwise. */
 function discClass(course: Course, lesson: Lesson): string {
   if (isCurrent(course, lesson)) return 'border-orange bg-orange text-on-orange'
-  if (isDone(course, lesson)) return 'border-white bg-white text-rail-bg'
+  if (isDone(course, lesson)) return 'border-rail-done bg-rail-done text-on-rail-done'
   return 'border-rail-line text-rail-text'
 }
 
@@ -92,7 +92,7 @@ function toggle(): void {
       class="flex w-full items-center justify-between gap-2 pr-1 pb-3 pl-2 group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-0 group-data-[collapsed]/rail:pb-2 max-[1099px]:group-data-[collapsed]/rail:justify-between max-[1099px]:group-data-[collapsed]/rail:pr-1 max-[1099px]:group-data-[collapsed]/rail:pl-2"
     >
       <p
-        class="m-0 text-lg font-extrabold text-white group-data-[collapsed]/rail:sr-only max-[1099px]:group-data-[collapsed]/rail:not-sr-only"
+        class="m-0 text-lg font-extrabold text-rail-text group-data-[collapsed]/rail:sr-only max-[1099px]:group-data-[collapsed]/rail:not-sr-only"
       >
         ARIA training
       </p>
@@ -102,7 +102,7 @@ function toggle(): void {
         <Button
           variant="ghost"
           size="icon"
-          class="text-rail-text enabled:hover:bg-rail-hover enabled:active:bg-rail-current"
+          class="text-rail-text enabled:hover:bg-rail-hover enabled:active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)]"
           aria-controls="lesson-list"
           :aria-expanded="!collapsed"
           aria-label="Lesson titles"
@@ -116,7 +116,9 @@ function toggle(): void {
     </header>
     <nav id="lesson-list" class="w-full" aria-label="Lessons">
       <div v-for="course in courses" :key="course.id">
-        <h2 class="mx-2 text-[0.9375rem] font-bold text-white group-data-[collapsed]/rail:sr-only">
+        <h2
+          class="mx-2 text-[0.9375rem] font-bold text-rail-text group-data-[collapsed]/rail:sr-only"
+        >
           {{ course.title }}
         </h2>
         <p
@@ -156,7 +158,7 @@ function toggle(): void {
                   :href="href"
                   :title="collapsed ? stop.lesson.title : undefined"
                   :aria-current="isCurrent(course, stop.lesson) ? 'page' : undefined"
-                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-black/35 aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-white"
+                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)] aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-rail-current-text"
                   @click="navigate"
                 >
                   <span

@@ -273,10 +273,10 @@ A restrained graphite-and-grey palette in which only two colours carry meaning: 
 
 ### Primary
 
-- **Graphite** (`--primary`, `--bar-bg`, `--done-disc`): the filled button (the confirming action in a dialog), the guide bar, the finished header disc. In dark it inverts to near-white so the filled button stays the strongest fill on the dark ground.
+- **Graphite** (`--primary`, `--done-disc`): the filled button (the confirming action in a dialog) and the finished header disc. In dark it inverts to near-white so the filled button stays the strongest fill on the dark ground.
 - **Graphite Hover** (`--primary-hover`): hover fill of the filled button.
 - **Graphite Ink** (`--heading`, `--ring`): headings, pane titles, outline button text, and the focus ring. Dark: near-white headings and a white ring.
-- **Rail Graphite / Rail Hover / Rail Current** (`--rail-bg`, `--rail-hover`, `--rail-current`): the lesson rail, its hover rows, and the current lesson's row. The current fill is lighter than the rail and lighter than hover in both schemes.
+- **Rail / Rail Hover / Rail Current** (`--rail-bg`, `--rail-hover`, `--rail-current`, `--rail-current-text`): the lesson rail, its hover rows, and the current lesson's row. In light the rail is a pale grey plane and the current row is a graphite pill with white text, so the orange disc keeps its contrast; in dark the rail is near-black and the current fill is lighter than rail and hover. Finished stops use `--rail-done` / `--on-rail-done` (graphite in light, white in dark).
 
 ### Secondary
 
@@ -299,7 +299,7 @@ A restrained graphite-and-grey palette in which only two colours carry meaning: 
 - **Hairline** (`--border`): 1px borders on the panel, headers, check rows, dialogs, menus, the preview frame, and the splitter lines.
 - **Control Border** (`--input`): the 1px border on outline buttons, empty check rings and empty progress segments.
 - **Grip Dot** (`--scroll-thumb`): the dotted texture in splitter grips and the scrollbar thumb.
-- **Rail Text / Rail Muted / Rail Ring / Rail Rule** (`--rail-text`, `--rail-muted`, `--rail-line`, `--rail-rule`): text, section names and counts, empty disc rings, and group dividers on the graphite rail.
+- **Rail Text / Rail Muted / Rail Ring / Rail Rule** (`--rail-text`, `--rail-muted`, `--rail-line`, `--rail-rule`): text, section names and counts, empty disc rings, and group dividers on the rail.
 - **Notice** (`--banner-*`): a warm yellow for the safe-mode banner and the "lesson updated" notice in the editor column. It is informational, not an error.
 - **Error / Added** (`--removed-*`, `--added-*`): only for runtime errors from learner code and for the solution diff.
 - **Syntax** (`--syn-*`): the editor theme. Tags blue, attributes amber, strings violet, punctuation and comments grey, invalid red (`--destructive` shares this red).
@@ -368,7 +368,7 @@ Below 1100px everything becomes one column: the rail turns into a header with on
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from tone: the graphite planes (rail and guide bar) against the light panes, the white panel against the grey ground, the grey code surface and its darker head, task block and foot inside the panel. Borders do the separating: a 1px hairline for containers and a 1px control border for things you can press or that report state.
+The page is flat. Depth comes from tone: the rail and guide bar as a step darker than the panes (pale grey in light, graphite in dark), the white panel against the grey ground, the grey code surface and its darker head, task block and foot inside the panel. Borders do the separating: a 1px hairline for containers and a 1px control border for things you can press or that report state.
 
 Floating layers (dialogs, the theme menu, tooltips) sit above the page on the white surface with a 1px hairline and 12px corners (8px for tooltips). Dialogs dim the page with a black veil at 80% opacity.
 
@@ -396,7 +396,7 @@ Ordinary, solid, quietly confident.
 - **Outline (the everyday button):** white surface, control border, heading text. Previous/Next in the theory pager, Show solution, Reset, Hint, Close, Cancel.
 - **Filled:** graphite with white text (inverted in dark), hover to graphite hover. Kept for the one confirming action in an alert dialog.
 - **Ghost:** no fill or border; on the rail it takes rail text, rail hover and the rail-current fill when pressed. The rail's collapse toggle and theme menu button.
-- **Guide bar:** white fill and ink text on the graphite bar; hover takes the speaking tint. Previous and Next item are icon buttons of this kind with a tooltip. A disabled guide bar button is transparent with a faint border and faded icon.
+- **Guide bar:** white fill and ink text on the guide bar (`--bar-bg`: pale grey in light, graphite in dark), with a visible `--bar-button-border` in light; hover takes the speaking tint. Previous and Next item are icon buttons of this kind with a tooltip. A disabled guide bar button is transparent with a faint border and faded icon.
 - **Compact:** 24px tall, 8px padding, 12px text (the Hint button).
 
 ### Toggle
