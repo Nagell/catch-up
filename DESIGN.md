@@ -276,12 +276,12 @@ A restrained graphite-and-grey palette in which only two colours carry meaning: 
 - **Graphite** (`--primary`, `--done-disc`): the filled button (the confirming action in a dialog) and the finished header disc. In dark it inverts to near-white so the filled button stays the strongest fill on the dark ground.
 - **Graphite Hover** (`--primary-hover`): hover fill of the filled button.
 - **Graphite Ink** (`--heading`, `--ring`): headings, pane titles, outline button text, and the focus ring. Dark: near-white headings and a white ring.
-- **Rail / Rail Hover / Rail Current** (`--rail-bg`, `--rail-hover`, `--rail-current`, `--rail-current-text`): the lesson rail, its hover rows, and the current lesson's row. In light the rail is a pale grey plane and the current row is a graphite pill with white text, so the orange disc keeps its contrast; in dark the rail is near-black and the current fill is lighter than rail and hover. Finished stops use `--rail-done` / `--on-rail-done` (graphite in light, white in dark).
+- **Rail / Rail Hover / Rail Current** (`--rail-bg`, `--rail-hover`, `--rail-current`, `--rail-current-text`): the lesson rail, its hover rows, and the current lesson's row. In light the rail is a pale grey plane and the current row is a white pill with a hairline ring (`--rail-current-ring`) and bold ink text, like the white panes on the grey ground; in dark the rail is near-black and the current fill is lighter than rail and hover. Finished stops use `--rail-done` / `--on-rail-done` (graphite in light, white in dark).
 
 ### Secondary
 
 - **Stop Orange** (`--orange`): the current stop disc (rail and header), the 3px underline of the current tab (part tabs, HTML/JavaScript), the "Speaking" badge and the spoken row's outline, the guide's cursor drawn over the preview, Step mode while on, and a splitter's line and grip border on hover, focus and drag (the grip fills orange while dragging). Native controls pick it up through `accent-color`. It always carries ink text (`--on-orange`), never white.
-- **Speaking Tint / Speaking Ink** (`--orange-tint`, `--orange-tint-text`): the background and text of the transcript row being spoken, and the hover fill of guide bar buttons. Text selection (`--selection`, `--code-selection`) uses a lighter orange of the same family.
+- **Speaking Tint / Speaking Ink** (`--orange-tint`, `--orange-tint-text`): the background and text of the transcript row being spoken. Text selection (`--selection`, `--code-selection`) uses a lighter orange of the same family.
 
 ### Tertiary
 
@@ -396,7 +396,7 @@ Ordinary, solid, quietly confident.
 - **Outline (the everyday button):** white surface, control border, heading text. Previous/Next in the theory pager, Show solution, Reset, Hint, Close, Cancel.
 - **Filled:** graphite with white text (inverted in dark), hover to graphite hover. Kept for the one confirming action in an alert dialog.
 - **Ghost:** no fill or border; on the rail it takes rail text, rail hover and the rail-current fill when pressed. The rail's collapse toggle and theme menu button.
-- **Guide bar:** white fill and ink text on the guide bar (`--bar-bg`: pale grey in light, graphite in dark), with a visible `--bar-button-border` in light; hover takes the speaking tint. Previous and Next item are icon buttons of this kind with a tooltip. A disabled guide bar button is transparent with a faint border and faded icon.
+- **Guide bar:** white fill and ink text on the guide bar (`--bar-bg`: pale grey in light, graphite in dark), with a visible `--bar-button-border` in light; hover and press take the shared grey steps toward the button's ink, like every other control. Previous and Next item are icon buttons of this kind with a tooltip. A disabled guide bar button is transparent with a faint border and faded icon.
 - **Compact:** 24px tall, 8px padding, 12px text (the Hint button).
 
 ### Toggle

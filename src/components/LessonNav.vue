@@ -158,7 +158,7 @@ function toggle(): void {
                   :href="href"
                   :title="collapsed ? stop.lesson.title : undefined"
                   :aria-current="isCurrent(course, stop.lesson) ? 'page' : undefined"
-                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)] aria-[current=page]:bg-rail-current aria-[current=page]:font-bold aria-[current=page]:text-rail-current-text"
+                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)] aria-[current=page]:bg-rail-current aria-[current=page]:shadow-[inset_0_0_0_1px_var(--rail-current-ring)] aria-[current=page]:font-bold aria-[current=page]:text-rail-current-text"
                   @click="navigate"
                 >
                   <span

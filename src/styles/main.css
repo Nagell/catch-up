@@ -100,8 +100,9 @@
   --scroll-thumb: #b0b3b8;
   --rail-bg: #e6e6e3;
   --rail-hover: #dadad6;
-  --rail-current: #2b2e33;
-  --rail-current-text: #ffffff;
+  --rail-current: #ffffff;
+  --rail-current-text: #17181b;
+  --rail-current-ring: #c4c4bf;
   --rail-text: #1f2124;
   --rail-muted: #53575e;
   --rail-line: #6e7279;
@@ -177,6 +178,7 @@
   --rail-hover: #1d1f23;
   --rail-current: #353941;
   --rail-current-text: #ffffff;
+  --rail-current-ring: transparent;
   --rail-text: #dcdee1;
   --rail-muted: #a3a8b0;
   --rail-line: #7d838c;
@@ -255,6 +257,7 @@
   --color-rail-hover: var(--rail-hover);
   --color-rail-current: var(--rail-current);
   --color-rail-current-text: var(--rail-current-text);
+  --color-rail-current-ring: var(--rail-current-ring);
   --color-rail-text: var(--rail-text);
   --color-rail-muted: var(--rail-muted);
   --color-rail-line: var(--rail-line);
