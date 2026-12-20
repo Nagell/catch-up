@@ -246,3 +246,9 @@ For tasks 5–7 and 9.1:
 - Fetched from Google Fonts' css2 endpoint with the `opsz,wght@14..32,100..900` axes, because `impeccable font-fetch` only takes discrete weights and has no optical-size axis. Files: `inter-latin.woff2` (71 KB) and `inter-latin-ext.woff2` (130 KB), one variable file each (opsz 14 to 32, wght 100 to 900). Figtree files (about 30 KB together) are deleted. The Google build is subset: it has `tnum`, `pnum`, `calt` but not `cv11` or `ss01`, so those are not used. Tabular numbers were already set where counts show.
 - `font-optical-sizing: auto` on body: the browser picks the display cut for large headings by itself.
 - `--font-sans` is Inter plus `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif`. Ligatures off for `code, pre, kbd, samp, .font-mono` (also for Tailwind's `font-mono`) and in the CodeMirror theme (was already set on `.cm-scroller`).
+
+### 10.2 Typeset pass
+- Scale (Inter): 12 px labels (line 1.35, +0.005em), 14 px UI text (1.4), 15 px body and slide text (1.4 and 1.6, 1.65 in dark), 18 px section headings (1.3, -0.014em), 22 px slide h2 and 24 px lesson title (1.2 to 1.25, -0.02em). Code 13 px, line height 1.6 (editor was 1.7).
+- Weights: 800 is gone. Lesson title and slide h2 700, other headings, pane heads, dialog titles and nav numbers 600, body 400. Slide spacing: paragraphs 14 px, h3 24 px above, list items 6 px, code chip padding 0.1em 0.3em.
+- Scale lives in `@theme` (`--text-xs/sm/lg` with line height and tracking), so the `text-*` classes carry it. No control heights or colours changed. No test asserted a font size, so no test changed.
+- Before (Figtree) vs after (Inter) at 1440, 1280, 412, light and dark, lessons semantics and tabs, step mode on: nothing clipped. Inter is wider: two check rows ("Save draft" is a button) now wrap to two lines beside the Hint button; the row height already allows it.

@@ -98,12 +98,12 @@ function hintId(check: CheckOutcome): string {
           </ul>
           <p
             v-if="complete"
-            class="m-0 mt-2 animate-in rounded-sm bg-pass-tint px-3 py-2 text-sm font-bold text-pass-text duration-(--duration) ease-standard fade-in-0"
+            class="m-0 mt-2 animate-in rounded-sm bg-pass-tint px-3 py-2 text-sm font-semibold text-pass-text duration-(--duration) ease-standard fade-in-0"
           >
             Exercise complete. Every check passes.
           </p>
           <template v-if="result.tips.length">
-            <h3 class="mt-4 mb-1 text-sm font-bold text-heading">Tips</h3>
+            <h3 class="mt-4 mb-1 text-sm font-semibold text-heading">Tips</h3>
             <ul class="m-0 list-disc ps-5 text-sm">
               <li v-for="tip in result.tips" :key="tip.message">{{ tip.message }}</li>
             </ul>

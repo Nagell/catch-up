@@ -118,11 +118,11 @@ watch(
       >
         <h1
           ref="heading"
-          class="m-0 flex items-center gap-3 text-[1.375rem] outline-none leading-tight font-extrabold whitespace-nowrap text-heading"
+          class="m-0 flex items-center gap-3 text-[1.5rem] outline-none leading-[1.2] font-bold tracking-[-0.02em] whitespace-nowrap text-heading"
           tabindex="-1"
         >
           <span
-            class="relative inline-grid size-8 flex-none place-items-center rounded-full bg-orange text-[0.9375rem] font-extrabold text-on-orange tabular-nums"
+            class="relative inline-grid size-8 flex-none place-items-center rounded-full bg-orange text-[0.9375rem] font-bold text-on-orange tabular-nums"
             :class="{
               'bg-done-disc text-on-done-disc': checkProgress?.complete,
               'before:absolute before:inset-0 before:animate-disc-fill before:rounded-full before:bg-done-disc before:content-[\'\'] [&_svg]:relative [&_svg_path]:animate-check-draw [&_svg_path]:[stroke-dasharray:24]':
@@ -162,7 +162,7 @@ watch(
           </li>
         </ul>
         <p
-          class="m-0 flex items-center gap-3 text-sm font-bold whitespace-nowrap text-heading tabular-nums max-[1099px]:order-2 max-[1099px]:basis-full max-[1099px]:pt-1 max-[1099px]:pb-2 min-[1100px]:ml-auto"
+          class="m-0 flex items-center gap-3 text-sm font-semibold whitespace-nowrap text-heading tabular-nums max-[1099px]:order-2 max-[1099px]:basis-full max-[1099px]:pt-1 max-[1099px]:pb-2 min-[1100px]:ml-auto"
         >
           <span v-if="checkProgress" class="flex gap-1" aria-hidden="true">
             <i

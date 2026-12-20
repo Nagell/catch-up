@@ -92,7 +92,7 @@ function toggle(): void {
       class="flex w-full items-center justify-between gap-2 pr-1 pb-3 pl-2 group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-0 group-data-[collapsed]/rail:pb-2 max-[1099px]:group-data-[collapsed]/rail:justify-between max-[1099px]:group-data-[collapsed]/rail:pr-1 max-[1099px]:group-data-[collapsed]/rail:pl-2"
     >
       <p
-        class="m-0 text-lg font-extrabold text-rail-text group-data-[collapsed]/rail:sr-only max-[1099px]:group-data-[collapsed]/rail:not-sr-only"
+        class="m-0 text-lg font-semibold text-rail-text group-data-[collapsed]/rail:sr-only max-[1099px]:group-data-[collapsed]/rail:not-sr-only"
       >
         ARIA training
       </p>
@@ -117,7 +117,7 @@ function toggle(): void {
     <nav id="lesson-list" class="w-full" aria-label="Lessons">
       <div v-for="course in courses" :key="course.id">
         <h2
-          class="mx-2 text-[0.9375rem] font-bold text-rail-text group-data-[collapsed]/rail:sr-only"
+          class="mx-2 text-[0.9375rem] font-semibold text-rail-text group-data-[collapsed]/rail:sr-only"
         >
           {{ course.title }}
         </h2>
@@ -128,7 +128,7 @@ function toggle(): void {
             >{{ stopsDone(course) }} of {{ course.lessons.length }} stops done</span
           >
           <span
-            class="hidden text-xs font-bold text-rail-text group-data-[collapsed]/rail:inline"
+            class="hidden text-xs font-semibold text-rail-text group-data-[collapsed]/rail:inline"
             aria-hidden="true"
             >{{ stopsDone(course) }}/{{ course.lessons.length }}
             <span class="block font-medium text-rail-muted max-[1099px]:inline">done</span></span
@@ -141,7 +141,7 @@ function toggle(): void {
         >
           <h3
             v-if="group.title"
-            class="mx-2 mt-3 mb-1 text-sm font-bold text-rail-muted group-data-[collapsed]/rail:m-0 group-data-[collapsed]/rail:mb-0.5 group-data-[collapsed]/rail:overflow-hidden group-data-[collapsed]/rail:text-center group-data-[collapsed]/rail:text-xs group-data-[collapsed]/rail:text-ellipsis group-data-[collapsed]/rail:whitespace-nowrap max-[1099px]:group-data-[collapsed]/rail:m-0 max-[1099px]:group-data-[collapsed]/rail:text-start"
+            class="mx-2 mt-3 mb-1 text-sm font-semibold text-rail-muted group-data-[collapsed]/rail:m-0 group-data-[collapsed]/rail:mb-0.5 group-data-[collapsed]/rail:overflow-hidden group-data-[collapsed]/rail:text-center group-data-[collapsed]/rail:text-xs group-data-[collapsed]/rail:text-ellipsis group-data-[collapsed]/rail:whitespace-nowrap max-[1099px]:group-data-[collapsed]/rail:m-0 max-[1099px]:group-data-[collapsed]/rail:text-start"
           >
             {{ group.title }}
           </h3>
@@ -158,11 +158,11 @@ function toggle(): void {
                   :href="href"
                   :title="collapsed ? stop.lesson.title : undefined"
                   :aria-current="isCurrent(course, stop.lesson) ? 'page' : undefined"
-                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)] aria-[current=page]:bg-rail-current aria-[current=page]:shadow-[inset_0_0_0_1px_var(--rail-current-ring)] aria-[current=page]:font-bold aria-[current=page]:text-rail-current-text"
+                  class="focus-ring relative flex min-h-9 items-center gap-3 rounded-sm px-2 py-1 text-sm leading-[1.2] text-rail-text no-underline transition-[background-color,translate] duration-(--duration-fast) ease-standard group-data-[collapsed]/rail:justify-center group-data-[collapsed]/rail:p-1 hover:bg-rail-hover aria-[current=page]:hover:bg-rail-current active:translate-y-px active:bg-[color-mix(in_oklab,var(--rail-hover),var(--rail-text)_12%)] aria-[current=page]:bg-rail-current aria-[current=page]:shadow-[inset_0_0_0_1px_var(--rail-current-ring)] aria-[current=page]:font-semibold aria-[current=page]:text-rail-current-text"
                   @click="navigate"
                 >
                   <span
-                    class="inline-grid size-6 flex-none place-items-center rounded-full border text-xs font-bold tabular-nums transition-colors duration-(--duration) ease-standard empty:before:content-[attr(data-number)]"
+                    class="inline-grid size-6 flex-none place-items-center rounded-full border text-xs font-semibold tabular-nums transition-colors duration-(--duration) ease-standard empty:before:content-[attr(data-number)]"
                     :class="discClass(course, stop.lesson)"
                     :data-number="stop.number"
                     aria-hidden="true"

@@ -26,7 +26,7 @@ const { moreBelow } = useScrollFade(scroller)
       class="pane-head relative z-3 p-0 group-data-[state=closed]/tree:border-t group-data-[state=closed]/tree:border-b-0"
     >
       <CollapsibleTrigger
-        class="focus-ring-inset flex min-h-10.5 flex-1 self-stretch cursor-pointer items-center gap-2 px-4 text-start text-[0.9375rem] font-bold text-heading transition-colors duration-(--duration-fast) ease-standard hover:bg-foreground/12 active:bg-foreground/22"
+        class="focus-ring-inset flex min-h-10.5 flex-1 self-stretch cursor-pointer items-center gap-2 px-4 text-start text-[0.9375rem] font-semibold text-heading transition-colors duration-(--duration-fast) ease-standard hover:bg-foreground/12 active:bg-foreground/22"
       >
         <component :is="open ? ChevronDown : ChevronRight" :size="16" aria-hidden="true" />
         Accessibility tree

@@ -79,7 +79,7 @@ const LINE_CLASS = {
           :key="section.title"
           :aria-label="`${section.title} diff`"
         >
-          <h3 class="m-0 mb-1 text-[0.9375rem] font-bold text-heading">{{ section.title }}</h3>
+          <h3 class="m-0 mb-1 text-[0.9375rem] font-semibold text-heading">{{ section.title }}</h3>
           <ul
             class="m-0 list-none overflow-x-auto rounded-sm border border-border p-0 py-2 font-mono text-code whitespace-pre-wrap [&_code]:text-[1em]"
           >
@@ -89,7 +89,9 @@ const LINE_CLASS = {
               class="flex gap-2 px-2"
               :class="LINE_CLASS[line.kind]"
             >
-              <span class="w-4 flex-none font-bold" aria-hidden="true">{{ MARKS[line.kind] }}</span>
+              <span class="w-4 flex-none font-semibold" aria-hidden="true">{{
+                MARKS[line.kind]
+              }}</span>
               <span v-if="line.kind !== 'same'" class="sr-only">{{ WORDS[line.kind] }}: </span>
               <code>{{ line.text }}</code>
             </li>

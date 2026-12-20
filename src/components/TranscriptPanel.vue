@@ -50,7 +50,7 @@ watch(
     <div
       class="flex min-h-11 flex-none flex-wrap items-center gap-2 bg-bar-bg px-4 py-1 text-bar-text [--focus-ring:white]"
     >
-      <h2 id="transcript-heading" class="m-0 mr-auto text-[0.9375rem] leading-[1.4] font-bold">
+      <h2 id="transcript-heading" class="m-0 mr-auto text-[0.9375rem] leading-[1.4] font-semibold">
         Screen reader guide
       </h2>
       <!-- Previous and Next item exist only in step mode; there is no reserved space for them. -->
@@ -123,7 +123,7 @@ watch(
           :aria-current="isSpeaking(index) ? 'true' : undefined"
         >
           <span>{{ phrase }}</span>
-          <Badge v-if="isSpeaking(index)" variant="orange" class="font-sans font-bold"
+          <Badge v-if="isSpeaking(index)" variant="orange" class="font-sans font-semibold"
             >Speaking</Badge
           >
         </li>

@@ -139,7 +139,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           <!-- eslint-enable vue/no-v-html -->
         </div>
         <div v-if="sources.length" class="mt-4 pb-2">
-          <h3 class="mt-3.5 mb-1 text-sm font-bold text-heading">Sources</h3>
+          <h3 class="mt-3.5 mb-1 text-sm font-semibold text-heading">Sources</h3>
           <ul class="m-0 list-disc ps-5 text-sm">
             <li v-for="source in sources" :key="source.url">
               <a :href="source.url" target="_blank" rel="noopener noreferrer"

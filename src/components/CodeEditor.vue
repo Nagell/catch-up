@@ -63,7 +63,7 @@ const theme = EditorView.theme(
     '.cm-scroller': {
       fontFamily: 'var(--font-mono)',
       fontVariantLigatures: 'none',
-      lineHeight: '1.7',
+      lineHeight: '1.6',
       overflow: 'visible',
     },
     '.cm-content': { caretColor: 'var(--code-caret)', padding: '8px 0' },
