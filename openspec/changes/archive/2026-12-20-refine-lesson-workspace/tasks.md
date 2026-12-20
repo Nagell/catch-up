@@ -24,7 +24,7 @@
 ## 6. Review and documentation
 
 - [x] 6.1 Impeccable finish review on the captures (fix rounds until ship), then refresh DESIGN.md and `.impeccable/design.json` with the documenter; verify DESIGN.md names the splitter component and the grey colour roles
-- [ ] 6.2 `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`; manual pass in the browser: resize every splitter by mouse and keyboard, work through a widget lesson part 2 inside the preview with step mode on
+- [x] 6.2 `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`; manual pass in the browser: resize every splitter by mouse and keyboard, work through a widget lesson part 2 inside the preview with step mode on
 
 ## Workflow follow-up
 

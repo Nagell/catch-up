@@ -32,7 +32,7 @@ The screen-reader panel SHALL offer a step mode in which the guide follows focus
 
 ### Requirement: Editor
 
-The editor SHALL show the exercise code with HTML syntax highlighting, plus a JavaScript tab when the exercise has JavaScript. It SHALL show the exercise's task as a read-only, comment-styled header above the code that is not part of the learner's code. It SHALL be fully usable with the keyboard, including a documented way to move focus out of the editor without inserting a tab character, and its focus indicator SHALL be fully visible.
+The editor SHALL show the exercise code with HTML syntax highlighting, plus a JavaScript tab when the exercise has JavaScript. It SHALL show the exercise's task as a read-only block labelled "Task" above the code that is not part of the learner's code. It SHALL be fully usable with the keyboard, including a documented way to move focus out of the editor without inserting a tab character, and its focus indicator SHALL be fully visible.
 
 #### Scenario: Leaving the editor by keyboard
 
@@ -44,7 +44,7 @@ The editor SHALL show the exercise code with HTML syntax highlighting, plus a Ja
 
 - **GIVEN** an exercise whose task says "Make it a proper tab widget"
 - **WHEN** the learner opens it
-- **THEN** the task appears as a comment-styled header above line 1, is read by screen readers as the editor's description, and is not included in the code, the solution diff or the checks
+- **THEN** the task appears as a read-only "Task" block above line 1, is read by screen readers as the editor's description, and is not included in the code, the solution diff or the checks
 
 ## ADDED Requirements
 
