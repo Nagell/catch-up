@@ -17,6 +17,7 @@ The owner is happy with the colours but not with the details: margins, frames, h
 - Kept: the colour roles (grey and graphite ground, orange for current and speaking, green only for passed) and WCAG 2.2 AA in both schemes.
 - Non-goals: no lesson content or engine changes.
 - Motion gets one set of durations and easings, and respects reduced motion.
+- Typography: Inter replaces Figtree for the interface and prose (closest free match to the SF Pro look); JetBrains Mono stays for code with ligatures off so learners see the exact characters; a typeset pass fixes the cramped feel.
 
 ## Capabilities
 

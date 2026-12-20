@@ -75,6 +75,12 @@
 - [x] 9.2 Run the impeccable finish reviewer against `critique.md` and the screenshots at the three widths in both schemes; fix what it returns. Verify: verdict "ship".
 - [x] 9.3 Refresh DESIGN.md, `.impeccable/design.json` and the README (theme switch, Tailwind/shadcn setup, `shadcn-vue add` for new components). Verify: the documented commands run as written.
 
+## 10. Typography
+
+- [ ] 10.1 Replace Figtree with self-hosted Inter (variable, latin + latin-ext; Inter Display optical size for headings if available as a separate file) and keep JetBrains Mono for code with ligatures off (`font-variant-ligatures: none`, `font-feature-settings` with `calt` 0); remove the Figtree files and `@font-face` rules. Verify: `pnpm build` output contains no Figtree file, computed `font-family` of body text starts with Inter and of `.cm-content` with JetBrains Mono.
+- [ ] 10.2 Typeset pass with impeccable (typeset mode) for the new font: type scale, line heights, letter spacing for headings and small text, spacing around text in panes, the rail, the guide and the editor; keep the shared control heights unless a size no longer fits. Verify: screenshots at 1440, 1280 and 412 in light and dark show no clipped or wrapped labels, the 1440 layout test still sees all five panels, and lint, typecheck, tests and build pass.
+- [ ] 10.3 Update DESIGN.md and `.impeccable/design.json` typography (families, scale, line heights, ligature rule) and the README stack line. Verify: the documented families and sizes match `main.css`.
+
 ## Workflow follow-up
 
 - Update `add-course-panels-and-css-course` with `openspec-update-change` for the Tailwind setup, then plan-check it before applying.
