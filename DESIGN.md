@@ -48,35 +48,39 @@ colors:
   syntax-invalid: '#a01616'
 typography:
   headline:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: '1.375rem'
-    fontWeight: 800
-    lineHeight: 1.25
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
+    fontSize: '1.5rem'
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: '-0.02em'
   title:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
     fontSize: '1.125rem'
-    fontWeight: 700
-    lineHeight: 1.25
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: '-0.014em'
   pane-title:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
     fontSize: '0.9375rem'
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.4
+    letterSpacing: '-0.006em'
   body:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
     fontSize: '0.9375rem'
     fontWeight: 400
     lineHeight: 1.6
   ui:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
     fontSize: '0.875rem'
     fontWeight: 600
     lineHeight: 1.4
   label:
-    fontFamily: 'Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
     fontSize: '0.75rem'
-    fontWeight: 700
-    lineHeight: 1.2
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: '0.005em'
   code:
     fontFamily: 'JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
     fontSize: '0.8125rem'
@@ -259,7 +263,7 @@ The interface practises what it teaches. Every pane is a labelled region with a 
 
 - Warm grey ground, white panes, graphite chrome; no hue in the ground.
 - Orange is the only accent and means "now"; green means "passed".
-- Figtree for UI and prose; JetBrains Mono for code and for everything the screen reader says.
+- Inter for UI and prose; JetBrains Mono for code and for everything the screen reader says.
 - Numbered stop discs in the rail and in the lesson header.
 - One workspace panel, three columns, hairline splitters whose grip appears only under the hand or the keyboard.
 - One 44px header for the title bar and every pane; controls 32px, compact 24px.
@@ -318,27 +322,27 @@ A restrained graphite-and-grey palette in which only two colours carry meaning: 
 
 ## Typography
 
-**Display Font:** Figtree (with system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
-**Body Font:** Figtree
+**Display Font:** Inter (with ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif)
+**Body Font:** Inter
 **Label/Mono Font:** JetBrains Mono (with ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)
 
-**Character:** Figtree is round and friendly, and its heavy 800 weight gives the stop titles a museum-placard confidence. JetBrains Mono is the voice of the machine: code, the accessibility tree, and every phrase the screen reader speaks. Both are self-hosted variable woff2 files (latin and latin-ext) in `src/assets/fonts/`, with no runtime font request; `--font-sans` and `--font-mono` live in `@theme static` because the editor reads them from TypeScript.
+**Character:** Inter is clean and neutral, and its weights stay at 600 and 700 so the interface feels calm and open rather than heavy. One variable file carries the size axis (`opsz`, 14 to 32), so the browser picks the text cut for body sizes and the display cut for the 22 and 24 px headings (`font-optical-sizing: auto`). JetBrains Mono is the voice of the machine: code, the accessibility tree, and every phrase the screen reader speaks, with ligatures off (`font-variant-ligatures: none`, also in the CodeMirror theme) so `>=` and `=>` stay two characters. Both are self-hosted variable woff2 files (latin and latin-ext) in `src/assets/fonts/`, with no runtime font request; `--font-sans` and `--font-mono` live in `@theme static` because the editor reads them from TypeScript. The scale (`--text-xs`, `--text-sm`, `--text-lg` with their line heights and tracking) lives in the same block.
 
 ### Hierarchy
 
-- **Headline** (800, 1.375rem / 22px, 1.25): the lesson title next to its stop disc, the slide title.
-- **Title** (700 to 800, 1.125rem / 18px, 1.25): the app title in the rail (800), dialog titles, sub-headings inside a slide.
-- **Pane title** (700, 0.9375rem / 15px, 1.4, heading colour): every pane head (Theory, Checks, Code editor, Live preview, Screen reader guide, Accessibility tree) and the course name in the rail.
-- **Body** (400, 0.9375rem / 15px, 1.6): slide prose. The page's base text is the same size at 1.4.
-- **UI** (0.875rem / 14px, 1.4): buttons and tabs (600), rail links, checks, notes, hints, dialog descriptions, the task text in the editor, the progress count (700).
-- **Label** (0.75rem / 12px): the small Hint button (600), rail disc numbers and the collapsed rail's count (700), the "Speaking" badge (700), tooltips (400).
-- **Code** (JetBrains Mono, 0.8125rem / 13px, `--text-code`): the editor (line-height 1.7, ligatures off), transcript rows (1.5), the tree and `pre` blocks (1.6), the diff. Inline `code` in prose is 0.875em, weight 500, on the grey wash.
+- **Headline** (700, 1.5rem / 24px, 1.2, -0.02em): the lesson title next to its stop disc. The slide title is the same role at 1.375rem / 22px, 1.25.
+- **Title** (600, 1.125rem / 18px, 1.3, -0.014em): the app title in the rail (700), dialog titles, sub-headings inside a slide.
+- **Pane title** (600, 0.9375rem / 15px, 1.4, -0.006em, heading colour): every pane head (Theory, Checks, Code editor, Live preview, Screen reader guide, Accessibility tree) and the course name in the rail.
+- **Body** (400, 0.9375rem / 15px, 1.6, 1.65 in dark): slide prose. The page's base text is the same size at 1.4.
+- **UI** (0.875rem / 14px, 1.4): buttons and tabs (600), rail links, checks, notes, hints, dialog descriptions, the task text in the editor, the progress count (600).
+- **Label** (0.75rem / 12px, 1.35, +0.005em): the small Hint button (600), rail disc numbers and the collapsed rail's count (600), the "Speaking" badge (700), tooltips (400). Nothing is smaller than 12 px.
+- **Code** (JetBrains Mono, 0.8125rem / 13px, `--text-code`): the editor (line-height 1.6, ligatures off), transcript rows (1.5), the tree and `pre` blocks (1.6), the diff. Inline `code` in prose is 0.875em, weight 500, on the grey wash.
 
-Numbers that count (stop numbers, progress, slide position, line numbers, transcript numbers) use tabular figures. There is no uppercase text and no letter-spacing anywhere.
+Numbers that count (stop numbers, progress, slide position, line numbers, transcript numbers) use tabular figures. There is no uppercase text. Tracking is only the small optical correction above: slightly negative on headings, none on UI text, a hair positive on 12 px labels.
 
 ### Named Rules
 
-**The Spoken Mono Rule.** Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, diff) is set in JetBrains Mono. Everything a person wrote for the learner, including the task above the code, is Figtree.
+**The Spoken Mono Rule.** Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, diff) is set in JetBrains Mono. Everything a person wrote for the learner, including the task above the code, is Inter.
 
 **The Sentence Case Label Rule.** A label that names a block (the task's "Task") is sentence case at the text's own size, set apart by weight 600 only. No small uppercase kicker above a heading.
 
@@ -392,7 +396,7 @@ Motion has two durations on one easing (`cubic-bezier(0.2, 0, 0, 1)`): 120ms for
 
 Ordinary, solid, quietly confident.
 
-- **Shape:** gently rounded (8px), 1px border, 32px tall with 12px side padding (32px square for icon buttons), 14px/600 Figtree, an optional 16px Lucide icon with an 8px gap.
+- **Shape:** gently rounded (8px), 1px border, 32px tall with 12px side padding (32px square for icon buttons), 14px/600 Inter, an optional 16px Lucide icon with an 8px gap.
 - **Outline (the everyday button):** white surface, control border, heading text. Previous/Next in the theory pager, Show solution, Reset, Hint, Close, Cancel.
 - **Filled:** graphite with white text (inverted in dark), hover to graphite hover. Kept for the one confirming action in an alert dialog.
 - **Ghost:** no fill or border; on the rail it takes rail text, rail hover and the rail-current fill when pressed. The rail's collapse toggle and theme menu button.
@@ -444,7 +448,7 @@ A 1px hairline. On hover, keyboard focus and drag the line thickens to 2px and t
 ### Code Editor Pane
 
 - **Surface:** one grey code surface (`--code-bg`) from head to foot; the whole pane scrolls, the head and the action foot stay pinned.
-- **Task block (signature):** the exercise task sits above line 1 as a non-editable block: 14px Figtree in the code text colour on `--code-head`, 12px 16px padding, a `--code-rule` line below it and 8px of code surface before line 1. A "Task" label in the same size at weight 600 heads it. It is hidden from the accessibility tree and reaches screen readers as the editor's description.
+- **Task block (signature):** the exercise task sits above line 1 as a non-editable block: 14px Inter in the code text colour on `--code-head`, 12px 16px padding, a `--code-rule` line below it and 8px of code surface before line 1. A "Task" label in the same size at weight 600 heads it. It is hidden from the accessibility tree and reaches screen readers as the editor's description.
 - **Code:** line numbers in tabular figures on `--code-gutter-bg` with a `--code-rule` divider; the fold gutter is hidden (folding stays on the keyboard); the active line takes `--code-line`.
 - **Foot:** a muted keyboard hint on the left (visible only while the editor has focus) and Show solution / Reset on the right.
 - **Focus:** while the editor has focus, the whole pane gets the 3px focus ring drawn inside its edge.

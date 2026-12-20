@@ -4,7 +4,7 @@ An interactive ARIA training app. You get broken markup in a code editor, fix it
 
 A lesson is a few theory slides followed by one or more exercises. Each exercise has starter HTML (and optionally JavaScript) that is broken on purpose, a live preview, the accessibility tree, a simulated screen reader read-through and a checklist. "Show solution" opens the reference solution next to your own code. Code and progress are kept in `localStorage`.
 
-Stack: Vite 8, Vue 3.5, TypeScript 6, Tailwind CSS 4, shadcn-vue (on Reka UI), CodeMirror 6, Vitest 5 in browser mode, pnpm.
+Stack: Vite 8, Vue 3.5, TypeScript 6, Tailwind CSS 4, shadcn-vue (on Reka UI), CodeMirror 6, Vitest 5 in browser mode, pnpm. Fonts: Inter and JetBrains Mono, self-hosted.
 
 ## Quick start
 

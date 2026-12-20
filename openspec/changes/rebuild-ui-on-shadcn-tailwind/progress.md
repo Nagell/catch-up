@@ -252,3 +252,6 @@ For tasks 5–7 and 9.1:
 - Weights: 800 is gone. Lesson title and slide h2 700, other headings, pane heads, dialog titles and nav numbers 600, body 400. Slide spacing: paragraphs 14 px, h3 24 px above, list items 6 px, code chip padding 0.1em 0.3em.
 - Scale lives in `@theme` (`--text-xs/sm/lg` with line height and tracking), so the `text-*` classes carry it. No control heights or colours changed. No test asserted a font size, so no test changed.
 - Before (Figtree) vs after (Inter) at 1440, 1280, 412, light and dark, lessons semantics and tabs, step mode on: nothing clipped. Inter is wider: two check rows ("Save draft" is a button) now wrap to two lines beside the Hint button; the row height already allows it.
+
+### 10.3 Docs
+- DESIGN.md (front matter, Typography section, key characteristics) and `.impeccable/design.json` (role notes, title-bar sample) now describe Inter, the weights 600/700, the new line heights, the small tracking, the 12 px floor and the ligature rule. README gets the fonts on the stack line. Checked against `main.css`: families, `--text-xs/sm/lg`, `.slide` sizes and the editor line height 1.6 match.

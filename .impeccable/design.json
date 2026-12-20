@@ -804,7 +804,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "App title in the rail (800), dialog titles, slide sub-headings."
+        "purpose": "App title in the rail (700), dialog titles, slide sub-headings."
       },
       "pane-title": {
         "displayName": "Pane title",
@@ -816,7 +816,7 @@
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Buttons and tabs (600), rail links, checks, notes, hints, task text, progress count (700)."
+        "purpose": "Buttons and tabs (600), rail links, checks, notes, hints, task text, progress count (600)."
       },
       "label": {
         "displayName": "Label",
@@ -824,7 +824,7 @@
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Editor (1.7), transcript rows (1.5), tree and pre (1.6), diff."
+        "purpose": "Editor (1.6, ligatures off), transcript rows (1.5), tree and pre (1.6), diff."
       }
     },
     "shadows": [
@@ -983,9 +983,9 @@
       "name": "Title Bar and Stop Disc",
       "kind": "custom",
       "refersTo": "stop-disc",
-      "description": "44px title bar: 32px orange stop disc, 22px/800 title, progress segments and count on the right.",
+      "description": "44px title bar: 32px orange stop disc, 24px/700 title, progress segments and count on the right.",
       "html": "<div class=\"ds-title\"><h1><span class=\"ds-stop\">1</span>Semantics first</h1><p class=\"ds-progress\"><span class=\"ds-seg\"><i class=\"ds-pass\"></i><i></i><i></i><i></i></span>1 of 4 checks pass</p></div>",
-      "css": ".ds-title{display:flex;align-items:center;gap:1rem;height:2.75rem;padding:0 1rem;background:var(--card);border-bottom:1px solid var(--border)}.ds-title h1{display:flex;align-items:center;gap:.75rem;margin:0;font:800 1.375rem/1.25 var(--font-sans);color:var(--heading)}.ds-stop{display:inline-grid;place-items:center;width:2rem;height:2rem;font:800 .9375rem/1 var(--font-sans);color:var(--on-orange);background:var(--orange);border-radius:50%}.ds-progress{display:flex;align-items:center;gap:.75rem;margin:0 0 0 auto;font:700 .875rem/1.4 var(--font-sans);color:var(--heading);font-variant-numeric:tabular-nums}.ds-seg{display:flex;gap:.25rem}.ds-seg i{width:.875rem;height:.5rem;border:1px solid var(--input);border-radius:4px;background:var(--card)}.ds-seg i.ds-pass{background:var(--pass);border-color:var(--pass)}"
+      "css": ".ds-title{display:flex;align-items:center;gap:1rem;height:2.75rem;padding:0 1rem;background:var(--card);border-bottom:1px solid var(--border)}.ds-title h1{display:flex;align-items:center;gap:.75rem;margin:0;font:700 1.5rem/1.2 var(--font-sans);letter-spacing:-.02em;color:var(--heading)}.ds-stop{display:inline-grid;place-items:center;width:2rem;height:2rem;font:700 .9375rem/1 var(--font-sans);color:var(--on-orange);background:var(--orange);border-radius:50%}.ds-progress{display:flex;align-items:center;gap:.75rem;margin:0 0 0 auto;font:700 .875rem/1.4 var(--font-sans);color:var(--heading);font-variant-numeric:tabular-nums}.ds-seg{display:flex;gap:.25rem}.ds-seg i{width:.875rem;height:.5rem;border:1px solid var(--input);border-radius:4px;background:var(--card)}.ds-seg i.ds-pass{background:var(--pass);border-color:var(--pass)}"
     },
     {
       "name": "Pane Head",
@@ -1034,7 +1034,7 @@
     "keyCharacteristics": [
       "Warm grey ground, white panes, graphite chrome; no hue in the ground.",
       "Orange is the only accent and means \"now\"; green means \"passed\".",
-      "Figtree for UI and prose; JetBrains Mono for code and for everything the screen reader says.",
+      "Inter for UI and prose; JetBrains Mono for code and for everything the screen reader says.",
       "Numbered stop discs in the rail and in the lesson header.",
       "One workspace panel, three columns, hairline splitters whose grip appears only under the hand or the keyboard.",
       "One 44px header for the title bar and every pane; controls 32px, compact 24px.",
@@ -1070,7 +1070,7 @@
       },
       {
         "name": "The Spoken Mono Rule",
-        "body": "Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, diff) is set in JetBrains Mono. Everything a person wrote for the learner, including the task above the code, is Figtree.",
+        "body": "Anything the screen reader says, the browser computes, or the code contains (transcript, accessibility tree, code, diff) is set in JetBrains Mono. Everything a person wrote for the learner, including the task above the code, is Inter.",
         "section": "typography"
       },
       {
