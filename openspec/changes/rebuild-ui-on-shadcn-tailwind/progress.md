@@ -241,3 +241,8 @@ For tasks 5–7 and 9.1:
 ### Flaky motion test
 - `tests/app/motion.test.ts` "hovering and pressing a button" failed about 1 run in 4 with `translate` `none` instead of `0px 1px`. Cause: the test viewport is phone-sized (414 × 896) and the Reset button's centre sat at y ≈ 905, below the fold. The raw `mousePressed` at that point reached nothing, so `:active` never applied (`elementFromPoint` returned null, `:hover` was sometimes lost too). The earlier `backgroundColor not hovered` check passed by accident, because the lost hover also changes the colour. No app bug; the app applies the pressed state correctly.
 - Fix: the test scrolls the button into view before hovering and asserts that `elementFromPoint` at the press point is the button. No assertion was loosened. 20 consecutive green runs of the file, then the full suite.
+
+### 10.1 Inter
+- Fetched from Google Fonts' css2 endpoint with the `opsz,wght@14..32,100..900` axes, because `impeccable font-fetch` only takes discrete weights and has no optical-size axis. Files: `inter-latin.woff2` (71 KB) and `inter-latin-ext.woff2` (130 KB), one variable file each (opsz 14 to 32, wght 100 to 900). Figtree files (about 30 KB together) are deleted. The Google build is subset: it has `tnum`, `pnum`, `calt` but not `cv11` or `ss01`, so those are not used. Tabular numbers were already set where counts show.
+- `font-optical-sizing: auto` on body: the browser picks the display cut for large headings by itself.
+- `--font-sans` is Inter plus `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif`. Ligatures off for `code, pre, kbd, samp, .font-mono` (also for Tailwind's `font-mono`) and in the CodeMirror theme (was already set on `.cm-scroller`).
