@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ARIA training</title>
+    <script>
+      // Sets the colour scheme before the first paint, so the page never flashes the other one.
+      // Same rule as ThemeMenu.vue: a saved "dark" or "light" wins, anything else follows the system.
+      // The key must equal THEME_STORAGE_KEY in src/theme.ts (tests/app/theme-script.test.ts checks it).
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('a11y-training:theme')
+        } catch (error) {
+          // storage blocked: follow the system
+        }
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        var root = document.documentElement
+        root.classList.add(dark ? 'dark' : 'light')
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

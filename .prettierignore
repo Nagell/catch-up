@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+dist
+openspec
+content/**/lesson.md

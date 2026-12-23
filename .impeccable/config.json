@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-20T00:43:29.261Z",
+        "reason": "user confirmed: chose Inter as the closest free match to the SF Pro look (AskUserQuestion, 2026-12-20)"
+      }
+    ]
+  }
+}
