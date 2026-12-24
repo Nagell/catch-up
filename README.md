@@ -1,213 +1,201 @@
-# a11y-training
+<a id="readme-top"></a>
 
-An interactive ARIA training app. You get broken markup in a code editor, fix it, and the app tells you what a screen reader would say about it and which checks pass. Everything runs in the browser, there is no backend.
+<!-- PROJECT SHIELDS -->
 
-A lesson is a few theory slides followed by one or more exercises. Each exercise has starter HTML (and optionally JavaScript) that is broken on purpose, a live preview, the accessibility tree, a simulated screen reader read-through and a checklist. "Show solution" opens the reference solution next to your own code. Code and progress are kept in `localStorage`.
+[![CC BY-NC 4.0][license-shield]][license-url]
+[![LinkedIn][linkedin-shield]][linkedin-url]
 
-Stack: Vite 8, Vue 3.5, TypeScript 6, Tailwind CSS 4, shadcn-vue (on Reka UI), CodeMirror 6, Vitest 5 in browser mode, pnpm. Fonts: Inter and JetBrains Mono, self-hosted.
+<!-- PROJECT LOGO -->
+<br />
+<div align="center">
+  <a href="https://github.com/Nagell/catch-up">
+    <img src="docs/logo.svg" alt="catch-up logo" width="80" height="80">
+  </a>
 
-## Quick start
+  <h3 align="center">catch-up</h3>
 
-```sh
-pnpm install
-pnpm exec playwright install chromium   # only needed for the browser tests
-pnpm dev
-```
+  <p align="center">
+    Learn the web platform by fixing broken code and watching what changes
+    <br />
+    <a href="./docs/DEVELOPMENT.md"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/Nagell/catch-up/issues/new?labels=bug">Report Bug</a>
+    ·
+    <a href="https://github.com/Nagell/catch-up/issues/new?labels=enhancement">Request Feature</a>
+  </p>
+</div>
 
-Open the URL Vite prints. Add `?safe` (for example `http://localhost:5173/?safe`) to never run the learner's JavaScript, see [Known limits](#known-limits).
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
 
-Other scripts: `pnpm build`, `pnpm preview` (serves the built app), `pnpm format`.
+<!-- ABOUT THE PROJECT -->
 
-## How it works
+## About The Project
 
-```
-CodeMirror editor
-      |  html + js
-      v
-runner iframe (same origin, srcdoc)
-      |
-      +--> virtual screen reader (@guidepup/virtual-screen-reader)  -> transcript
-      +--> dom-accessibility-api                                   -> role, name, description, states
-      +--> axe-core                                                -> audit violations
-                      |
-                      v
-              checks (content/<course>/<lesson>/checks.ts) -> checklist
-```
+<img src="docs/screenshot.png" alt="Lesson screen: theory and checks on the left, the code editor in the middle, the live preview and the screen reader guide in step mode on the right">
 
-The learner's code is written into the `srcdoc` of an iframe: the HTML first, then the JavaScript as a classic script. A hidden runner frame (offscreen, not `display: none`, so focus and name computation keep working) is what the checks inspect, the visible preview is a second frame with the same code. Keyboard checks render the code again in a fresh frame and drive it with `@testing-library/user-event`.
+Every year I fill in State of JS, State of CSS and State of HTML, tick "heard of it, never used it" on half of the list, and then somehow never find the time to learn any of it. Reading articles doesn't stick either. So this is the place to catch up by doing: short theory, then broken code you fix while the app shows you the consequences live.
 
-The frame is same-origin on purpose. The engine reads the DOM, moves focus and dispatches key events directly, which a sandboxed cross-origin frame would not allow. The price is that learner code runs with the app's privileges (same `localStorage`, same page). That is fine for a training tool where you type the code yourself, and it is also why lesson content counts as trusted code.
+The first course is **ARIA basics**: 14 lessons and 18 exercises, from "use the element that exists" up to tabs, a modal dialog, a combobox and a menu button. While you type, the workspace shows:
 
-## Writing lessons
+- what a screen reader would announce, read top to bottom or stepped through like a screen reader user (a simulated reader, the lessons say where real ones differ)
+- the accessibility tree the browser computes for your markup
+- checks that test behaviour, not your exact code, plus an axe-core audit and hints that point you to the native element first
 
-### Layout
+Lessons are Markdown files with a small `checks.ts` next to them, grouped into courses, so new ones (CSS, Vue, the new JS and HTML features) slot in without touching the app. Everything runs in the browser, there is no backend, and your progress stays in local storage.
 
-```
-content/
-  aria-basics/            one folder per course
-    course.md             id, title, order + a short description
-    01-semantics/
-      lesson.md           theory + exercises
-      checks.ts           checks for every exercise
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-`course.md`:
+### Built With
 
-```md
----
-id: aria-basics
-title: ARIA basics
-order: 1
----
+- [![Vue][Vue]][Vue-url]
+- [![Vite][Vite]][Vite-url]
+- [![TypeScript][TypeScript]][TypeScript-url]
+- [![Tailwind CSS][Tailwind CSS]][Tailwind CSS-url]
+- [![Shadcn-vue][Shadcn-vue]][Shadcn-vue-url]
+- [![Lucide][Lucide]][Lucide-url]
+- [![Vitest][Vitest]][Vitest-url]
 
-From native HTML semantics to accessible names, states and widgets.
-```
+Plus CodeMirror for the editor, `@guidepup/virtual-screen-reader`, `dom-accessibility-api` and axe-core for the analysis, and Inter with JetBrains Mono as fonts.
 
-Create a lesson from the template:
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```sh
-pnpm new-lesson <course> <slug>   # pnpm new-lesson aria-basics 15-tree-view
-```
+<!-- GETTING STARTED -->
 
-It creates `content/<course>/<slug>/{lesson.md,checks.ts}`. The lesson id is the slug without its leading number, the title is derived from it and `order` is the highest sibling order plus 1. It refuses a bad slug, an unknown course (no `course.md`) and an existing folder. Edit the generated files, they are a working example.
+## Getting Started
 
-### lesson.md
+### Prerequisites
 
-A complete minimal lesson:
+- [Node.js](https://nodejs.org/en/) 22 or newer
+- pnpm
 
-````md
----
-id: fake-button
-title: Real buttons
-order: 15
-sources:
-  - {
-      title: 'MDN: button',
-      url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button',
-    }
----
+  ```sh
+  npm install pnpm -g
+  ```
 
-# Use the element that exists
+### Installation
 
-A `<div>` with a click handler has no role and no keyboard support.
+1. Clone the repository
 
----
+   ```sh
+   git clone https://github.com/Nagell/catch-up.git
+   ```
 
-# What a screen reader says
+2. Install packages
 
-A real `<button>` is announced as "Save, button" and works with Enter and Space.
+   ```sh
+   pnpm install
+   ```
 
-## Exercise: Fix the fake button
+3. Start the development server
 
-Make the control below a real button that is announced as "Save".
+   ```sh
+   pnpm dev
+   ```
 
-```html starter
-<div class="button" onclick="alert('Saved')">Save</div>
-```
+4. Open [http://localhost:5173](http://localhost:5173) and start with lesson 1.
 
-```html solution
-<button type="button" onclick="alert('Saved')">Save</button>
-```
-````
+5. To run the tests (they run in a real Chromium through Playwright), install the browser once
 
-Rules:
+   ```sh
+   pnpm exec playwright install chromium
+   pnpm test
+   ```
 
-- Frontmatter: `id`, `title` and `order` are required. `sources` is an optional list of `{ title, url }` with `http(s)` URLs. `section` is an optional heading (for example `Basics`); the lesson list groups consecutive lessons that share a section under it, and lessons without one sit ungrouped at the top.
-- Slides: a line of exactly `---` before the first exercise starts a new slide. A `#` heading is the slide title. Headings may not skip levels, and the first one may be at most `##`. Headings are shifted down one level in the page, so `#` renders as an `h2`.
-- A lesson needs at least one slide before the first exercise.
-- An exercise starts at `## Exercise: <title>` and runs to the next exercise or the end of the file. After the first exercise `---` is a plain horizontal rule, not a slide break. Text before the code blocks is the exercise intro (Markdown).
-- Code blocks are tagged ` ```html starter `, ` ```html solution `, and optionally ` ```js starter ` and ` ```js solution `. HTML is required in both roles. JS must be present in both or in neither. Other tags (` ```css starter `) are an error: put CSS in a `<style>` element inside the html block.
-- Ids: course, lesson and exercise ids match `^[a-z0-9][a-z0-9-]*$`. The exercise id is its title slugified (`Fix the fake button` becomes `fix-the-fake-button`) and is the key in `checks.ts`.
-- Renaming an exercise title changes its id: rename the key in `checks.ts` too. Lesson ids and lesson `order` values must be unique within a course, course ids and orders across courses. A `checks.ts` key that matches no exercise, or an exercise without checks, fails the catalog.
-- All of this is validated when the content loads and the error names the file.
-- Content is trusted code. Markdown allows raw HTML, and `checks.ts` and exercise JavaScript are executed as is. Do not accept lessons from people you would not give commit access.
-- Learner edits are saved per exercise together with a hash of the starter. If you change a starter, the app keeps showing the code saved earlier and adds a "Lesson updated" notice. Press Reset to load the new starter, and do the same while writing a lesson.
+How lessons, checks and the engine work, and how to write a new lesson, is in the [development docs](./docs/DEVELOPMENT.md).
 
-### checks.ts
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Keys are exercise ids, values are lists of checks:
+<!-- ROADMAP -->
 
-```ts
-import { defineChecks } from '@/engine/contract'
-import { afterKeys, check, hasRole, noAxeViolations, spoken } from '@/engine/check-builders'
+## Roadmap
 
-export default defineChecks({
-  'fix-the-fake-button': [
-    check(
-      {
-        id: 'save-is-button',
-        label: 'Save is a button',
-        hint: 'Use a <button> element instead of a <div>.',
-      },
-      hasRole('button', { name: 'Save' }),
-    ),
-  ],
-})
-```
+- [x] Lesson engine: live preview, simulated screen reader, accessibility tree, behaviour checks, axe-core audit
+- [x] Courses and lessons as Markdown, with a lesson scaffold (`pnpm new-lesson`)
+- [x] ARIA basics course: 14 lessons, 18 exercises
+- [x] Step mode: use the preview with real keys while the guide follows focus
+- [x] Resizable panes, light and dark theme, works on a phone
+- [x] Rebuild on Tailwind CSS and shadcn-vue
+- [ ] CSS for accessibility course: focus styles, reduced motion, contrast, forced colours, reflow
+- [ ] Vue course
+- [ ] New CSS features, year by year (the State of CSS kind)
+- [ ] New JavaScript and HTML features (State of JS and State of HTML)
+- [ ] Deploy it somewhere
 
-`check(meta, ...assertions)` runs the assertions in order and reports the first failure. It has a 5 second timeout (`CHECK_TIMEOUT_MS`) and a throwing assertion fails the check with the error message. `meta` is `{ id, label, hint }`: `id` is unique within the exercise, `label` is what the learner must achieve and `hint` is shown when the check fails.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Builders in `src/engine/check-builders.ts`:
+<!-- LICENSE -->
 
-| Builder                                           | Purpose                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check(meta, ...assertions)`                      | One checklist item made of assertions that must all pass.                                                                                                                                                                                                                                                                   |
-| `hasRole(role, { name?, description?, states? })` | An element with this role exists. `name` and `description` are an exact trimmed string or a `RegExp`, `states` is e.g. `{ expanded: false, level: 2 }`.                                                                                                                                                                     |
-| `noRole(role, { name? })`                         | No element with this role (and name) exists.                                                                                                                                                                                                                                                                                |
-| `spoken(pattern)`                                 | Some phrase of the read-through contains the text (case-insensitive) or matches the `RegExp`.                                                                                                                                                                                                                               |
-| `notSpoken(pattern)`                              | No phrase contains or matches it.                                                                                                                                                                                                                                                                                           |
-| `noAxeViolations({ rules?, pageRules? }?)`        | axe-core finds no violations. `rules` limits to rule ids, `pageRules: true` turns page-level rules on (off by default, exercises are fragments).                                                                                                                                                                            |
-| `noErrors()`                                      | The learner's JavaScript has not thrown.                                                                                                                                                                                                                                                                                    |
-| `focusIs(role, { name? })`                        | Focus is on this element. Only valid inside `afterKeys`.                                                                                                                                                                                                                                                                    |
-| `afterKeys({ focus?, keys }, ...assertions)`      | Render again in a fresh frame, focus `focus: { role, name? }`, press `keys` (`KeyboardEvent.key` names: `"Tab"`, `"Shift+Tab"`, `"Enter"`, `" "`, `"ArrowRight"`...), then run the assertions on the result. Fails if the code throws while handling the keys. Without `focus`, keys go to whatever has focus after render. |
+## License
 
-A local assertion is a function from the context to `{ passed, message? }` (sync or async). Use it when no builder fits:
+Distributed under the CC BY-NC 4.0 License. See `LICENSE` for more information.
 
-```ts
-import type { Assertion } from '@/engine/contract'
+[![CC BY-NC 4.0][cc-by-nc-image]][cc-by-nc]
 
-const labelIsShort: Assertion = (ctx) => {
-  const button = ctx.tree.find((n) => n.role === 'button')
-  return button && button.name.length <= 20
-    ? { passed: true }
-    : { passed: false, message: 'The button name should be 20 characters or less.' }
-}
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-`ctx` has `tree` (role, name, description, states, depth, element), `transcript`, `errors`, `audit()` and `fresh()`. The full contract is in `src/engine/contract.ts`.
+<!-- CONTACT -->
 
-Hints should point at the concept, not give the answer: "The panel is hidden at first. Which state tells that to a screen reader?" Write failure messages for someone who does not know the fix yet. A good check set fails on the starter (at least one check) and passes on the solution, `lessons.test.ts` enforces both.
+## Contact
 
-## Styling
+Dawid Nitka - [LinkedIn][linkedin-url]
 
-Styling is Tailwind CSS v4, configured CSS-first in `src/styles/main.css`: there is no `tailwind.config` file. That file holds the colour tokens (light in `:root`, dark in `.dark`), the `@theme` blocks that turn them into utilities, the motion tokens, the base element rules, the `.slide` block for Markdown slides and a few custom utilities (`focus-ring`, `pane-head`, `scroll-fade`). Components use utility classes in their templates. The visual rules (colours and their roles, sizes, states) are in [DESIGN.md](DESIGN.md).
+Project Link: [https://github.com/Nagell/catch-up](https://github.com/Nagell/catch-up)
 
-The UI components in `src/components/ui` come from shadcn-vue (`components.json` holds its settings). To add one:
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```sh
-pnpm dlx shadcn-vue@latest add <name>
-```
+<!-- ACKNOWLEDGMENTS -->
 
-Then fix up the generated files: icons come from `@lucide/vue` and `cn` from `@/lib/utils`. Check `package.json` after adding: the CLI once added a bogus `cn` dependency and imported `cn` from `'cn'`. Restyle the new component to the shared scale in DESIGN.md (32 px or 24 px controls, 8 px corners, 1 px border, the `focus-ring` utility).
+## Acknowledgments
 
-### Theme
+- [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
+- [Guidepup Virtual Screen Reader](https://github.com/guidepup/virtual-screen-reader)
+- [axe-core](https://github.com/dequelabs/axe-core)
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
 
-The theme menu in the lesson rail offers System, Light and Dark. The choice is stored in `localStorage` under `a11y-training:theme`, and the app puts a `dark` or `light` class on `<html>`. A small inline script in `index.html` applies the stored choice before the first paint, so the page never flashes the other scheme. Its key must match `THEME_STORAGE_KEY` in `src/theme.ts` (a test checks this). The live preview always stays light.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Testing and linting
+<!-- MARKDOWN LINKS & IMAGES -->
 
-```sh
-pnpm test        # vitest run: a node project and a browser (Chromium) project
-pnpm lint        # oxlint . && eslint .
-pnpm typecheck   # vue-tsc --noEmit
-pnpm build       # vue-tsc --noEmit && vite build
-```
-
-`tests/lessons.test.ts` discovers every lesson (and the scaffold template) and verifies every exercise: the starter fails at least one check, the reference solution passes all of them. Run one lesson with e.g. `pnpm test -t "aria-basics/07"`. Content rules (parser, catalog, scaffold) have node tests in `tests/node/`, the app and engine run in the browser project. `pnpm test:watch`, `pnpm lint:oxlint` and `pnpm lint:eslint` exist too.
-
-## Known limits
-
-- The screen reader is simulated (`@guidepup/virtual-screen-reader`). NVDA, VoiceOver and JAWS differ in what they announce and in how, so treat the transcript as a teaching aid and test real widgets with real assistive technology.
-- The keyboard is emulated by `user-event`: Tab, Enter and Space are simulated and some browser default actions (native `<dialog>` Escape handling, for example) do not happen. That is why the dialog lesson uses `role="dialog"`.
-- A synchronous infinite loop in learner JavaScript freezes the tab, because the frame shares the page's thread. Reload with `?safe` to skip the learner's JavaScript and fix the code.
-- Live regions are not announced in the read-through. The transcript is a top-to-bottom reading of the final DOM, not a recording of changes.
+[license-shield]: https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg?style=for-the-badge
+[license-url]: ./LICENSE
+[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
+[linkedin-url]: https://www.linkedin.com/in/dawidnitka
+[Vue]: https://img.shields.io/badge/Vue-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white
+[Vue-url]: https://vuejs.org/
+[Vite]: https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white
+[Vite-url]: https://vite.dev/
+[TypeScript]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org/
+[Tailwind CSS]: https://img.shields.io/badge/Tailwind-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white
+[Tailwind CSS-url]: https://tailwindcss.com/
+[Shadcn-vue]: https://img.shields.io/badge/Shadcn_vue-000000?style=for-the-badge&logo=shadcn/ui&logoColor=white
+[Shadcn-vue-url]: https://www.shadcn-vue.com/
+[Lucide]: https://img.shields.io/badge/Lucide-f67373?style=for-the-badge&logo=lucide&logoColor=white
+[Lucide-url]: https://lucide.dev/
+[Vitest]: https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white
+[Vitest-url]: https://vitest.dev/
+[cc-by-nc]: https://creativecommons.org/licenses/by-nc/4.0/
+[cc-by-nc-image]: https://licensebuttons.net/l/by-nc/4.0/88x31.png
